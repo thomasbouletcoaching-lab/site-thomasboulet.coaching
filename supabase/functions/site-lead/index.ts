@@ -3,15 +3,12 @@
 // La clé Brevo reste ici, côté serveur (secret BREVO_API_KEY).
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const BREVO_KEY = Deno.env.get("BREVO_API_KEY") ?? "";
 const SENDER_EMAIL = Deno.env.get("BREVO_SENDER_EMAIL") ?? "thomasboulet.coaching@gmail.com";
 const SENDER_NAME = Deno.env.get("BREVO_SENDER_NAME") ?? "Thomas Boulet";
-// Listes Brevo : BREVO_LISTS = {"ALL":2,"CYCLE":3,"ESSAI":4,...} (identifiants numériques)
-let LISTS: Record<string, number> = {};
-try { LISTS = JSON.parse(Deno.env.get("BREVO_LISTS") ?? "{}"); } catch { LISTS = {}; }
+// Les listes « Site · CYCLE », « Site · ESSAI »… et les attributs Brevo sont créés tout seuls au premier besoin.
 const ORIGINS = (Deno.env.get("SITE_ORIGINS") ?? "*").split(",").map((s) => s.trim());
 
 const db = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
@@ -63,13 +60,43 @@ ${btn}
 </div></body></html>`;
 }
 
-async function brevo(path: string, body: unknown) {
+async function brevo(path: string, body?: unknown, method = "POST", ok409 = false) {
   const r = await fetch("https://api.brevo.com/v3" + path, {
-    method: "POST",
+    method,
     headers: { "api-key": BREVO_KEY, "content-type": "application/json", accept: "application/json" },
-    body: JSON.stringify(body),
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
-  if (!r.ok && r.status !== 204) throw new Error(`Brevo ${path} ${r.status} ${await r.text()}`);
+  if (r.ok || r.status === 204) { const t = await r.text(); return t ? JSON.parse(t) : {}; }
+  const t = await r.text();
+  if (ok409 && (r.status === 409 || /already exist|unique/i.test(t))) return {};
+  throw new Error(`Brevo ${path} ${r.status} ${t}`);
+}
+
+// Préparation unique : attributs de contact et dossier « Site central »
+let setup: Promise<number> | null = null;
+function ensureSetup(): Promise<number> {
+  if (!setup) setup = (async () => {
+    for (const a of ["PRENOM", "UNIVERS", "RESSOURCE", "OFFRE", "WHATSAPP"]) {
+      await brevo(`/contacts/attributes/normal/${a}`, { type: "text" }, "POST", true).catch(() => {});
+    }
+    const f = await brevo("/contacts/folders?limit=50&offset=0", undefined, "GET");
+    const found = (f.folders || []).find((x: { name: string }) => x.name === "Site central");
+    if (found) return found.id;
+    const c = await brevo("/contacts/folders", { name: "Site central" });
+    return c.id;
+  })().catch((e) => { setup = null; throw e; });
+  return setup;
+}
+
+// Identifiant de la liste « Site · OFFRE » (créée si besoin, gardée dans site_brevo_lists)
+async function listId(offre: string): Promise<number | null> {
+  if (!offre) return null;
+  const { data } = await db.from("site_brevo_lists").select("list_id").eq("offre", offre).maybeSingle();
+  if (data) return data.list_id;
+  const folderId = await ensureSetup();
+  const c = await brevo("/contacts/lists", { name: `Site · ${offre}`, folderId });
+  await db.from("site_brevo_lists").upsert({ offre, list_id: c.id });
+  return c.id;
 }
 
 Deno.serve(async (req) => {
@@ -120,12 +147,9 @@ Deno.serve(async (req) => {
 
   let brevoOk = false;
   if (BREVO_KEY) {
-    try {
-      const listIds = consentEmail ? [LISTS.ALL, LISTS[item.offre]].filter((n) => Number.isInteger(n)) : [];
-      const attributes: Record<string, unknown> = { PRENOM: prenom, UNIVERS: item.univers, RESSOURCE: slug, OFFRE: item.offre };
-      if (telephone && consentTel) { attributes.SMS = telephone; attributes.WHATSAPP = telephone; }
-      await brevo("/contacts", { email, attributes, listIds, updateEnabled: true });
-      if (slug !== "contact") {
+    // 1. La ressource part d'abord, quoi qu'il arrive ensuite.
+    if (slug !== "contact") {
+      try {
         await brevo("/smtp/email", {
           sender: { name: SENDER_NAME, email: SENDER_EMAIL },
           to: [{ email, name: prenom }],
@@ -134,9 +158,19 @@ Deno.serve(async (req) => {
           htmlContent: mail(prenom, item),
           tags: ["site", slug],
         });
-      }
-      brevoOk = true;
-    } catch (e) { console.error(String(e)); }
+        brevoOk = true;
+      } catch (e) { console.error(String(e)); }
+    }
+    // 2. Le contact est ajouté ou mis à jour (dans les listes seulement s'il a accepté les e-mails).
+    try {
+      await ensureSetup();
+      const listIds = consentEmail ? (await Promise.all(["ALL", item.offre].map(listId))).filter((n): n is number => Number.isInteger(n)) : [];
+      const attributes: Record<string, unknown> = { PRENOM: prenom, UNIVERS: item.univers, RESSOURCE: slug, OFFRE: item.offre };
+      if (consentTel) attributes.WHATSAPP = telephone;
+      try { await brevo("/contacts", { email, attributes: consentTel ? { ...attributes, SMS: telephone } : attributes, listIds, updateEnabled: true }); }
+      catch { await brevo("/contacts", { email, attributes, listIds, updateEnabled: true }); } // numéro déjà utilisé par un autre contact
+      if (slug === "contact") brevoOk = true;
+    } catch (e) { console.error(String(e)); brevoOk = false; }
     await db.from("site_leads").update({ brevo_ok: brevoOk }).eq("id", row.id);
   }
 
