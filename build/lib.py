@@ -3,7 +3,7 @@ import json, os
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE_URL = "https://thomasbouletcoaching-lab.github.io/thomasboulet-coaching"  # remplacé par le domaine à la mise en ligne
+SITE_URL = "https://thomasbouletcoaching-lab.github.io/site-thomasboulet.coaching"  # remplacé par le domaine à la mise en ligne
 VERSION = "1"
 
 _dims = {}

@@ -270,7 +270,7 @@ def p404():
     page("404.html", """<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable · Thomas Boulet</title><meta name="robots" content="noindex">
 <style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#F4EEE3;color:#1B1915;font:17px/1.6 Georgia,serif;text-align:center;padding:24px}h1{font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.1;margin:10px 0}a{display:inline-block;margin:8px;padding:14px 22px;border-radius:999px;background:#1B1915;color:#F4EEE3;text-decoration:none;font:600 15px system-ui,sans-serif}</style></head>
 <body><main><p style="font:600 12px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#5B544A">Erreur 404</p><h1>Cette page n'existe pas.</h1><p>Elle a peut-être changé d'adresse.</p><a id="h" href="/">Retour à l'accueil</a></main>
-<script>var b=location.pathname.indexOf('/thomasboulet-coaching/')===0?'/thomasboulet-coaching/':'/';document.getElementById('h').href=b;</script></body></html>""")
+<script>var b=location.pathname.indexOf('/site-thomasboulet.coaching/')===0?'/site-thomasboulet.coaching/':'/';document.getElementById('h').href=b;</script></body></html>""")
 
 
 if __name__ == "__main__":
