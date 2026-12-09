@@ -1,0 +1,222 @@
+[
+ {
+  "slug": "reprise",
+  "univers": "coaching",
+  "domaine": "Reprendre l'entraînement",
+  "titre": "Reprendre après des années d'arrêt : tes 4 premières semaines",
+  "probleme": "Reprendre après des années d'arrêt sans tout lâcher en mars",
+  "motcle": "REPRISE",
+  "offre": "CYCLE",
+  "lien": "https://docs.google.com/document/d/1zmaSWoKkPJe7mnUOmplnDbdx3yKe4XmK5-FPv1rjT1Q/view",
+  "partage": false
+ },
+ {
+  "slug": "debut",
+  "univers": "coaching",
+  "domaine": "Reprendre l'entraînement",
+  "titre": "Débuter la musculation après 50 ans : les bases pour ne pas faire n'importe quoi",
+  "probleme": "Débuter la musculation après 50 ans sans se blesser",
+  "motcle": "DEBUT",
+  "offre": "SEANCE",
+  "lien": "https://docs.google.com/document/d/1rs17u05E74Zv1LOisHAtmECFlS7il1phRceMiDz56vk/view",
+  "partage": true
+ },
+ {
+  "slug": "dos",
+  "univers": "coaching",
+  "domaine": "Dos et douleurs",
+  "titre": "Ton dos tire ? 10 minutes pour le protéger",
+  "probleme": "Le dos qui tire après une journée assis ou en portant les enfants",
+  "motcle": "DOS",
+  "offre": "CYCLE",
+  "lien": "https://docs.google.com/document/d/1_iI-qbM9ootUwoGpdgdX-MHHmYMWXtMYVoudhk_Wr5Y/view",
+  "partage": true
+ },
+ {
+  "slug": "articulations",
+  "univers": "coaching",
+  "domaine": "Dos et douleurs",
+  "titre": "Genoux et épaules sensibles : s'entraîner sans aggraver",
+  "probleme": "S'entraîner avec des genoux ou des épaules sensibles",
+  "motcle": "ARTICULATIONS",
+  "offre": "CYCLE",
+  "lien": "https://docs.google.com/document/d/1_KyHvMlBS7EGBcY3LuKy7jkIUW4f4QJNHjzdHLNEYEU/view",
+  "partage": true
+ },
+ {
+  "slug": "stagne",
+  "univers": "coaching",
+  "domaine": "Progresser",
+  "titre": "Tu stagnes ? Les 5 causes les plus fréquentes et quoi changer",
+  "probleme": "Les charges ne bougent plus depuis des mois",
+  "motcle": "STAGNE",
+  "offre": "CYCLE",
+  "lien": "https://docs.google.com/document/d/11tezYOCF4HmiAUCQMqzJEWwr049qO89YAczZ7HFeHVo/view",
+  "partage": true
+ },
+ {
+  "slug": "effort",
+  "univers": "coaching",
+  "domaine": "Progresser",
+  "titre": "Jusqu'où pousser une série ? Régler ton effort sans te blesser",
+  "probleme": "Savoir jusqu'où pousser une série sans se blesser ni rester trop facile",
+  "motcle": "EFFORT",
+  "offre": "ESSAI",
+  "lien": "https://docs.google.com/document/d/1XAQsN1Mj_BLOv4IaibyS7E4GX0b1f-yoBQPKMpSel_w/view",
+  "partage": false
+ },
+ {
+  "slug": "25min",
+  "univers": "coaching",
+  "domaine": "Manque de temps",
+  "titre": "Le Minimum utile : la séance de 25 minutes pour les jours sans temps",
+  "probleme": "Pas le temps de s'entraîner avec le travail et les enfants",
+  "motcle": "25MIN",
+  "offre": "CYCLE",
+  "lien": "https://docs.google.com/document/d/13uo-lyKG7RND2tEc04FnbK5jahnAOWtZu_F2GbWtRjo/view",
+  "partage": true
+ },
+ {
+  "slug": "secours",
+  "univers": "coaching",
+  "domaine": "Manque de temps",
+  "titre": "Le Plan de secours : quoi faire quand ta semaine déraille",
+  "probleme": "Une semaine ratée qui fait tout abandonner",
+  "motcle": "SECOURS",
+  "offre": "CYCLE",
+  "lien": "https://docs.google.com/document/d/1KWgdWMS-VYaSvdwxl5u0CD4qcLWtF1ZIetN7GnuKZyU/view",
+  "partage": true
+ },
+ {
+  "slug": "ventre",
+  "univers": "coaching",
+  "domaine": "Nutrition",
+  "titre": "Perdre du ventre sans régime : les 6 règles qui tiennent",
+  "probleme": "Perdre du ventre sans régime ni repas pesés",
+  "motcle": "VENTRE",
+  "offre": "CYCLE",
+  "lien": "https://docs.google.com/document/d/1p11GLJR-QG2YQEHUKQWfF3jUaxC2QLlEaKTuHQ8KNks/view",
+  "partage": true
+ },
+ {
+  "slug": "resto",
+  "univers": "coaching",
+  "domaine": "Nutrition",
+  "titre": "Resto, cantine, déplacements : bien manger quand tu ne cuisines pas",
+  "probleme": "Bien manger au restaurant, au travail et en déplacement",
+  "motcle": "RESTO",
+  "offre": "ESSAI",
+  "lien": "https://docs.google.com/document/d/1Shn03-eSMJB69jXZc3Y0TH6whdQ8v4y2kmNtlOTWuco/view",
+  "partage": true
+ },
+ {
+  "slug": "sommeil",
+  "univers": "coaching",
+  "domaine": "Récupération et énergie",
+  "titre": "Jeune papa, nuits coupées : progresser quand même",
+  "probleme": "Progresser avec des nuits coupées de jeune papa",
+  "motcle": "SOMMEIL",
+  "offre": "CYCLE",
+  "lien": "https://docs.google.com/document/d/1idIoBCbQDDdaZh3l4_BRnrOZISXBvIh_jNgvJSNvUgs/view",
+  "partage": true
+ },
+ {
+  "slug": "40ans",
+  "univers": "coaching",
+  "domaine": "Récupération et énergie",
+  "titre": "40 ans : ce qui change vraiment, et ce qui ne change pas",
+  "probleme": "Croire qu'il est trop tard après 40 ans",
+  "motcle": "40ANS",
+  "offre": "CYCLE",
+  "lien": "https://docs.google.com/document/d/1BCMp2N64l3u7CkZqDyqodnmgMhZS1hI_51ao0z2pgR8/view",
+  "partage": true
+ },
+ {
+  "slug": "7jours",
+  "univers": "ecclesia",
+  "domaine": "Corps, âme et esprit",
+  "titre": "7 jours pour reprendre ton corps et ton esprit",
+  "probleme": "Commencer plein de choses et ne rien finir",
+  "motcle": "7JOURS",
+  "offre": "JESUS",
+  "lien": "https://docs.google.com/document/d/1epn6DXm5G2BCkrK3afiQjzl8Q71pgK6hcBkwQuHb4Po/view",
+  "partage": true
+ },
+ {
+  "slug": "discipline",
+  "univers": "ecclesia",
+  "domaine": "Corps, âme et esprit",
+  "titre": "La discipline qui tient : bâtir une habitude en 21 jours",
+  "probleme": "Manquer de discipline et lâcher ses bonnes résolutions",
+  "motcle": "DISCIPLINE",
+  "offre": "DEFI",
+  "lien": "https://docs.google.com/document/d/1xsveTttHLaJgfj1er3i1jmb-mnMfHm4LbqnYnlf1YCU/view",
+  "partage": true
+ },
+ {
+  "slug": "purete",
+  "univers": "ecclesia",
+  "domaine": "Liberté et pureté",
+  "titre": "30 jours de pureté : sortir de l'addiction autrement",
+  "probleme": "Retomber sans cesse dans la pornographie ou les écrans",
+  "motcle": "PURETE",
+  "offre": "LIBERTE",
+  "lien": "https://docs.google.com/document/d/1LaiBe9p0nfF6-T8hUm6u8vLxVcfFESf_CuIHq3sX81Y/view",
+  "partage": false
+ },
+ {
+  "slug": "pret",
+  "univers": "ecclesia",
+  "domaine": "Mariage et famille",
+  "titre": "Check-list avant de demander en mariage",
+  "probleme": "Savoir si on est prêt à demander en mariage",
+  "motcle": "PRET",
+  "offre": "MARIAGE",
+  "lien": "https://docs.google.com/document/d/1wzobLR93SWpCfUHo2lxAzWw1k9sIIt9tqT2r5uMEGRk/view",
+  "partage": true
+ },
+ {
+  "slug": "pere",
+  "univers": "ecclesia",
+  "domaine": "Mariage et famille",
+  "titre": "Le père présent : 15 minutes par jour",
+  "probleme": "Ne plus avoir d'énergie ni de temps pour sa famille",
+  "motcle": "PERE",
+  "offre": "COUPLE",
+  "lien": "https://docs.google.com/document/d/1tCw94aTYDoTyPcghyt3R1SuptLUGs6Nu2hYDf1bUSaQ/view",
+  "partage": true
+ },
+ {
+  "slug": "revenir",
+  "univers": "ecclesia",
+  "domaine": "Foi et identité",
+  "titre": "Revenir : 7 jours pour retrouver Dieu",
+  "probleme": "Croire encore mais se sentir loin de Dieu",
+  "motcle": "REVENIR",
+  "offre": "DEFI",
+  "lien": "https://docs.google.com/document/d/1Hg3nQKr_sqws5FBCqDdfIYD2V0hQA0xWFvxreYli9Hc/view",
+  "partage": true
+ },
+ {
+  "slug": "identite",
+  "univers": "ecclesia",
+  "domaine": "Foi et identité",
+  "titre": "Qui tu es avant ce que tu fais",
+  "probleme": "Tirer sa valeur de son travail, de son corps ou du regard des autres",
+  "motcle": "IDENTITE",
+  "offre": "JESUS",
+  "lien": "https://docs.google.com/document/d/1g7DqIw5vBIdbeOzBCLUWLYQ5jJCPhweM-Mccba6yA64/view",
+  "partage": true
+ },
+ {
+  "slug": "budget",
+  "univers": "ecclesia",
+  "domaine": "Finances",
+  "titre": "Le budget de l'homme qui bâtit",
+  "probleme": "Ne pas maîtriser son argent, ses dettes et son épargne",
+  "motcle": "BUDGET",
+  "offre": "ECCLESIA",
+  "lien": "https://docs.google.com/document/d/17PFAXg0inHeNiwwyRCxTKOpWynp8tkoUANHs9PFQBMs/view",
+  "partage": false
+ }
+]
