@@ -98,7 +98,7 @@
     };
     if (!body.prenom) { err.textContent = "Ton prénom est manquant."; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) { err.textContent = "Vérifie ton adresse e-mail."; return; }
-    if (body.consent_tel && !body.telephone) { err.textContent = "Ajoute ton numéro pour être rappelé, ou décoche la case."; return; }
+    if (body.telephone.replace(/[^\d]/g, "").length < 9) { err.textContent = "Ajoute ton numéro de téléphone."; return; }
     const hasLink = !!current.lien;
     let win = null;
     if (hasLink) { try { win = window.open("", "_blank"); } catch (x) {} }

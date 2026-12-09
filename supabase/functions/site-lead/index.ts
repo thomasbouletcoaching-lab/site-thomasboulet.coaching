@@ -96,8 +96,9 @@ Deno.serve(async (req) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ error: "Ton adresse e-mail ne semble pas valide." }, 400, origin);
   const { data: item } = await db.from("site_catalogue").select("univers,domaine,titre,offre,lien").eq("slug", slug).eq("actif", true).maybeSingle<Item>();
   if (!item) return json({ error: "Ressource inconnue." }, 400, origin);
-  const telephone = telRaw ? phoneE164(telRaw) : null;
-  if (telRaw && !telephone) return json({ error: "Ton numéro de téléphone ne semble pas valide." }, 400, origin);
+  if (!telRaw) return json({ error: "Ton numéro de téléphone est manquant." }, 400, origin);
+  const telephone = phoneE164(telRaw);
+  if (!telephone) return json({ error: "Ton numéro de téléphone ne semble pas valide." }, 400, origin);
 
   // Limite simple : 6 envois par adresse et par heure.
   const since = new Date(Date.now() - 3600_000).toISOString();
