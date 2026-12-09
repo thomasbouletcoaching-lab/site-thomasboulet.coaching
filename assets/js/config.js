@@ -6,7 +6,7 @@
 window.TB = {
   supabaseUrl: "https://xtapitojdvicgcaygeqj.supabase.co",
   supabaseKey: "sb_publishable_c1EzH7XuWPwsCizxuFCUTg_G3Z82B_M", // clé publique, faite pour le navigateur
-  calendly: "https://calendly.com/thomboulet/15min",
+  calendly: "https://calendly.com/thomboulet/appel-decouverte-15-min",
   app: "https://thomasbouletcoaching-lab.github.io/tb-coaching-app/",
   instagram: {
     principal: "https://www.instagram.com/richedansleciel/",

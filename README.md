@@ -18,6 +18,13 @@ Le mot-clé (`slug`) doit être identique aux deux endroits.
 - Edge Function `site-lead` : enregistre le contact, l'ajoute dans Brevo, envoie l'e-mail
 - Edge Function `stripe-echeances` : arrête automatiquement les paiements en 4 fois après la 4e mensualité
 
-## Reconstruire les pages (facultatif)
-Les pages sont générées par `build/*.py` (Python 3 + Pillow) :
-`cd build && python3 pages.py && python3 prive.py && python3 autres.py`
+## Modifier le site à la main (depuis GitHub, même sur téléphone)
+Les fichiers HTML sont maintenant la version de référence : tu peux les modifier directement.
+
+- **Changer un mot** : ouvre la page (`index.html` pour l'accueil, `coaching/index.html`, `ecclesia/index.html`…),
+  clique sur le crayon, cherche le texte, remplace-le, puis « Commit changes ».
+- **Changer une photo** : dépose ta photo dans `assets/img` (Add file, Upload files), puis dans la page,
+  remplace le nom de l'ancienne photo par le nouveau (les deux mentions, `-640` et `-1100`, ou une seule si tu n'en as qu'une taille).
+- **Recadrer une photo** : dans la balise de l'image, ajoute ou modifie `style="object-position:50% 30%"`
+  (premier chiffre : gauche-droite, second : haut-bas).
+- **Prix, liens, offres ouvertes ou « Bientôt »** : `assets/js/config.js`.
