@@ -46,7 +46,7 @@ function mail(prenom: string, item: { univers: string; titre: string; lien: stri
     : `C'est noté : tu fais partie des premiers prévenus. Je t'écris dès que c'est prêt, pas avant.`;
   const sign = ecc ? "Thomas<br><span style=\"color:#5B544A\">Ecclesia</span>" : "Thomas Boulet<br><span style=\"color:#5B544A\">Coach diplômé STAPS</span>";
   const btn = item.lien
-    ? `<p style="margin:28px 0"><a href="${item.lien}" style="background:#1B1915;color:#F4EEE3;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600">Ouvrir : ${esc(item.titre)}</a></p>`
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0"><tr><td style="background:#1B1915;border-radius:6px;padding:14px 26px"><a href="${item.lien}" style="color:#F4EEE3;text-decoration:none;font-weight:600;font-family:Arial,Helvetica,sans-serif;font-size:16px;white-space:nowrap">Ouvrir la ressource</a></td></tr></table>`
     : "";
   return `<!doctype html><html><body style="margin:0;background:#F4EEE3;font-family:Helvetica,Arial,sans-serif;color:#1B1915">
 <div style="max-width:560px;margin:0 auto;padding:36px 24px">

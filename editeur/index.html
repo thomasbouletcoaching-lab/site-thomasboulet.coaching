@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Éditeur du site</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#1B1915;background:#EDE6DA}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1.5px solid #1B1915;background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+button.main{background:#1B1915;color:#F4EEE3}
+button:disabled{opacity:.4;cursor:default}
+.bar{height:58px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#F4EEE3;border-bottom:1px solid #D9CEBC}
+.bar .t{font-weight:700;margin-right:6px;white-space:nowrap}
+.bar select{padding:7px 10px;border-radius:10px;border:1.5px solid #D9CEBC;background:#fff;font-size:14px}
+.bar .sp{flex:1}
+.seg{display:flex;border:1.5px solid #D9CEBC;border-radius:999px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;font-weight:500}
+.seg button.on{background:#1B1915;color:#F4EEE3}
+#status{font-size:13px;color:#5B544A;white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis}
+#status.err{color:#B3261E}
+.wrap{display:flex;height:calc(100% - 58px)}
+.stage{flex:1;display:flex;justify-content:center;overflow:hidden;padding:14px}
+#frame{background:#fff;border:0;height:100%;width:100%;box-shadow:0 2px 14px rgba(0,0,0,.12);border-radius:6px}
+#frame.mob{width:390px}
+.panel{width:310px;background:#F4EEE3;border-left:1px solid #D9CEBC;padding:18px;overflow:auto;font-size:14px}
+.panel h3{margin:0 0 10px;font-size:15px}
+.panel p{margin:0 0 12px;line-height:1.5;color:#5B544A}
+.panel label{display:block;font-weight:600;margin:14px 0 6px}
+.panel input[type=text],.panel textarea{width:100%;padding:8px 10px;border:1.5px solid #D9CEBC;border-radius:10px;background:#fff}
+.panel input[type=range]{width:100%}
+.prev{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#ddd;display:block}
+.hide{display:none!important}
+.setup{max-width:620px;margin:40px auto;background:#F4EEE3;padding:28px;border-radius:14px;line-height:1.55}
+.setup h1{margin-top:0;font-size:24px}
+.setup ol{padding-left:20px}
+.setup li{margin-bottom:8px}
+.setup input{width:100%;padding:10px 12px;border:1.5px solid #D9CEBC;border-radius:10px;margin:8px 0 14px;background:#fff}
+.small{font-size:12px;color:#5B544A}
+a{color:inherit}
+</style>
+</head>
+<body>
+
+<div id="setup" class="setup hide">
+  <h1>Éditeur du site</h1>
+  <p>Pour enregistrer tes changements, l'éditeur a besoin d'une clé GitHub qui l'autorise à modifier <b>uniquement</b> le dépôt du site. Tu la crées une seule fois par ordinateur.</p>
+  <ol>
+    <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (connecté à ton compte GitHub).</li>
+    <li><b>Token name</b> : « Éditeur du site ». <b>Expiration</b> : 1 an.</li>
+    <li><b>Repository access</b> : « Only select repositories », puis choisis <b>site-thomasboulet.coaching</b>.</li>
+    <li><b>Permissions</b>, « Repository permissions », ligne <b>Contents</b> : « Read and write ». Ne touche à rien d'autre.</li>
+    <li>Clique sur <b>Generate token</b>, copie la clé (elle commence par <code>github_pat_</code>) et colle-la ici.</li>
+  </ol>
+  <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
+  <button class="main" id="tokGo">Se connecter</button>
+  <p id="tokMsg" class="small"></p>
+  <p class="small">La clé reste enregistrée dans ce navigateur, sur cet ordinateur seulement. Ne l'envoie à personne.</p>
+</div>
+
+<div id="app" class="hide" style="height:100%">
+  <div class="bar">
+    <span class="t">Éditeur</span>
+    <select id="page"></select>
+    <div class="seg"><button id="vDesk" class="on">Ordinateur</button><button id="vMob">Mobile</button></div>
+    <span class="sp"></span>
+    <span id="status"></span>
+    <button id="undo" disabled>Annuler</button>
+    <button id="save" class="main" disabled>Enregistrer</button>
+    <button id="more" title="Options">⋯</button>
+  </div>
+  <div class="wrap">
+    <div class="stage"><iframe id="frame" title="Page à modifier"></iframe></div>
+    <div class="panel">
+      <div id="pHelp">
+        <h3>Comment ça marche</h3>
+        <p><b>Texte</b> : clique sur un texte et tape directement. Le texte modifiable s'entoure en pointillés au survol.</p>
+        <p><b>Photo</b> : clique sur une photo pour la remplacer ou changer son cadrage.</p>
+        <p><b>Lien ou bouton</b> : clique dessus pour changer son adresse.</p>
+        <p>Quand tu as fini, clique sur <b>Enregistrer</b>. Le site est à jour environ 1 minute après.</p>
+        <p class="small">Les prix et les liens de paiement ne se changent pas ici : ils sont dans le fichier <code>assets/js/config.js</code>.</p>
+      </div>
+      <div id="pImg" class="hide">
+        <h3>Photo</h3>
+        <img id="iPrev" class="prev" alt="">
+        <label>Remplacer la photo</label>
+        <input type="file" id="iFile" accept="image/*">
+        <p class="small">JPG ou PNG. L’éditeur la réduit et la convertit tout seul. Une photo d’iPhone en HEIC : envoie-la d’abord en JPG (AirDrop la convertit).</p>
+        <label>Cadrage horizontal <span id="xv"></span></label>
+        <input type="range" id="iX" min="0" max="100">
+        <label>Cadrage vertical <span id="yv"></span></label>
+        <input type="range" id="iY" min="0" max="100">
+        <label>Description (pour Google et l'accessibilité)</label>
+        <textarea id="iAlt" rows="3"></textarea>
+        <p style="margin-top:14px"><button id="iClose">Fermer</button></p>
+      </div>
+      <div id="pLink" class="hide">
+        <h3>Lien</h3>
+        <p>Le texte du lien se modifie directement dans la page.</p>
+        <label>Adresse du lien</label>
+        <input type="text" id="lHref">
+        <p class="small">Exemple : https://calendly.com/... ou ../coaching/</p>
+        <p style="margin-top:14px"><button id="lClose">Fermer</button></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var OWNER = "thomasbouletcoaching-lab", REPO = "site-thomasboulet.coaching", BRANCH = "main";
+  var SITE = location.origin + location.pathname.replace(/editeur\/.*$/, "");
+  var PAGES = [
+    ["index.html", "Accueil"], ["coaching/index.html", "Coaching"], ["ecclesia/index.html", "Ecclesia"],
+    ["piano/index.html", "Piano"], ["ressources/index.html", "Ressources gratuites"], ["boutique/index.html", "Boutique"],
+    ["merci/index.html", "Merci (après achat)"], ["liens/index.html", "Liens (Instagram principal)"],
+    ["liens-muscu/index.html", "Liens muscu"], ["liens-piano/index.html", "Liens piano"],
+    ["mentions-legales/index.html", "Mentions légales"], ["confidentialite/index.html", "Confidentialité"], ["cgv/index.html", "CGV"]
+  ];
+  var TEXT_SEL = "h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,dt,dd,td,th,summary,label,small,a,button,span.tag,.eyebrow";
+  var token = localStorage.getItem("tb_gh_token") || "";
+  var cur = null; // {path, sha}
+  var dirty = false, pending = {}, selImg = null, selLink = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var frame = $("frame");
+
+  function status(t, err) { var s = $("status"); s.textContent = t || ""; s.className = err ? "err" : ""; }
+  function setDirty(v) { dirty = v; $("save").disabled = !v; $("undo").disabled = !v; if (v) status("Modifications non enregistrées"); }
+
+  function gh(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ Authorization: "Bearer " + token, Accept: "application/vnd.github+json" }, opts.headers || {});
+    return fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + path, opts).then(function (r) {
+      return r.text().then(function (t) {
+        var j = t ? JSON.parse(t) : {};
+        if (!r.ok) { var e = new Error(j.message || ("Erreur GitHub " + r.status)); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+  }
+  function b64ToText(b) { var bin = atob(b.replace(/\n/g, "")); var u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder("utf-8").decode(u); }
+  function textToB64(s) { var u = new TextEncoder().encode(s), bin = "", n = 0x8000; for (var i = 0; i < u.length; i += n) bin += String.fromCharCode.apply(null, u.subarray(i, i + n)); return btoa(bin); }
+  function blobToB64(blob) { return new Promise(function (ok) { var f = new FileReader(); f.onload = function () { ok(String(f.result).split(",")[1]); }; f.readAsDataURL(blob); }); }
+
+  /* ---------- Connexion ---------- */
+  function showSetup(msg) { $("setup").classList.remove("hide"); $("app").classList.add("hide"); $("tokMsg").textContent = msg || ""; }
+  $("tokGo").onclick = function () {
+    token = $("tok").value.trim();
+    if (!token) return;
+    $("tokMsg").textContent = "Vérification...";
+    gh("").then(function (j) {
+      if (!j.permissions || !j.permissions.push) throw new Error("Cette clé ne peut pas modifier le dépôt. Vérifie « Contents : Read and write ».");
+      localStorage.setItem("tb_gh_token", token); start();
+    }).catch(function (e) { $("tokMsg").textContent = e.status === 401 || e.status === 404 ? "Clé refusée par GitHub. Vérifie qu'elle donne accès au dépôt site-thomasboulet.coaching." : e.message; });
+  };
+
+  function start() {
+    $("setup").classList.add("hide"); $("app").classList.remove("hide");
+    var sel = $("page"); sel.innerHTML = "";
+    PAGES.forEach(function (p) { var o = document.createElement("option"); o.value = p[0]; o.textContent = p[1]; sel.appendChild(o); });
+    var want = (location.hash || "").slice(1);
+    if (want && PAGES.some(function (p) { return p[0] === want; })) sel.value = want;
+    load(sel.value);
+  }
+
+  /* ---------- Charger une page ---------- */
+  function load(path) {
+    status("Chargement...");
+    pending = {}; closePanels(); setDirty(false);
+    gh("/contents/" + path + "?ref=" + BRANCH + "&t=" + Date.now()).then(function (j) {
+      cur = { path: path, sha: j.sha };
+      location.hash = path;
+      render(b64ToText(j.content));
+      status("Prêt");
+    }).catch(function (e) {
+      if (e.status === 401) { localStorage.removeItem("tb_gh_token"); showSetup("Ta clé GitHub n'est plus valable. Crées-en une nouvelle."); return; }
+      status(e.message, true);
+    });
+  }
+
+  function render(html) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    // Les scripts du site ne tournent pas dans l'éditeur (ils sont remis tels quels à l'enregistrement).
+    Array.prototype.forEach.call(doc.querySelectorAll("script"), function (s) {
+      s.setAttribute("data-ed-type", s.getAttribute("type") || "");
+      s.setAttribute("type", "text/x-editeur");
+    });
+    var dir = cur.path.indexOf("/") > -1 ? cur.path.replace(/[^/]+$/, "") : "";
+    var base = doc.createElement("base"); base.href = SITE + dir; base.setAttribute("data-ed", "1");
+    doc.head.insertBefore(base, doc.head.firstChild);
+    var st = doc.createElement("style"); st.setAttribute("data-ed", "1");
+    st.textContent = ".rv{opacity:1!important;transform:none!important}" +
+      "[contenteditable=true]:hover{outline:1.5px dashed #E66A28;outline-offset:3px}" +
+      "[contenteditable=true]:focus{outline:2px solid #E66A28;outline-offset:3px}" +
+      "img{cursor:pointer}img:hover{outline:3px solid #E66A28;outline-offset:-3px}" +
+      "img[data-ed-sel]{outline:4px solid #E66A28!important;outline-offset:-4px}" +
+      "[data-prix]:empty::after,[data-fondateur]:empty::after{content:'(prix)';opacity:.5}";
+    doc.head.appendChild(st);
+    frame.onload = setupFrame;
+    frame.srcdoc = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
+  }
+
+  /* ---------- Rendre la page modifiable ---------- */
+  function setupFrame() {
+    var d = frame.contentDocument; if (!d || !d.body) return;
+    Array.prototype.forEach.call(d.querySelectorAll(TEXT_SEL), function (el) {
+      if (el.closest("[contenteditable]")) return;
+      if (el.closest("[data-prix],[data-fondateur],[data-statut]") || el.matches("[data-prix],[data-fondateur],[data-statut]")) return;
+      if (el.querySelector("img,svg,input,select,textarea,video,iframe") && !el.textContent.trim()) return;
+      if (!el.textContent.trim()) return;
+      el.setAttribute("contenteditable", "true"); el.setAttribute("spellcheck", "true");
+    });
+    // Chrome réécrit le style des zones modifiables : on garde l'original pour le remettre à l'identique.
+    Array.prototype.forEach.call(d.querySelectorAll("[contenteditable] *, [contenteditable]"), function (el) {
+      if (el.tagName === "IMG") return;
+      el.setAttribute("data-ed-style", el.hasAttribute("style") ? el.getAttribute("style") : "\u0000");
+    });
+    d.addEventListener("input", function () { setDirty(true); });
+    d.addEventListener("paste", function (e) {
+      e.preventDefault();
+      var t = (e.clipboardData || window.clipboardData).getData("text/plain");
+      d.execCommand("insertText", false, t);
+    });
+    d.addEventListener("submit", function (e) { e.preventDefault(); }, true);
+    d.addEventListener("click", function (e) {
+      var img = e.target.closest("img");
+      if (img) { e.preventDefault(); selectImg(img); return; }
+      var a = e.target.closest("a");
+      if (a) { e.preventDefault(); selectLink(a); return; }
+      var b = e.target.closest("button");
+      if (b) e.preventDefault();
+    }, true);
+    // Éléments qui cachent une photo derrière un lien : on laisse passer le clic à l'image
+    Array.prototype.forEach.call(d.querySelectorAll("a img"), function (i) { i.closest("a").removeAttribute("contenteditable"); });
+  }
+
+  function closePanels() {
+    ["pImg", "pLink"].forEach(function (id) { $(id).classList.add("hide"); });
+    $("pHelp").classList.remove("hide");
+    if (selImg) selImg.removeAttribute("data-ed-sel");
+    selImg = null; selLink = null;
+  }
+  $("iClose").onclick = closePanels; $("lClose").onclick = closePanels;
+
+  function posOf(img) {
+    var p = (img.style.objectPosition || "50% 50%").split(/\s+/);
+    var f = function (v) { if (v === "left" || v === "top") return 0; if (v === "right" || v === "bottom") return 100; if (v === "center") return 50; var n = parseFloat(v); return isNaN(n) ? 50 : n; };
+    return [f(p[0]), f(p[1] || p[0])];
+  }
+  function selectImg(img) {
+    closePanels(); selImg = img; img.setAttribute("data-ed-sel", "1");
+    $("pHelp").classList.add("hide"); $("pImg").classList.remove("hide");
+    $("iPrev").src = img.currentSrc || img.src;
+    var p = posOf(img); $("iX").value = p[0]; $("iY").value = p[1]; $("xv").textContent = p[0] + " %"; $("yv").textContent = p[1] + " %";
+    $("iAlt").value = img.getAttribute("alt") || "";
+    $("iFile").value = "";
+  }
+  function setPos() {
+    if (!selImg) return;
+    var x = $("iX").value, y = $("iY").value;
+    selImg.style.objectPosition = x + "% " + y + "%";
+    $("xv").textContent = x + " %"; $("yv").textContent = y + " %"; setDirty(true);
+  }
+  $("iX").oninput = setPos; $("iY").oninput = setPos;
+  $("iAlt").oninput = function () { if (selImg) { selImg.setAttribute("alt", $("iAlt").value); setDirty(true); } };
+
+  function selectLink(a) {
+    closePanels(); selLink = a;
+    $("pHelp").classList.add("hide"); $("pLink").classList.remove("hide");
+    $("lHref").value = a.getAttribute("href") || "";
+  }
+  $("lHref").oninput = function () { if (selLink) { selLink.setAttribute("href", $("lHref").value.trim()); setDirty(true); } };
+
+  /* ---------- Remplacer une photo ---------- */
+  function resize(file, maxW) {
+    return new Promise(function (ok, ko) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var w = Math.min(maxW, im.naturalWidth), h = Math.round(im.naturalHeight * w / im.naturalWidth);
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        c.getContext("2d").drawImage(im, 0, 0, w, h);
+        c.toBlob(function (b) { URL.revokeObjectURL(url); b ? ok({ blob: b, w: w, h: h }) : ko(new Error("Conversion impossible")); }, "image/webp", 0.82);
+      };
+      im.onerror = function () { ko(new Error("Ce format de photo n'est pas lisible ici. Essaie en JPG.")); };
+      im.src = url;
+    });
+  }
+  $("iFile").onchange = function () {
+    var f = this.files && this.files[0]; if (!f || !selImg) return;
+    status("Préparation de la photo...");
+    var img = selImg;
+    var slug = (f.name.replace(/\.[^.]+$/, "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "photo").slice(0, 40);
+    var key = "perso-" + Date.now().toString(36) + "-" + slug;
+    Promise.all([resize(f, 640), resize(f, 1400)]).then(function (r) {
+      pending[key] = r;
+      var small = URL.createObjectURL(r[0].blob), big = URL.createObjectURL(r[1].blob);
+      img.src = small; img.srcset = small + " 640w, " + big + " " + r[1].w + "w";
+      img.setAttribute("width", r[0].w); img.setAttribute("height", r[0].h);
+      img.setAttribute("data-ed-new", key);
+      $("iPrev").src = small;
+      setDirty(true); status("Photo prête, clique sur Enregistrer");
+    }).catch(function (e) { status(e.message, true); });
+  };
+
+  /* ---------- Enregistrer ---------- */
+  function serialize(prefix) {
+    var root = frame.contentDocument.documentElement.cloneNode(true);
+    Array.prototype.forEach.call(root.querySelectorAll("[data-ed]"), function (n) { n.parentNode.removeChild(n); });
+    Array.prototype.forEach.call(root.querySelectorAll("[contenteditable]"), function (n) { n.removeAttribute("contenteditable"); n.removeAttribute("spellcheck"); });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-ed-style]"), function (n) {
+      var v = n.getAttribute("data-ed-style"); n.removeAttribute("data-ed-style");
+      if (v === "\u0000") n.removeAttribute("style"); else n.setAttribute("style", v);
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[style=""]'), function (n) { n.removeAttribute("style"); });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-ed-sel]"), function (n) { n.removeAttribute("data-ed-sel"); });
+    Array.prototype.forEach.call(root.querySelectorAll("img[data-ed-new]"), function (n) {
+      var k = n.getAttribute("data-ed-new"), r = pending[k];
+      n.setAttribute("src", prefix + "assets/img/" + k + "-640.webp");
+      n.setAttribute("srcset", prefix + "assets/img/" + k + "-640.webp 640w, " + prefix + "assets/img/" + k + "-1400.webp " + r[1].w + "w");
+      n.removeAttribute("data-ed-new");
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("script[data-ed-type]"), function (s) {
+      var t = s.getAttribute("data-ed-type"); s.removeAttribute("data-ed-type");
+      if (t) s.setAttribute("type", t); else s.removeAttribute("type");
+    });
+    return "<!DOCTYPE html>\n" + root.outerHTML.replace(/&nbsp;/g, " ") + "\n";
+  }
+
+  $("save").onclick = function () {
+    if (!cur) return;
+    var depth = cur.path.split("/").length - 1, prefix = new Array(depth + 1).join("../");
+    var html = serialize(prefix), keys = Object.keys(pending).filter(function (k) { return frame.contentDocument.querySelector('img[data-ed-new="' + k + '"]'); });
+    $("save").disabled = true; status("Enregistrement...");
+    var chain = Promise.resolve();
+    keys.forEach(function (k) {
+      [[0, "640"], [1, "1400"]].forEach(function (v) {
+        chain = chain.then(function () {
+          return blobToB64(pending[k][v[0]].blob).then(function (b64) {
+            return gh("/contents/assets/img/" + k + "-" + v[1] + ".webp", { method: "PUT", body: JSON.stringify({ message: "Photo ajoutée depuis l'éditeur", content: b64, branch: BRANCH }) });
+          });
+        });
+      });
+    });
+    chain.then(function () {
+      return gh("/contents/" + cur.path, { method: "PUT", body: JSON.stringify({ message: "Modification depuis l'éditeur : " + cur.path, content: textToB64(html), sha: cur.sha, branch: BRANCH }) });
+    }).then(function (j) {
+      cur.sha = j.content.sha;
+      // Les photos sont maintenant en ligne : on retire les marqueurs côté éditeur.
+      Array.prototype.forEach.call(frame.contentDocument.querySelectorAll("img[data-ed-new]"), function (n) {
+        var k = n.getAttribute("data-ed-new");
+        n.removeAttribute("data-ed-new");
+        n.src = SITE + "assets/img/" + k + "-640.webp"; n.removeAttribute("srcset");
+      });
+      pending = {}; setDirty(false);
+      status("Enregistré. En ligne dans environ 1 minute.");
+    }).catch(function (e) {
+      $("save").disabled = false;
+      status(e.status === 409 ? "La page a changé ailleurs. Clique sur Annuler pour la recharger." : "Échec : " + e.message, true);
+    });
+  };
+
+  $("undo").onclick = function () { if (cur && confirmLeave()) load(cur.path); };
+  function confirmLeave() { return !dirty || window.confirm("Tu as des modifications non enregistrées. Les abandonner ?"); }
+  $("page").onchange = function () {
+    if (!confirmLeave()) { this.value = cur.path; return; }
+    load(this.value);
+  };
+  $("vDesk").onclick = function () { frame.classList.remove("mob"); this.classList.add("on"); $("vMob").classList.remove("on"); };
+  $("vMob").onclick = function () { frame.classList.add("mob"); this.classList.add("on"); $("vDesk").classList.remove("on"); };
+  $("more").onclick = function () {
+    var c = window.prompt("Tape 1 pour voir l'historique des versions sur GitHub, 2 pour ouvrir le site, 3 pour te déconnecter de cet ordinateur.");
+    if (c === "1") window.open("https://github.com/" + OWNER + "/" + REPO + "/commits/" + BRANCH, "_blank");
+    if (c === "2") window.open(SITE + (cur ? cur.path.replace(/index\.html$/, "") : ""), "_blank");
+    if (c === "3") { localStorage.removeItem("tb_gh_token"); location.reload(); }
+  };
+  window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  if (token) start(); else showSetup();
+})();
+</script>
+</body>
+</html>

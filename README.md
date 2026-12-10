@@ -18,6 +18,12 @@ Le mot-clé (`slug`) doit être identique aux deux endroits.
 - Edge Function `site-lead` : enregistre le contact, l'ajoute dans Brevo, envoie l'e-mail
 - Edge Function `stripe-echeances` : arrête automatiquement les paiements en 4 fois après la 4e mensualité
 
+## Modifier les textes et les photos (éditeur visuel)
+
+Ouvre `/editeur/` sur le site, sur ordinateur. Choisis la page, clique sur un texte pour l'écrire, sur une photo pour la remplacer ou la recadrer, sur un lien pour changer son adresse, puis « Enregistrer ». Le site est à jour environ 1 minute après. Chaque enregistrement crée une version dans l'historique GitHub : on peut toujours revenir en arrière.
+
+La première fois, l'éditeur demande une clé GitHub limitée à ce dépôt (Contents : Read and write). Elle reste dans le navigateur de l'ordinateur.
+
 ## Modifier le site à la main (depuis GitHub, même sur téléphone)
 Les fichiers HTML sont maintenant la version de référence : tu peux les modifier directement.
 

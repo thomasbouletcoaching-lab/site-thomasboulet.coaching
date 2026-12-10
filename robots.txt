@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /mes-leads/
+Disallow: /editeur/
 Disallow: /merci/
 Sitemap: https://thomasbouletcoaching-lab.github.io/site-thomasboulet.coaching/sitemap.xml
