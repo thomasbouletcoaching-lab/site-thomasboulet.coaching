@@ -40,6 +40,15 @@ button:disabled{opacity:.4;cursor:default}
 .setup input{width:100%;padding:10px 12px;border:1.5px solid #D9CEBC;border-radius:10px;margin:8px 0 14px;background:#fff}
 .small{font-size:12px;color:#5B544A}
 a{color:inherit}
+.modal{position:fixed;inset:0;background:rgba(20,18,15,.75);display:flex;align-items:center;justify-content:center;z-index:50}
+.mbox{background:#F4EEE3;border-radius:14px;padding:20px;max-width:94vw}
+.mbox h3{margin:0 0 6px}
+.vp{position:relative;overflow:hidden;background:#222;margin:12px auto;cursor:grab;touch-action:none;border-radius:6px}
+.vp.drag{cursor:grabbing}
+.vp img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none}
+.vp::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#fff4 1px,transparent 1px) 0 33.33%/100% 33.33%,linear-gradient(90deg,#fff4 1px,transparent 1px) 33.33% 0/33.33% 100%}
+.mrow{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:10px}
+.mrow input{flex:1}
 </style>
 </head>
 <body>
@@ -88,10 +97,8 @@ a{color:inherit}
         <label>Remplacer la photo</label>
         <input type="file" id="iFile" accept="image/*">
         <p class="small">JPG ou PNG. L’éditeur la réduit et la convertit tout seul. Une photo d’iPhone en HEIC : envoie-la d’abord en JPG (AirDrop la convertit).</p>
-        <label>Cadrage horizontal <span id="xv"></span></label>
-        <input type="range" id="iX" min="0" max="100">
-        <label>Cadrage vertical <span id="yv"></span></label>
-        <input type="range" id="iY" min="0" max="100">
+        <p style="margin-top:12px"><button class="main" id="iCrop">Recadrer et zoomer</button></p>
+        <p class="small">Fais glisser la photo pour la placer, zoome avec le curseur ou la molette.</p>
         <label>Description (pour Google et l'accessibilité)</label>
         <textarea id="iAlt" rows="3"></textarea>
         <p style="margin-top:14px"><button id="iClose">Fermer</button></p>
@@ -105,6 +112,16 @@ a{color:inherit}
         <p style="margin-top:14px"><button id="lClose">Fermer</button></p>
       </div>
     </div>
+  </div>
+</div>
+
+<div id="cropM" class="modal hide">
+  <div class="mbox">
+    <h3>Recadrer la photo</h3>
+    <p class="small">Le cadre a la même forme que sur le site. Fais glisser la photo, zoome, puis valide.</p>
+    <div class="vp" id="vp"><img id="cImg" alt=""></div>
+    <div class="mrow"><span class="small">Zoom</span><input type="range" id="cZoom" min="1" max="4" step="0.01" value="1"></div>
+    <div class="mrow"><button id="cCancel">Annuler</button><button class="main" id="cOk">Valider le cadrage</button></div>
   </div>
 </div>
 
@@ -252,26 +269,13 @@ a{color:inherit}
   }
   $("iClose").onclick = closePanels; $("lClose").onclick = closePanels;
 
-  function posOf(img) {
-    var p = (img.style.objectPosition || "50% 50%").split(/\s+/);
-    var f = function (v) { if (v === "left" || v === "top") return 0; if (v === "right" || v === "bottom") return 100; if (v === "center") return 50; var n = parseFloat(v); return isNaN(n) ? 50 : n; };
-    return [f(p[0]), f(p[1] || p[0])];
-  }
   function selectImg(img) {
     closePanels(); selImg = img; img.setAttribute("data-ed-sel", "1");
     $("pHelp").classList.add("hide"); $("pImg").classList.remove("hide");
     $("iPrev").src = img.currentSrc || img.src;
-    var p = posOf(img); $("iX").value = p[0]; $("iY").value = p[1]; $("xv").textContent = p[0] + " %"; $("yv").textContent = p[1] + " %";
     $("iAlt").value = img.getAttribute("alt") || "";
     $("iFile").value = "";
   }
-  function setPos() {
-    if (!selImg) return;
-    var x = $("iX").value, y = $("iY").value;
-    selImg.style.objectPosition = x + "% " + y + "%";
-    $("xv").textContent = x + " %"; $("yv").textContent = y + " %"; setDirty(true);
-  }
-  $("iX").oninput = setPos; $("iY").oninput = setPos;
   $("iAlt").oninput = function () { if (selImg) { selImg.setAttribute("alt", $("iAlt").value); setDirty(true); } };
 
   function selectLink(a) {
@@ -312,6 +316,75 @@ a{color:inherit}
     }).catch(function (e) { status(e.message, true); });
   };
 
+  /* ---------- Recadrer ---------- */
+  var C = null; // état du recadrage
+  function bestSrc(img) {
+    var ss = img.getAttribute("srcset"), best = img.currentSrc || img.src, bw = 0;
+    if (ss) ss.split(",").forEach(function (part) {
+      var m = part.trim().split(/\s+/), w = parseInt(m[1], 10) || 0;
+      if (w > bw) { bw = w; best = m[0]; }
+    });
+    return new URL(best, img.baseURI).href;
+  }
+  function cApply() {
+    var s = C.base * C.zoom, iw = C.nw * s, ih = C.nh * s;
+    C.x = Math.min(0, Math.max(C.vw - iw, C.x)); C.y = Math.min(0, Math.max(C.vh - ih, C.y));
+    $("cImg").style.transform = "translate(" + C.x + "px," + C.y + "px) scale(" + s + ")";
+  }
+  $("iCrop").onclick = function () {
+    if (!selImg) return;
+    var r = selImg.getBoundingClientRect(), ratio = r.width / r.height || 1;
+    var vw = Math.min(560, window.innerWidth * 0.85), vh = vw / ratio;
+    if (vh > window.innerHeight * 0.6) { vh = window.innerHeight * 0.6; vw = vh * ratio; }
+    var vp = $("vp"); vp.style.width = vw + "px"; vp.style.height = vh + "px";
+    var src = selImg.getAttribute("data-ed-new") ? selImg.src : bestSrc(selImg);
+    status("Chargement de la photo...");
+    var im = $("cImg"); im.onload = function () {
+      var nw = im.naturalWidth, nh = im.naturalHeight, base = Math.max(vw / nw, vh / nh);
+      C = { nw: nw, nh: nh, vw: vw, vh: vh, base: base, zoom: 1, x: (vw - nw * base) / 2, y: (vh - nh * base) / 2, ratio: ratio, img: selImg };
+      $("cZoom").value = 1; cApply(); $("cropM").classList.remove("hide"); status("");
+    };
+    im.onerror = function () { status("Impossible d'ouvrir cette photo pour la recadrer.", true); };
+    im.src = src;
+  };
+  (function () {
+    var vp = $("vp"), drag = null;
+    vp.addEventListener("pointerdown", function (e) { if (!C) return; drag = { x: e.clientX, y: e.clientY, ox: C.x, oy: C.y }; vp.classList.add("drag"); vp.setPointerCapture(e.pointerId); });
+    vp.addEventListener("pointermove", function (e) { if (!drag) return; C.x = drag.ox + e.clientX - drag.x; C.y = drag.oy + e.clientY - drag.y; cApply(); });
+    var end = function () { drag = null; vp.classList.remove("drag"); };
+    vp.addEventListener("pointerup", end); vp.addEventListener("pointercancel", end);
+    function zoomTo(z, cx, cy) {
+      z = Math.max(1, Math.min(4, z)); var s0 = C.base * C.zoom, s1 = C.base * z;
+      C.x = cx - (cx - C.x) * s1 / s0; C.y = cy - (cy - C.y) * s1 / s0; C.zoom = z; $("cZoom").value = z; cApply();
+    }
+    vp.addEventListener("wheel", function (e) { if (!C) return; e.preventDefault(); var r = vp.getBoundingClientRect(); zoomTo(C.zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    $("cZoom").oninput = function () { if (C) zoomTo(parseFloat(this.value), C.vw / 2, C.vh / 2); };
+  })();
+  $("cCancel").onclick = function () { $("cropM").classList.add("hide"); C = null; };
+  function cropTo(maxW) {
+    var s = C.base * C.zoom, sx = -C.x / s, sy = -C.y / s, sw = C.vw / s, sh = C.vh / s;
+    var w = Math.round(Math.min(maxW, sw)), h = Math.round(w / C.ratio);
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    c.getContext("2d").drawImage($("cImg"), sx, sy, sw, sh, 0, 0, w, h);
+    return new Promise(function (ok, ko) { c.toBlob(function (b) { b ? ok({ blob: b, w: w, h: h }) : ko(new Error("Recadrage impossible")); }, "image/webp", 0.85); });
+  }
+  $("cOk").onclick = function () {
+    if (!C) return;
+    var img = C.img, old = img.getAttribute("data-ed-new");
+    var base = old ? old.replace(/-c\d+$/, "") : "perso-" + Date.now().toString(36) + "-" + ((img.getAttribute("src") || "photo").split("/").pop().replace(/-\d+\.webp$|\.[a-z]+$/g, "").slice(0, 30).toLowerCase().replace(/[^a-z0-9-]+/g, "-"));
+    var key = base + "-c" + Date.now().toString(36).slice(-4);
+    Promise.all([cropTo(640), cropTo(1400)]).then(function (r) {
+      if (old) delete pending[old];
+      pending[key] = r;
+      var small = URL.createObjectURL(r[0].blob), big = URL.createObjectURL(r[1].blob);
+      img.src = small; img.srcset = small + " 640w, " + big + " " + r[1].w + "w";
+      img.setAttribute("width", r[0].w); img.setAttribute("height", r[0].h);
+      img.style.objectPosition = ""; img.setAttribute("data-ed-new", key);
+      $("iPrev").src = small; $("cropM").classList.add("hide"); C = null;
+      setDirty(true); status("Cadrage prêt, clique sur Enregistrer");
+    }).catch(function (e) { status(e.message, true); });
+  };
+
   /* ---------- Enregistrer ---------- */
   function serialize(prefix) {
     var root = frame.contentDocument.documentElement.cloneNode(true);
@@ -338,7 +411,7 @@ a{color:inherit}
     Array.prototype.forEach.call(root.querySelectorAll("img[data-ed-new]"), function (n) {
       var k = n.getAttribute("data-ed-new"), r = pending[k];
       n.setAttribute("src", prefix + "assets/img/" + k + "-640.webp");
-      n.setAttribute("srcset", prefix + "assets/img/" + k + "-640.webp 640w, " + prefix + "assets/img/" + k + "-1400.webp " + r[1].w + "w");
+      n.setAttribute("srcset", prefix + "assets/img/" + k + "-640.webp " + r[0].w + "w, " + prefix + "assets/img/" + k + "-1400.webp " + r[1].w + "w");
       n.removeAttribute("data-ed-new");
     });
     Array.prototype.forEach.call(root.querySelectorAll("script[data-ed-type]"), function (s) {
