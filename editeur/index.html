@@ -218,6 +218,14 @@ a{color:inherit}
       el.setAttribute("data-ed-style", el.hasAttribute("style") ? el.getAttribute("style") : "\u0000");
     });
     d.addEventListener("input", function () { setDirty(true); });
+    // Entrée : retour à la ligne simple dans un paragraphe, rien dans un titre ou un bouton.
+    d.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      var ed = e.target.closest && e.target.closest("[contenteditable=true]"); if (!ed) return;
+      e.preventDefault();
+      if (/^(H[1-6]|A|BUTTON|SUMMARY|LABEL)$/.test(ed.tagName)) return;
+      d.execCommand("insertLineBreak");
+    });
     d.addEventListener("paste", function (e) {
       e.preventDefault();
       var t = (e.clipboardData || window.clipboardData).getData("text/plain");
@@ -309,6 +317,18 @@ a{color:inherit}
     var root = frame.contentDocument.documentElement.cloneNode(true);
     Array.prototype.forEach.call(root.querySelectorAll("[data-ed]"), function (n) { n.parentNode.removeChild(n); });
     Array.prototype.forEach.call(root.querySelectorAll("[contenteditable]"), function (n) { n.removeAttribute("contenteditable"); n.removeAttribute("spellcheck"); });
+    // Nettoyage de ce que Chrome ajoute en éditant : blocs <div>, <span> colorés, correcteur.
+    Array.prototype.forEach.call(root.querySelectorAll("[contenteditable] div"), function (n) {
+      var f = n.ownerDocument.createDocumentFragment();
+      if (n.previousSibling) f.appendChild(n.ownerDocument.createElement("br"));
+      while (n.firstChild) f.appendChild(n.firstChild);
+      if (f.lastChild && f.lastChild.nodeName === "BR" && f.childNodes.length > 1 && n.previousSibling) f.removeChild(f.lastChild);
+      n.parentNode.replaceChild(f, n);
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[contenteditable] span:not([data-ed-style]), [contenteditable] font"), function (n) {
+      while (n.firstChild) n.parentNode.insertBefore(n.firstChild, n); n.parentNode.removeChild(n);
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[spellcheck]"), function (n) { n.removeAttribute("spellcheck"); });
     Array.prototype.forEach.call(root.querySelectorAll("[data-ed-style]"), function (n) {
       var v = n.getAttribute("data-ed-style"); n.removeAttribute("data-ed-style");
       if (v === "\u0000") n.removeAttribute("style"); else n.setAttribute("style", v);
