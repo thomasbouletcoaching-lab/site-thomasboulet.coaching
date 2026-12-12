@@ -34,3 +34,9 @@ Les fichiers HTML sont maintenant la version de référence : tu peux les modifi
 - **Recadrer une photo** : dans la balise de l'image, ajoute ou modifie `style="object-position:50% 30%"`
   (premier chiffre : gauche-droite, second : haut-bas).
 - **Prix, liens, offres ouvertes ou « Bientôt »** : `assets/js/config.js`.
+
+## Boutique
+
+Le catalogue est dans `outils/boutique_produits.py` (un bloc par produit : titre, prix, contenu, FAQ, action).
+Pour mettre un produit en vente : remplace son `action` par `("lien", "https://buy.stripe.com/...")` et son `statut` par `"dispo"`.
+Puis lance `python3 outils/boutique_build.py` : la boutique, les pages de vente et le plan du site sont régénérés.

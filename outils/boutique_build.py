@@ -1,0 +1,150 @@
+# -*- coding: utf-8 -*-
+"""Génère /boutique/index.html et une page de vente par produit (/boutique/<id>/index.html).
+Lancer depuis la racine du dépôt : python3 outils/boutique_build.py"""
+import html, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from boutique_produits import P, DOMAINES, CHARTE
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "https://thomasbouletcoaching-lab.github.io/site-thomasboulet.coaching/"
+TPL = open(os.path.join(ROOT, "outils", "boutique_gabarit.html")).read()
+BYID = {p["id"]: p for p in P}
+e = lambda s: html.escape(s, quote=True)
+
+TYPE_ICON = {"E-book": "¶", "Google Sheet": "▦", "Template Notion": "◧", "Programme": "◆", "Défi 40 jours": "40", "Formation": "▶", "Accompagnement": "✦", "Application": "◉", "Pack": "❒"}
+
+def cover(p, small=False):
+    dom, col = DOMAINES[p["dom"]]
+    cls = "pcover" + (" sm" if small else "") + (" free" if p["gratuit"] else "")
+    return (f'<div class="{cls}" style="--pc:{col}" aria-hidden="true"><span class="pc-ic">{TYPE_ICON.get(p["type"], "◆")}</span>'
+            f'<span class="pc-ty">{e(p["type"])}</span><span class="pc-t">{e(p["titre"])}</span>'
+            f'<span class="pc-a">Thomas Boulet</span></div>')
+
+def status(p):
+    return '<span class="pstat ok">Disponible</span>' if p["statut"] == "dispo" else '<span class="pstat">Bientôt</span>'
+
+def cta(p, up):
+    k, v = p["action"]
+    t = e(p["titre"])
+    if k == "ressource":
+        return f'<a class="btn btn-ink btn-lg" href="{up}ressources/?r={v}">Recevoir gratuitement <span class="ar">→</span></a>'
+    if k == "lien":
+        return f'<a class="btn btn-ink btn-lg" href="{v}" target="_blank" rel="noopener">Acheter maintenant <span class="ar">→</span></a>'
+    if k == "page":
+        url = v.replace("../../", up)
+        return f'<a class="btn btn-ink btn-lg" href="{url}">Découvrir l\'offre <span class="ar">→</span></a>'
+    txt = f"Laisse ton prénom et ton e-mail : je te préviens dès que « {p['titre']} » est disponible."
+    return (f'<a class="btn btn-ink btn-lg" href="#" data-lead="{v}" data-titre="{t}" data-kicker="Bientôt" '
+            f'data-texte="{e(txt)}" data-bouton="Me prévenir ">Être prévenu de la sortie <span class="ar">→</span></a>')
+
+def page(title, desc, canon, body, up, current_boutique=True, extra_js=""):
+    s = TPL
+    s = s.replace("{{TITLE}}", e(title)).replace("{{DESC}}", e(desc)).replace("{{CANON}}", canon)
+    s = s.replace("{{MAIN}}", body).replace("{{JS}}", extra_js)
+    s = s.replace("{{UP}}", up)
+    return s
+
+def card(p, up):
+    dom, col = DOMAINES[p["dom"]]
+    return (f'<a class="pcard" href="{up}boutique/{p["id"]}/" data-dom="{p["dom"]}" data-free="{1 if p["gratuit"] else 0}" style="--pc:{col}">'
+            f'{cover(p, True)}<div class="pcard-in"><p class="pcard-k">{e(p["type"])} · {e(dom)}</p>'
+            f'<h3 class="pcard-t">{e(p["titre"])}</h3><p class="pcard-p">{e(p["promesse"])}</p>'
+            f'<div class="pcard-f"><b>{e(p["prix"])}</b>{status(p)}</div></div></a>')
+
+def product_page(p):
+    up = "../../"
+    dom, col = DOMAINES[p["dom"]]
+    contenu = "".join(f'<li><i>{n:02d}</i><span>{e(c)}</span></li>' for n, c in enumerate(p["contenu"], 1))
+    faq = "".join(f'<details class="pfaq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in p["faq"])
+    if not p["gratuit"] and p["action"][0] != "ressource":
+        faq += f'<details class="pfaq"><summary>Et si je n\'ai pas les moyens ?</summary><p>{e(CHARTE)} Les ventes font vivre ma famille et financent la mission.</p></details>'
+    pour = ""
+    if p["pour"] or p["pas_pour"]:
+        pour = '<section class="sec-tight"><div class="wrap pfor">'
+        if p["pour"]:
+            pour += f'<div class="pfor-c yes"><p class="k">C\'est pour toi si</p><p>{e(p["pour"])}</p></div>'
+        if p["pas_pour"]:
+            pour += f'<div class="pfor-c no"><p class="k">Ce n\'est pas pour toi si</p><p>{e(p["pas_pour"])}</p></div>'
+        pour += '</div></section>'
+    res = f'<section class="sec-tight"><div class="wrap"><div class="pres rv"><p class="k">Le résultat</p><p class="pres-t">{e(p["resultat"])}</p></div></div></section>' if p["resultat"] else ""
+    nxt = BYID.get(p["ensuite"])
+    ens = f'<section class="sec-tight"><div class="wrap"><p class="k">Et ensuite</p><div class="pnext mt-s">{card(nxt, up)}</div></div></section>' if nxt else ""
+    charte = "" if p["gratuit"] else f'<p class="pcharte">{e(CHARTE)}</p>'
+    body = f'''
+<section class="phero" style="--pc:{col}"><div class="wrap phero-in">
+  <div class="rv">
+    <p class="pcrumb"><a href="{up}boutique/">Boutique</a> · <a href="{up}boutique/?d={p["dom"]}">{e(dom)}</a></p>
+    <p class="ptype">{e(p["type"])} {status(p)}</p>
+    <h1 class="ph1">{e(p["titre"])}</h1>
+    <p class="lead mt">{e(p["promesse"])}</p>
+    <div class="pbuy"><p class="pprice">{e(p["prix"])}</p>{cta(p, up)}</div>
+    {charte}
+  </div>
+  <div class="phero-cov rv">{cover(p)}</div>
+</div></section>
+{pour}
+<section class="sec-tight"><div class="wrap">
+  <p class="k">Ce que tu reçois</p>
+  <ol class="pinc mt-s">{contenu}</ol>
+</div></section>
+{res}
+{f'<section class="sec-tight"><div class="wrap pfaqs"><p class="k">Questions</p>{faq}</div></div></section>' if faq else ''}
+{ens}
+<section class="sec-tight"><div class="wrap"><div class="pend" style="--pc:{col}">
+  <div><p class="k">{e(p["type"])}</p><h2 class="mt-s">{e(p["titre"])}</h2><p class="pprice">{e(p["prix"])}</p></div>
+  <div>{cta(p, up)}</div>
+</div></div></section>
+'''
+    return page(f'{p["titre"]} · Boutique · Thomas Boulet', p["promesse"], f'{BASE}boutique/{p["id"]}/', body, up)
+
+def index_page():
+    up = "../"
+    chips = '<button class="chip" type="button" data-f="tout" aria-pressed="true">Tout</button>'
+    chips += '<button class="chip" type="button" data-f="gratuit" aria-pressed="false">Gratuit</button>'
+    chips += "".join(f'<button class="chip" type="button" data-f="{k}" aria-pressed="false">{e(v[0])}</button>' for k, v in DOMAINES.items())
+    vedettes = "".join(card(p, up) for p in P if p["vedette"])
+    order = {"Formation": 0, "Accompagnement": 1, "Application": 2, "Défi 40 jours": 3, "Pack": 4, "Programme": 5, "Google Sheet": 6, "Template Notion": 7, "E-book": 8}
+    allp = sorted(P, key=lambda p: (order.get(p["type"], 9), p["gratuit"] is False and 0 or 1))
+    cards = "".join(card(p, up) for p in allp)
+    n = len(P); nfree = sum(p["gratuit"] for p in P)
+    body = f'''
+<section class="bhero"><div class="wrap">
+  <p class="k">Boutique</p>
+  <h1 class="bh1">Tout ce que je propose, au même endroit.</h1>
+  <p class="lead mt" style="max-width:52ch">Formations, défis, programmes, outils et e-books : pour ton corps, ton âme et ton esprit. {n} ressources, dont {nfree} gratuites. Des prix bas, sans pression.</p>
+  <p class="pcharte" style="max-width:52ch">{e(CHARTE)}</p>
+</div></section>
+<section class="sec-tight"><div class="wrap">
+  <p class="k">À la une</p>
+  <div class="prail mt-s">{vedettes}</div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+  <div class="chips" role="group" aria-label="Domaines" style="margin-bottom:24px">{chips}</div>
+  <p class="bcount small" aria-live="polite"></p>
+  <div class="pgrid" id="shop">{cards}</div>
+  <p class="small mt-l">Paiement sécurisé par Stripe. Conditions dans les <a href="../cgv/">CGV</a>.</p>
+</div></section>
+'''
+    js = '''<script>(function(){var cs=document.querySelectorAll(".chip"),ps=document.querySelectorAll("#shop .pcard"),n=document.querySelector(".bcount");
+function f(v){var c=0;cs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===v)});ps.forEach(function(p){var ok=v==="tout"||(v==="gratuit"?p.dataset.free==="1":p.dataset.dom===v);p.hidden=!ok;if(ok)c++});n.textContent=c+" ressource"+(c>1?"s":"")}
+cs.forEach(function(b){b.addEventListener("click",function(){f(b.dataset.f);history.replaceState(null,"",b.dataset.f==="tout"?location.pathname:"?d="+b.dataset.f)})});
+var d=new URLSearchParams(location.search).get("d");f(d&&document.querySelector('.chip[data-f="'+d+'"]')?d:"tout")})();</script>'''
+    return page("Boutique · Thomas Boulet", "Formations, défis, programmes, outils et e-books de Thomas Boulet : foi, liberté, mariage, corps, finances et piano.", f"{BASE}boutique/", body, up, extra_js=js)
+
+def main():
+    open(os.path.join(ROOT, "boutique", "index.html"), "w").write(index_page())
+    for p in P:
+        d = os.path.join(ROOT, "boutique", p["id"])
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w").write(product_page(p))
+    # plan du site
+    sm = os.path.join(ROOT, "sitemap.xml")
+    s = open(sm).read()
+    s = re.sub(r"\s*<url><loc>[^<]*boutique/[^<]+/</loc></url>", "", s)
+    add = "".join(f"\n  <url><loc>{BASE}boutique/{p['id']}/</loc></url>" for p in P)
+    s = s.replace("</urlset>", add + "\n</urlset>")
+    open(sm, "w").write(s)
+    missing = [p["id"] + "->" + p["ensuite"] for p in P if p["ensuite"] and p["ensuite"] not in BYID]
+    print(len(P), "produits ;", "liens « ensuite » manquants :", missing or "aucun")
+
+main()
