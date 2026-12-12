@@ -570,3 +570,10 @@ main{counter-reset:ch}
 .pst i{font:600 13px/1 var(--sans);font-style:normal;color:var(--pc)}
 @media(min-width:760px){.pcompare{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.pstart{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.vlist{margin:32px 0;padding:24px 22px;background:var(--paper-2,#EFE8DC);border-radius:6px;border-left:3px solid var(--orange)}
+.vlist-k{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 14px}
+.vlist ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.vlist li{font:italic 400 17px/1.45 var(--serif);color:var(--ink)}
+.vlist cite{display:block;margin-top:4px;font:600 11px/1 var(--sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+@media(min-width:900px){.vlist ul{grid-template-columns:1fr 1fr;gap:18px 28px}}
