@@ -46,3 +46,10 @@ Puis lance `python3 outils/boutique_build.py` : la boutique, les pages de vente 
 Les liens de paiement (34 produits) sont dans `STRIPE`, dans `outils/boutique_produits.py`.
 Pour ouvrir la vente d'un produit : ajoute son lien de téléchargement dans `FICHIERS` (`"plan-anti-rechute": "https://..."`), puis relance `python3 outils/boutique_build.py`.
 Le bouton devient « Acheter maintenant », et la page /merci/ donne le fichier après le paiement.
+
+## Diagnostics (quiz) et calculateur de 1RM
+
+- Contenu des quiz : `outils/quiz_data.py` (questions, points par profil, plans d'action, recommandations `r:` ressource, `p:` produit, `u:` page).
+- Générer les pages : `python3 outils/quiz_build.py` (crée `diagnostic/`, `calculateur-1rm/`, met à jour le sitemap et écrit `outils/quiz_catalogue.sql`).
+- Capture des contacts : le formulaire du résultat envoie à la fonction `site-lead` avec la ressource `diag-<quiz>-<profil>` (lignes dans `site_catalogue`, à rejouer avec `quiz_catalogue.sql` si on ajoute un profil). Les réponses arrivent dans la colonne `notes` de `site_leads`, et le contact rejoint la liste Brevo de l'offre.
+- Le lien reçu par e-mail ouvre le résultat débloqué : `diagnostic/<quiz>/?p=<profil>`.
