@@ -32,6 +32,7 @@ EVO = [
     ('abdos-2022', 'Septembre 2022', '', '50% 30%'),
     ('double-biceps-2023', '2023', 'Autour de 92 kg.', '50% 30%'),
     ('salle-2024-biceps', '2024', '', '50% 30%'),
+    ('piscine-2024-face', 'Août 2024', '', '50% 30%'),
     ('shoot-2024-biceps', '3 septembre 2024', '', '50% 30%'),
     ('shoot-2024-dos', '3 septembre 2024', '', '50% 30%'),
 ]
@@ -137,6 +138,9 @@ P24 = ('      <p class="stamp">2024</p>\n'
        + pair(('salle-2024-face', 'Thomas en short dans un vestiaire, 2024', '2024.'), ('salle-2024-dos-biceps', 'Thomas de dos, double biceps, 2024', ''), '../')
        + pair(('salle-2024-biceps', 'Thomas, double biceps à la salle, 2024', ''), ('salle-2024-dos-pose', 'Thomas de dos à la salle, 2024', ''), '../')
        + pair(('salle-2024-miroir', 'Thomas torse nu devant le miroir, 2024', ''), ('salle-2024-dos', 'Thomas de dos dans le vestiaire, 2024', ''), '../')
+       + '      <p class="stamp">Août 2024</p>\n'
+       + pair(('piscine-2024-face', 'Thomas à la piscine, août 2024', 'Août 2024.'), ('piscine-2024-dos', 'Thomas de dos à la piscine, août 2024', ''), '../')
+       + '      <figure class="rv sfig port">' + img('miroir-2024', 'Thomas torse nu devant le miroir, août 2024') + '</figure>\n'
        + '      <p class="stamp">3 septembre 2024</p>\n'
        + pair(('shoot-2024-biceps', 'Thomas, double biceps, séance photo', ''), ('shoot-2024-dos', 'Thomas de dos, séance photo', ''), '../')
        + pair(('shoot-2024-abdos', 'Thomas, bras derrière la tête', ''), ('shoot-2024-dos-bras', 'Thomas de dos, bras le long du corps', ''), '../')
