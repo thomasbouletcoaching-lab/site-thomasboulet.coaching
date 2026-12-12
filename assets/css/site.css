@@ -117,7 +117,7 @@ body.lock{overflow:hidden}
 
 /* histoire avant/après */
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ba figure{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--paper-2)}
+.ba figure{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:2/3;background:var(--paper-2)}
 .ba figcaption{position:absolute;inset:auto 0 0 0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font:600 13px/1.2 var(--sans);letter-spacing:.04em}
 .ba figcaption b{display:block;font:400 clamp(34px,5vw,48px)/1 var(--disp)}
 .quote{font:italic 400 clamp(21px,2.4vw,25px)/1.4 var(--serif);margin-top:28px;padding-left:18px;border-left:3px solid var(--accent);max-width:34ch}
