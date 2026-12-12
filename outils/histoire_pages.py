@@ -35,6 +35,9 @@ EVO = [
     ('piscine-2024-face', 'Août 2024', '', '50% 30%'),
     ('shoot-2024-biceps', '3 septembre 2024', '', '50% 30%'),
     ('shoot-2024-dos', '3 septembre 2024', '', '50% 30%'),
+    ('nov-2025-face', 'Novembre 2025', '', '50% 30%'),
+    ('avr-2026-biceps', 'Avril 2026', '', '50% 30%'),
+    ('juil-2026-biceps', 'Juillet 2026', '', '50% 30%'),
 ]
 
 def evo(pre, title='Mon évolution physique, en photos'):
@@ -133,7 +136,7 @@ def outro(text, ctas):
 # ---------- 2. Page physique ----------
 cx = chap('complexe'); co = chap('corps'); va = chap('vanite')
 corps_photos = between(co, '      <p>Le jour de mon inscription', '      <p>J\'étais plus musclé')
-plage = re.search(r'      <div class="rv sfig2"><figure><img src="\.\./assets/img/dos-plage-640.*?</div>\n', co).group(0)
+plage = re.search(r'      <figure class="rv sfig port"><img src="\.\./assets/img/dos-plage-640.*?</figure>\n', co).group(0)
 P24 = ('      <p class="stamp">2024</p>\n'
        + pair(('salle-2024-face', 'Thomas en short dans un vestiaire, 2024', '2024.'), ('salle-2024-dos-biceps', 'Thomas de dos, double biceps, 2024', ''), '../')
        + pair(('salle-2024-biceps', 'Thomas, double biceps à la salle, 2024', ''), ('salle-2024-dos-pose', 'Thomas de dos à la salle, 2024', ''), '../')
@@ -145,12 +148,21 @@ P24 = ('      <p class="stamp">2024</p>\n'
        + pair(('shoot-2024-biceps', 'Thomas, double biceps, séance photo', ''), ('shoot-2024-dos', 'Thomas de dos, séance photo', ''), '../')
        + pair(('shoot-2024-abdos', 'Thomas, bras derrière la tête', ''), ('shoot-2024-dos-bras', 'Thomas de dos, bras le long du corps', ''), '../')
        + pair(('shoot-2024-bras', 'Thomas, biceps', ''), ('shoot-2024-dorsaux', 'Thomas, ouverture des dorsaux', ''), '../')
-       + pair(('shoot-2024-profil', 'Thomas de profil, triceps', ''), ('shoot-2024-dos-large', 'Thomas de dos, dorsaux', ''), '../'))
+       + pair(('shoot-2024-profil', 'Thomas de profil, triceps', ''), ('shoot-2024-dos-large', 'Thomas de dos, dorsaux', ''), '../')
+       + '      <p class="stamp">Novembre 2025</p>\n'
+       + pair(('nov-2025-face', 'Thomas, biceps, novembre 2025', 'Novembre 2025.'), ('nov-2025-dos', 'Thomas de dos, double biceps, novembre 2025', ''), '../')
+       + '      <p class="stamp">2026</p>\n'
+       + '      <figure class="rv sfig port">' + img('jan-2026-face', 'Thomas torse nu au vestiaire, janvier 2026') + '<figcaption>Janvier 2026.</figcaption></figure>\n'
+       + pair(('avr-2026-biceps', 'Thomas, double biceps, avril 2026', 'Avril 2026.'), ('avr-2026-dos', 'Thomas de dos, double biceps, avril 2026', ''), '../')
+       + pair(('avr-2026-profil', 'Thomas de profil, avril 2026', ''), ('juin-2026-miroir', 'Thomas au vestiaire, juin 2026', 'Juin 2026.'), '../')
+       + pair(('juil-2026-biceps', 'Thomas, biceps, juillet 2026', 'Juillet 2026.'), ('juil-2026-dos', 'Thomas de dos, biceps, juillet 2026', ''), '../')
+       + '      <p class="stamp">Octobre 2026</p>\n'
+       + '      <p>Tractions lestées à 60 kg. Dips avec 100 kg accrochés à la ceinture.</p>\n')
 vanite_phys = (between(va, '      <p>Pendant des années, j\'ai couru', '      <p>Au piano, c\'était pareil')
                + between(va, '      <p>Aujourd\'hui, je m\'entraîne toujours', '      <p>Nous sommes corps'))
 phys = (hero('physique', 'Mon histoire · Le physique', 'De tout maigre à 92 kg.',
              '<p class="lead mt">J\'ai fourni beaucoup d\'efforts pour prendre du muscle et gagner 40 kg. Voici le chemin, en photos.</p>',
-             ba(('avant-14-ans', 'Thomas à 14 ans, très mince', '<b>14 ans</b>'), ('shoot-2024-biceps', 'Thomas en 2024, musclé', '<b>2024</b>')))
+             ba(('avant-14-ans', 'Thomas à 14 ans, très mince', '<b>14 ans</b>'), ('avr-2026-biceps', 'Thomas en 2026, musclé', '<b>2026</b>')))
         + wrapsec('      ' + evo('../') + '\n')
         + wrapsec('      <h3 id="debuts">Plus de muscle, le même complexe</h3>\n' + cx)
         + wrapsec('      <h3 id="salle">En salle</h3>\n' + corps_photos
