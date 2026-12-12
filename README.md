@@ -53,3 +53,6 @@ Le bouton devient « Acheter maintenant », et la page /merci/ donne le fichier 
 - Générer les pages : `python3 outils/quiz_build.py` (crée `diagnostic/`, `calculateur-1rm/`, met à jour le sitemap et écrit `outils/quiz_catalogue.sql`).
 - Capture des contacts : le formulaire du résultat envoie à la fonction `site-lead` avec la ressource `diag-<quiz>-<profil>` (lignes dans `site_catalogue`, à rejouer avec `quiz_catalogue.sql` si on ajoute un profil). Les réponses arrivent dans la colonne `notes` de `site_leads`, et le contact rejoint la liste Brevo de l'offre.
 - Le lien reçu par e-mail ouvre le résultat débloqué : `diagnostic/<quiz>/?p=<profil>`.
+
+## Histoire : pages Physique et Musique
+`python3 outils/histoire_pages.py` régénère /mon-histoire/physique/ et /mon-histoire/musique/ à partir de l’histoire complète, et met à jour le défilement d’évolution et les onglets. À relancer après chaque modification de mon-histoire/index.html.
