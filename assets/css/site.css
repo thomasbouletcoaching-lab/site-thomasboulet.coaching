@@ -651,3 +651,5 @@ main{counter-reset:ch}
 .et-card h3{margin-top:8px;font:500 24px/1.2 var(--serif);color:var(--bone)}
 .et-card p{margin-top:6px;color:#CFC8BC;font-size:16px;line-height:1.55}
 .et-end{margin-top:6px;color:#DAD5CC;font-size:17px;line-height:1.6}.et-end b{color:var(--bone)}
+.rlist a{min-width:0}
+@media(max-width:700px){.rlist a{flex-direction:column;align-items:flex-start;gap:4px}.rlist small{order:-1;white-space:normal;font:600 11px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase}}
