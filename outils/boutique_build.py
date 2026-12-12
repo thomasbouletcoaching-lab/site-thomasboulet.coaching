@@ -71,6 +71,42 @@ def card(p, up):
             f'<h3 class="pcard-t">{e(p["titre"])}</h3><p class="pcard-p">{e(p["promesse"])}</p>'
             f'<div class="pcard-f"><b>{e(p["prix"])}</b>{status(p)}</div></div></a>')
 
+EBOOKS = [x for x in P if x["type"] == "E-book" and not x["gratuit"] and x["id"] != "sbd-mastery"]
+VALEUR = sum(int(x["prix"].split()[0]) for x in EBOOKS)
+
+def free_start(p):
+    """Ressource gratuite du même domaine, pour commencer sans payer (effet du gratuit, petit premier pas)."""
+    if p["gratuit"]:
+        return None
+    c = [x for x in P if x["dom"] == p["dom"] and x["gratuit"] and x["id"] != p["id"]]
+    c.sort(key=lambda x: (x["statut"] != "dispo", x["type"] != "E-book"))
+    return c[0] if c else None
+
+def author(up):
+    txt = ("23 ans, coach sportif diplômé STAPS, mari et papa. De 52 à 92 kg, libéré d'une addiction de près de 10 ans, "
+           "musicien autodidacte. Je transmets ce que j'ai vécu, pas une théorie.")
+    return ('<section class="sec-tight"><div class="wrap"><div class="pauth rv">'
+            f'<img src="{up}assets/img/coach-bras-croises-640.webp" alt="Thomas Boulet" loading="lazy" decoding="async">'
+            f'<div><p class="k">Écrit par</p><p class="pauth-n">Thomas Boulet</p><p class="pauth-p">{e(txt)}</p>'
+            f'<a class="pil-link" style="color:var(--ink)" href="{up}mon-histoire/">Lire mon histoire</a></div></div></div></section>')
+
+def extras(p, up):
+    out = ""
+    # ancrage honnête : le pack, valeur réelle = somme des prix
+    if p in EBOOKS:
+        pack = BYID["bibliotheque-homme-de-dieu"]
+        out += (f'<section class="sec-tight"><div class="wrap"><div class="pcompare rv">'
+                f'<div class="pc-opt"><p class="k">Ce guide</p><p class="pc-pr">{e(p["prix"])}</p><p>{e(p["titre"])}</p></div>'
+                f'<div class="pc-opt best"><span class="pc-badge">Le plus avantageux</span><p class="k">Les {len(EBOOKS)} guides</p><p class="pc-pr">97 €</p>'
+                f'<p>Celui-ci et les {len(EBOOKS)-1} autres. Valeur séparée : {VALEUR} €, soit {VALEUR-97} € d\'économie.</p>'
+                f'<a class="pil-link" style="color:var(--ink)" href="{up}boutique/{pack["id"]}/">Voir la bibliothèque</a></div></div></div></section>')
+    f = free_start(p)
+    if f:
+        out += (f'<section class="sec-tight"><div class="wrap"><div class="pfree rv"><p class="k">Pas encore prêt ?</p>'
+                f'<p class="pfree-t">Commence gratuitement avec « {e(f["titre"])} ».</p>'
+                f'<a class="btn btn-line" href="{up}boutique/{f["id"]}/">Découvrir la ressource gratuite <span class="ar">→</span></a></div></div></section>')
+    return out
+
 def product_page(p):
     up = "../../"
     dom, col = DOMAINES[p["dom"]]
@@ -90,6 +126,12 @@ def product_page(p):
     nxt = BYID.get(p["ensuite"])
     ens = f'<section class="sec-tight"><div class="wrap"><p class="k">Et ensuite</p><div class="pnext mt-s">{card(nxt, up)}</div></div></section>' if nxt else ""
     charte = "" if p["gratuit"] else f'<p class="pcharte">{e(CHARTE)}</p>'
+    note = {"fraternite-ecclesia": "Soit 1,60 € par jour. Sans engagement.",
+            "bibliotheque-homme-de-dieu": f"Valeur séparée : {VALEUR} €. Tu économises {VALEUR-97} €.",
+            "formation-ecclesia": "Ou 6 × 219 €, ou 12 × 109 €.",
+            "coaching-12-semaines": "Paiement possible en 4 fois."}.get(p["id"], "")
+    if note:
+        charte = f'<p class="pnote">{e(note)}</p>' + charte
     body = f'''
 <section class="phero" style="--pc:{col}"><div class="wrap phero-in">
   <div class="rv">
@@ -109,6 +151,8 @@ def product_page(p):
 </div></section>
 {res}
 {f'<section class="sec-tight"><div class="wrap pfaqs"><p class="k">Questions</p>{faq}</div></div></section>' if faq else ''}
+{extras(p, up)}
+{author(up)}
 {ens}
 <section class="sec-tight"><div class="wrap"><div class="pend" style="--pc:{col}">
   <div><p class="k">{e(p["type"])}</p><h2 class="mt-s">{e(p["titre"])}</h2><p class="pprice">{e(p["prix"])}</p></div>
@@ -126,6 +170,9 @@ def index_page():
     order = {"Formation": 0, "Accompagnement": 1, "Application": 2, "Défi 40 jours": 3, "Pack": 4, "Programme": 5, "Google Sheet": 6, "Template Notion": 7, "E-book": 8}
     allp = sorted(P, key=lambda p: (order.get(p["type"], 9), p["gratuit"] is False and 0 or 1))
     cards = "".join(card(p, up) for p in allp)
+    START = [("Je tombe et je retombe", "trente-jours-de-purete"), ("Je me sens loin de Dieu", "revenir"), ("Je veux reprendre mon corps", "sept-jours-corps-esprit"),
+             ("Je pense au mariage", "suis-je-pret"), ("Je suis papa et débordé", "le-pere-present"), ("Mes finances me stressent", "budget-homme-qui-batit")]
+    starts = "".join(f'<a class="pst" href="{up}boutique/{i}/" style="--pc:{DOMAINES[BYID[i]["dom"]][1]}"><span>{e(q)}</span><b>{e(BYID[i]["titre"])}</b><i>Gratuit →</i></a>' for q, i in START)
     n = len(P); nfree = sum(p["gratuit"] for p in P)
     body = f'''
 <section class="bhero"><div class="wrap">
@@ -133,6 +180,10 @@ def index_page():
   <h1 class="bh1">Tout ce que je propose, au même endroit.</h1>
   <p class="lead mt" style="max-width:52ch">Formations, défis, programmes, outils et e-books : pour ton corps, ton âme et ton esprit. {n} ressources, dont {nfree} gratuites. Des prix bas, sans pression.</p>
   <p class="pcharte" style="max-width:52ch">{e(CHARTE)}</p>
+</div></section>
+<section class="sec-tight"><div class="wrap">
+  <p class="k">Par où commencer ?</p>
+  <div class="pstart mt-s">{starts}</div>
 </div></section>
 <section class="sec-tight"><div class="wrap">
   <p class="k">À la une</p>
