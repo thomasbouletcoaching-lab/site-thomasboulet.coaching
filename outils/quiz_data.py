@@ -21,7 +21,7 @@ Q["bilan"] = {
     "titre": "Le bilan de l'homme",
     "court": "Bilan global",
     "accroche": "Corps, foi, liberté, couple, finances, musique : où en es-tu vraiment ?",
-    "intro": "12 questions, 2 minutes. Tu obtiens ta note sur les 6 piliers de ma méthode et ton chantier prioritaire. Réponds honnêtement : personne ne voit tes réponses.",
+    "intro": "12 questions, 2 minutes. Tu obtiens ta note sur 6 domaines de ta vie et ton chantier prioritaire. Réponds honnêtement : personne ne voit tes réponses.",
     "couleur": "#1B1915", "univers": "general", "mode": "bilan",
     "questions": [
         ("corps", "Combien de fois par semaine fais-tu du sport ?", ["Jamais ou presque", "Une fois, quand j'y pense", "2 à 3 fois", "4 fois ou plus"]),
