@@ -9,9 +9,9 @@ window.TB = {
   calendly: "https://calendly.com/thomboulet/appel-decouverte-15-min",
   app: "https://thomasbouletcoaching-lab.github.io/tb-coaching-app/",
   instagram: {
-    principal: "https://www.instagram.com/richedansleciel/",
-    muscu: "https://www.instagram.com/",          // À REMPLACER : ton compte muscu
-    piano: "https://www.instagram.com/pianoaloreille/"
+    principal: "https://www.instagram.com/thomas_b.lt/",       // compte principal : tout (foi, Ecclesia, coaching, piano)
+    muscu: "https://www.instagram.com/thomasboulet.coach/",  // compte coaching sportif
+    piano: "https://www.instagram.com/thomaspianoaloreille/"   // compte piano
   },
   email: "thomasboulet.coaching@gmail.com",
 
