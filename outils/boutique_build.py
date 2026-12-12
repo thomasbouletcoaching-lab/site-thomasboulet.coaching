@@ -22,9 +22,36 @@ POOL = {
     "finances": ["courses-1", "courses-2", "coach-bras-croises", "profil-debardeur"],
     "piano": ["piano-scene", "piano-nord-face", "piano-groupe", "piano-debuts", "guitare-studio", "chant-piano", "piano-ado"],
 }
+# photo choisie à la main pour chaque produit (sinon : tirage dans POOL)
+IMG = {
+ "rencontrer-jesus":"profil-soleil","formation-ecclesia":"enseigne","fraternite-ecclesia":"ami-terrasse",
+ "coaching-12-semaines":"coaching-squat","app-tb-my-coach":"coach-bras-croises",
+ "preparer-son-mariage":"demande-surprise","preparer-le-mariage-a-deux":"demande-bague","restaurer-son-mariage":"couple",
+ "apprendre-le-piano":"piano-scene","defi-relation-avec-dieu":"chant-piano","defi-liberte":"dos-plage","defi-corps":"dips-lestes",
+ "defi-mariage":"demande-silhouette","defi-mission":"evang-rue-1",
+ "planificateur-budgetaire":"courses-2","mon-budget-selon-la-bible":"courses-1","calculateur-1rm":"coaching-developpe",
+ "tableau-habitudes-90-jours":"coach-bras-croises","ma-journee-d-homme-de-dieu":"profil-debardeur",
+ "se-construire-4-semaines":"pompes-chambre","tracker-entrainement-alimentation":"coach-curl","cycle-base-12-semaines":"souleve-halteres",
+ "blocs-4-6-semaines":"equilibre-halteres","cycles-16-semaines":"apres-miroir","athlete-hybride-annuel":"halteres-sourire",
+ "sbd-mastery":"souleve-terre","programme-sur-mesure":"coach-dos","plans-alimentaires":"salle-marche",
+ "sept-jours-corps-esprit":"halteres-sourire","trente-jours-de-purete":"mariage-lune","suis-je-pret":"demande-famille",
+ "le-pere-present":"dips-bebe","revenir":"espagne-priere","budget-homme-qui-batit":"courses-1","jean-21-jours":"scene-chemise",
+ "partager-l-evangile":"evang-rue-2","trouver-tes-dons":"guitare-louange","se-preparer-a-rencontrer-sa-femme":"mariage-pont",
+ "quatre-accords":"piano-nord-face","bible-en-un-an":"scene-chemise","bien-debuter-musculation":"curl-ado",
+ "calcule-tes-besoins":"equilibre-halteres","plan-anti-rechute":"pouce-terrasse","partenaire-redevabilite":"ami-pelouse",
+ "ecrans-et-dopamine":"profil-debardeur","trente-jours-de-priere":"espagne-priere","jeune-guide-pratique":"profil-soleil",
+ "lire-la-bible":"scene-chemise","nutrition-simple":"coach-curl","routine-du-matin":"profil-debardeur",
+ "cinquante-repas-proteines":"halteres-sourire","cinquante-questions-fiancailles":"mariage-marches",
+ "trente-jours-aimer-ta-femme":"mariage-voile","celibat-salle-d-attente":"profil-soleil","ecrire-ton-temoignage":"mariage-micro",
+ "donner-generosite":"coach-bras-croises","batir-pour-l-eternite":"mariage-lune","vanite-ou-eternite":"dos-vestiaire",
+ "cent-versets":"enseigne","progressions-accords-louange":"piano-groupe","grilles-20-cantiques":"chant-piano",
+ "guide-complet-musculation":"salle-marche","nutrition-du-sportif":"coaching-developpe","jouer-a-l-oreille":"piano-maison",
+ "bibliotheque-homme-de-dieu":"scene-chemise",
+}
 _seen = {}
 def photo(p):
     if p.get("img"): return p["img"]
+    if p["id"] in IMG: return IMG[p["id"]]
     if p["id"] not in _seen:
         pool = POOL[p["dom"]]; k = sum(1 for v in _seen.values() if v[0] == p["dom"])
         _seen[p["id"]] = (p["dom"], pool[k % len(pool)])
