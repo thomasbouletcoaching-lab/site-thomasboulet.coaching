@@ -40,3 +40,9 @@ Les fichiers HTML sont maintenant la version de référence : tu peux les modifi
 Le catalogue est dans `outils/boutique_produits.py` (un bloc par produit : titre, prix, contenu, FAQ, action).
 Pour mettre un produit en vente : remplace son `action` par `("lien", "https://buy.stripe.com/...")` et son `statut` par `"dispo"`.
 Puis lance `python3 outils/boutique_build.py` : la boutique, les pages de vente et le plan du site sont régénérés.
+
+### Stripe
+
+Les liens de paiement (34 produits) sont dans `STRIPE`, dans `outils/boutique_produits.py`.
+Pour ouvrir la vente d'un produit : ajoute son lien de téléchargement dans `FICHIERS` (`"plan-anti-rechute": "https://..."`), puis relance `python3 outils/boutique_build.py`.
+Le bouton devient « Acheter maintenant », et la page /merci/ donne le fichier après le paiement.

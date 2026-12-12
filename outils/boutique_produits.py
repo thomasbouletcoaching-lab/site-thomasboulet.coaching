@@ -39,6 +39,47 @@ def add(**k):
 
 AB = ("attente", "attente-boutique")
 
+# Liens de paiement Stripe (compte « Thomas Boulet Transformation », créés le 12/12/2026).
+# Un produit passe en vente quand son statut est "dispo" ET que son fichier est prêt (voir FICHIERS).
+STRIPE = {
+    "plan-anti-rechute": "https://buy.stripe.com/eVq14mavWbRs5mKdlSeUU06",
+    "partenaire-redevabilite": "https://buy.stripe.com/9B66oGdI86x8g1o1DaeUU07",
+    "ecrans-et-dopamine": "https://buy.stripe.com/5kQeVc0Vm1cO6qO5TqeUU08",
+    "trente-jours-de-priere": "https://buy.stripe.com/8x25kC7jKf3E2aygy4eUU09",
+    "jeune-guide-pratique": "https://buy.stripe.com/bJe8wO33u4p04iGchOeUU0a",
+    "lire-la-bible": "https://buy.stripe.com/28E5kCbA02gS8yW81yeUU0b",
+    "nutrition-simple": "https://buy.stripe.com/5kQ14mdI81cO2ay81yeUU0c",
+    "routine-du-matin": "https://buy.stripe.com/3cIcN47jK7Bc4iG2HeeUU0d",
+    "cinquante-repas-proteines": "https://buy.stripe.com/dRm00i1Zq4p0eXk0z6eUU0e",
+    "cinquante-questions-fiancailles": "https://buy.stripe.com/6oUaEW1Zq9Jk5mK2HeeUU0f",
+    "trente-jours-aimer-ta-femme": "https://buy.stripe.com/8x2cN40Vm08KeXk6XueUU0g",
+    "celibat-salle-d-attente": "https://buy.stripe.com/bJe7sKavW7BceXkdlSeUU0h",
+    "ecrire-ton-temoignage": "https://buy.stripe.com/bJe9AS6fG08KbL8bdKeUU0i",
+    "donner-generosite": "https://buy.stripe.com/8x26oG7jKbRs9D0bdKeUU0j",
+    "batir-pour-l-eternite": "https://buy.stripe.com/7sYfZg33u8Fg6qO3LieUU0k",
+    "vanite-ou-eternite": "https://buy.stripe.com/9B66oG5bC08K16ugy4eUU0l",
+    "cent-versets": "https://buy.stripe.com/bJe28q7jK7Bc9D02HeeUU0m",
+    "progressions-accords-louange": "https://buy.stripe.com/aFa9AS47y3kW3eC6XueUU0n",
+    "grilles-20-cantiques": "https://buy.stripe.com/eVq14m8nOcVw7uS1DaeUU0o",
+    "guide-complet-musculation": "https://buy.stripe.com/eVq9AS5bC5t4dTgepWeUU0p",
+    "nutrition-du-sportif": "https://buy.stripe.com/eVq4gyavW5t44iG3LieUU0q",
+    "jouer-a-l-oreille": "https://buy.stripe.com/00weVc6fGf3E7uS2HeeUU0r",
+    "bibliotheque-homme-de-dieu": "https://buy.stripe.com/5kQ9AS33u1cO8yW0z6eUU0s",
+    "sbd-mastery": "https://buy.stripe.com/5kQdR8cE42gSeXk5TqeUU0t",
+    "cycle-base-12-semaines": "https://buy.stripe.com/bJe28q33u9Jk4iGfu0eUU0u",
+    "preparer-son-mariage": "https://buy.stripe.com/4gMfZg7jKdZA6qO4PmeUU0v",
+    "preparer-le-mariage-a-deux": "https://buy.stripe.com/bJefZg47ycVw02qfu0eUU0w",
+    "restaurer-son-mariage": "https://buy.stripe.com/aFa5kC7jK9JkbL82HeeUU0x",
+    "apprendre-le-piano": "https://buy.stripe.com/7sY7sK47y1cO8yWgy4eUU0y",
+    "defi-relation-avec-dieu": "https://buy.stripe.com/cNieVceMc7Bc2aydlSeUU0z",
+    "defi-liberte": "https://buy.stripe.com/9B64gy7jK7Bc02q81yeUU0A",
+    "defi-corps": "https://buy.stripe.com/5kQ7sK33u08K9D02HeeUU0B",
+    "defi-mariage": "https://buy.stripe.com/6oU6oG9rSdZAbL84PmeUU0C",
+    "defi-mission": "https://buy.stripe.com/3cI4gyfQg6x8g1o0z6eUU0D",
+}
+# Lien de téléchargement remis après paiement (page /merci/?produit=id). Vide = pas encore en vente.
+FICHIERS = {}
+
 # ======================= FORMATIONS ET ACCOMPAGNEMENT =======================
 add(id="rencontrer-jesus", dom="foi", type="Formation", titre="Rencontrer Jésus", prix="0 €", gratuit=True, statut="bientot",
     action=("attente", "attente-jesus"), vedette=True,
@@ -279,3 +320,12 @@ add(id="bibliotheque-homme-de-dieu", dom="foi", type="Pack", titre="La biblioth�
     contenu=["Les 22 e-books payants de la boutique", "Valeur séparée : 325 €"],
     resultat="Une bibliothèque complète pour grandir, domaine par domaine.",
     faq=[("Et si je suis dans la formation Ecclesia ?", "Elle est déjà incluse.")], ensuite="formation-ecclesia")
+
+
+# Bascule automatique : un produit avec un lien Stripe ET un fichier prêt passe en « Acheter ».
+for _p in P:
+    if _p["id"] in STRIPE:
+        _p["stripe"] = STRIPE[_p["id"]]
+        if FICHIERS.get(_p["id"]):
+            _p["statut"] = "dispo"
+            _p["action"] = ("lien", STRIPE[_p["id"]])

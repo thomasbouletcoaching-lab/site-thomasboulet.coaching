@@ -3,7 +3,8 @@
 Lancer depuis la racine du dépôt : python3 outils/boutique_build.py"""
 import html, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from boutique_produits import P, DOMAINES, CHARTE
+from boutique_produits import P, DOMAINES, CHARTE, FICHIERS
+import json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://thomasbouletcoaching-lab.github.io/site-thomasboulet.coaching/"
@@ -156,6 +157,10 @@ def main():
         d = os.path.join(ROOT, "boutique", p["id"])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w").write(product_page(p))
+    # livraisons (page /merci/?produit=id)
+    liv = [{"id": p["id"], "titre": p["titre"], "fichier": FICHIERS[p["id"]]} for p in P if FICHIERS.get(p["id"])]
+    open(os.path.join(ROOT, "assets", "js", "livraisons.js"), "w").write(
+        "/* Généré par outils/boutique_build.py : fichiers remis après paiement. */\nwindow.TB=window.TB||{};TB.boutique=(TB.boutique||[]).concat(" + json.dumps(liv, ensure_ascii=False) + ");\n")
     # plan du site
     sm = os.path.join(ROOT, "sitemap.xml")
     s = open(sm).read()
