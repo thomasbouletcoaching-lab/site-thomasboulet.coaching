@@ -151,13 +151,16 @@ P24 = ('      <p class="stamp">2024</p>\n'
        + pair(('shoot-2024-profil', 'Thomas de profil, triceps', ''), ('shoot-2024-dos-large', 'Thomas de dos, dorsaux', ''), '../')
        + '      <p class="stamp">Novembre 2025</p>\n'
        + pair(('nov-2025-face', 'Thomas, biceps, novembre 2025', 'Novembre 2025.'), ('nov-2025-dos', 'Thomas de dos, double biceps, novembre 2025', ''), '../')
+       + '      <p>Entre 2022 et 2025, j\'ai peu progressé. Je m\'entraînais au feeling, sans structure.</p>\n'
+       + '      <p>Puis j\'ai commencé à m\'entraîner autrement : des séances écrites, une programmation dans le temps, de la planification, de la périodisation. <mark>Là, j\'ai vraiment commencé à progresser.</mark></p>\n'
        + '      <p class="stamp">2026</p>\n'
        + '      <figure class="rv sfig port">' + img('jan-2026-face', 'Thomas torse nu au vestiaire, janvier 2026') + '<figcaption>Janvier 2026.</figcaption></figure>\n'
        + pair(('avr-2026-biceps', 'Thomas, double biceps, avril 2026', 'Avril 2026.'), ('avr-2026-dos', 'Thomas de dos, double biceps, avril 2026', ''), '../')
        + pair(('avr-2026-profil', 'Thomas de profil, avril 2026', ''), ('juin-2026-miroir', 'Thomas au vestiaire, juin 2026', 'Juin 2026.'), '../')
        + pair(('juil-2026-biceps', 'Thomas, biceps, juillet 2026', 'Juillet 2026.'), ('juil-2026-dos', 'Thomas de dos, biceps, juillet 2026', ''), '../')
        + '      <p class="stamp">Octobre 2026</p>\n'
-       + '      <p>Tractions lestées à 60 kg. Dips avec 100 kg accrochés à la ceinture.</p>\n')
+       + '      <p>En octobre 2026, j\'ai atteint 60 kg aux tractions lestées et 100 kg aux dips. Pas par vanité : <mark>c\'est le fruit d\'un entraînement enfin structuré.</mark></p>\n'
+       + pair(('dips-lestes', 'Thomas aux dips lestés', 'Dips lestés.'), ('tractions-lestees', 'Thomas aux tractions lestées', 'Tractions lestées.'), '../'))
 vanite_phys = (between(va, '      <p>Pendant des années, j\'ai couru', '      <p>Au piano, c\'était pareil')
                + between(va, '      <p>Aujourd\'hui, je m\'entraîne toujours', '      <p>Nous sommes corps'))
 phys = (hero('physique', 'Mon histoire · Le physique', 'De tout maigre à 92 kg.',
