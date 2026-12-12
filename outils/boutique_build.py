@@ -13,10 +13,29 @@ e = lambda s: html.escape(s, quote=True)
 
 TYPE_ICON = {"E-book": "¶", "Google Sheet": "▦", "Template Notion": "◧", "Programme": "◆", "Défi 40 jours": "40", "Formation": "▶", "Accompagnement": "✦", "Application": "◉", "Pack": "❒"}
 
-def cover(p, small=False):
+POOL = {
+    "foi": ["profil-soleil", "scene-chemise", "enseigne", "guitare-louange", "chant-piano", "guitare-rue"],
+    "liberte": ["profil-soleil", "souleve-terre", "abdos-2022", "pouce-terrasse"],
+    "amour": ["mariage-pont", "mariage-marches", "couple", "demande", "diana-enceinte", "papa-torse"],
+    "corps": ["dips-lestes", "souleve-terre", "tractions-lestees", "dips-bebe", "coaching-squat", "equilibre-halteres", "coach-curl", "halteres-sourire", "salle-marche", "coaching-developpe"],
+    "finances": ["courses-1", "courses-2", "coach-bras-croises", "profil-debardeur"],
+    "piano": ["piano-scene", "piano-nord-face", "piano-groupe", "piano-debuts", "guitare-studio", "chant-piano", "piano-ado"],
+}
+_seen = {}
+def photo(p):
+    if p.get("img"): return p["img"]
+    if p["id"] not in _seen:
+        pool = POOL[p["dom"]]; k = sum(1 for v in _seen.values() if v[0] == p["dom"])
+        _seen[p["id"]] = (p["dom"], pool[k % len(pool)])
+    return _seen[p["id"]][1]
+
+UP = "../../"
+def cover(p, small=False, up=None):
+    up = up or UP
     dom, col = DOMAINES[p["dom"]]
-    cls = "pcover" + (" sm" if small else "") + (" free" if p["gratuit"] else "")
-    return (f'<div class="{cls}" style="--pc:{col}" aria-hidden="true"><span class="pc-ic">{TYPE_ICON.get(p["type"], "◆")}</span>'
+    cls = "pcover ph" + (" sm" if small else "")
+    badge = '<span class="pc-free">Gratuit</span>' if p["gratuit"] else ""
+    return (f'<div class="{cls}" style="--pc:{col}" aria-hidden="true"><img src="{up}assets/img/{photo(p)}-640.webp" alt="" loading="lazy" decoding="async">{badge}<span class="pc-ic">{TYPE_ICON.get(p["type"], "◆")}</span>'
             f'<span class="pc-ty">{e(p["type"])}</span><span class="pc-t">{e(p["titre"])}</span>'
             f'<span class="pc-a">Thomas Boulet</span></div>')
 
@@ -47,7 +66,7 @@ def page(title, desc, canon, body, up, current_boutique=True, extra_js=""):
 def card(p, up):
     dom, col = DOMAINES[p["dom"]]
     return (f'<a class="pcard" href="{up}boutique/{p["id"]}/" data-dom="{p["dom"]}" data-free="{1 if p["gratuit"] else 0}" style="--pc:{col}">'
-            f'{cover(p, True)}<div class="pcard-in"><p class="pcard-k">{e(p["type"])} · {e(dom)}</p>'
+            f'{cover(p, True, up)}<div class="pcard-in"><p class="pcard-k">{e(p["type"])} · {e(dom)}</p>'
             f'<h3 class="pcard-t">{e(p["titre"])}</h3><p class="pcard-p">{e(p["promesse"])}</p>'
             f'<div class="pcard-f"><b>{e(p["prix"])}</b>{status(p)}</div></div></a>')
 
