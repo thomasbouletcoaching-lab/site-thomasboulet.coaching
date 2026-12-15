@@ -721,3 +721,12 @@ main{counter-reset:ch}
 .ci-follow .ci-grid{grid-template-columns:1fr}
 @media(min-width:860px){.ci-follow .ci-grid{grid-template-columns:repeat(3,1fr)}}
 .mission{max-width:40ch;margin-left:auto;margin-right:auto}
+/* Méthode TEMPLE (page Coaching) */
+.tp-grid{display:grid;gap:14px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px}
+.tp-l{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--orange);color:#fff;font:600 24px/1 var(--serif)}
+.tp h3{font-size:24px;margin:14px 0 6px}
+.tp p{color:var(--ink-2)}
+.tp-diff{margin-top:36px;padding:30px 28px;border-radius:24px;background:var(--ink);color:var(--paper)}
+.tp-diff h3{font-size:clamp(24px,3vw,32px);margin:8px 0 12px}
+.tp-diff p{color:#D9D2C4;max-width:62ch;margin-top:10px}

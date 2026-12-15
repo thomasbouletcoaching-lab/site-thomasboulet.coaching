@@ -17,17 +17,19 @@ window.TB = {
 
   offres: {
     coaching: {
-      nom: "Coaching 12 semaines",
+      nom: "Coaching 12 semaines · Méthode TEMPLE",
       statut: "ouvert",
-      prix: 1600,
-      prixFondateur: 790,
-      finFondateur: "2026-12-31",      // après cette date, le prix normal s'affiche tout seul
-      versements: 4,
-      // Liens de paiement Stripe (compte « Thomas Boulet Transformation », mode réel)
-      stripe1x: "https://buy.stripe.com/7sYcN447y6x8aH43LieUU00",       // fondateur, 790 € en une fois (10 places)
-      stripe4x: "https://buy.stripe.com/aFa4gy33u8FgbL85TqeUU03",       // fondateur, 4 × 197,50 € (10 places)
-      stripe1xNormal: "https://buy.stripe.com/14A28q1ZqbRsaH4dlSeUU04", // 1 600 € en une fois (après le 31/12)
-      stripe4xNormal: "https://buy.stripe.com/3cIeVc6fG4p0cPc6XueUU05"  // 4 × 400 € (après le 31/12)
+      prix: 597,                        // 3 mois, soit 3 × 199 €
+      prixFondateur: null,
+      finFondateur: "",                 // pas de tarif fondateur
+      versements: 3,
+      // Liens de paiement Stripe (compte « Thomas Boulet Transformation », mode réel), envoyés après l'appel
+      stripe1x: "https://buy.stripe.com/fZudR87jK4p016u81yeUU0E",       // 547 € en une fois
+      stripe2x: "https://buy.stripe.com/6oU00idI87Bc3eC4PmeUU0F",       // 2 × 299 €
+      stripe3x: "https://buy.stripe.com/3cI14m0Vm9Jk02qa9GeUU0G",       // 3 × 199 €
+      stripe4x: "https://buy.stripe.com/14A4gyavW1cObL8dlSeUU0H",       // 150 € d'acompte puis 3 × 149 €
+      stripe1xNormal: "https://buy.stripe.com/fZudR87jK4p016u81yeUU0E",
+      stripe4xNormal: "https://buy.stripe.com/14A4gyavW1cObL8dlSeUU0H"
     },
     app: {
       nom: "App TB my Coach Premium",
