@@ -704,3 +704,20 @@ main{counter-reset:ch}
 .mp-why p{margin-top:12px;color:var(--ink-2)}
 .mp-why .mp-you{color:var(--ink);font-weight:600;padding-top:12px;border-top:1px solid var(--line)}
 .mp .btn-pc{background:var(--accent,var(--ink));color:#fff}
+/* Commence ici (accueil) */
+.ci-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px 28px 30px;max-width:760px}
+.ci-card h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05}
+.ci-row{display:flex;align-items:center;gap:16px;margin-top:14px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.ci-row:hover{border-color:var(--ink);transform:translateY(-1px)}
+.ci-ib{flex:none;width:46px;height:46px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center}
+.ci-ic{width:22px;height:22px;fill:none;stroke:var(--orange);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ci-tx{display:grid;gap:3px;flex:1}
+.ci-tx b{font:600 17px/1.25 var(--sans)}
+.ci-tx span{font-size:15px;line-height:1.4;color:var(--ink-2)}
+.ci-go{color:var(--ink-2);font-size:18px}
+.ci-k{margin-top:38px}
+.ci-grid{display:grid;gap:0 14px}
+@media(min-width:860px){.ci-grid{grid-template-columns:1fr 1fr}.ci .ci-row{max-width:none}}
+.ci-follow .ci-grid{grid-template-columns:1fr}
+@media(min-width:860px){.ci-follow .ci-grid{grid-template-columns:repeat(3,1fr)}}
+.mission{max-width:40ch;margin-left:auto;margin-right:auto}
