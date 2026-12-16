@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=15">
+<link rel="stylesheet" href="../assets/css/site.css?v=16">
 </head>
 <body data-page="merci">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -95,9 +95,37 @@
     document.getElementById("mt").textContent = "Bienvenue dans le cycle.";
     mx.innerHTML = "<p>Ton paiement est bien passé. Prochaine étape : on fixe ton Bilan de structure. Réserve un créneau maintenant, ou attends mon message sous 48 heures (hors dimanche).</p><p>Prépare tes créneaux réels de la semaine, ton matériel et tes douleurs éventuelles. C'est la base de ton plan.</p>";
     mb.innerHTML = `<a class="btn btn-ink" href="${esc(T.calendly)}" target="_blank" rel="noopener">Réserver mon Bilan <span class="ar">→</span></a>`;
+  } else if (q.get("session")) {
+    const titre = document.getElementById("mt");
+    titre.textContent = "Merci pour ta confiance.";
+    mx.innerHTML = "<p>Je prépare tes fichiers…</p>";
+    const appel = (extra) => fetch(T.supabaseUrl + "/functions/v1/livraison", {
+      method: "POST", headers: { "content-type": "application/json", apikey: T.supabaseKey },
+      body: JSON.stringify(Object.assign({ session: q.get("session") }, extra || {})),
+    }).then((r) => r.json());
+    const montre = (d) => {
+      if (d.error) { mx.innerHTML = `<p>${esc(d.error)}</p>`; mb.innerHTML = ""; return; }
+      if (d.choisir) {
+        const opt = (l) => l.map((x) => `<option value="${esc(x.id)}">${esc(x.titre)}</option>`).join("");
+        mx.innerHTML = `<p>Ton achat : <strong>${esc(d.titre)}</strong>. Choisis ton niveau et ton cap. Ton Bilan TEMPLE te les a donnés ; si tu ne l'as pas fait, <a href="../diagnostic/corps/" target="_blank" rel="noopener">fais-le ici en 3 minutes</a>, puis reviens sur cette page.</p>
+        <div class="field mt"><label for="c-n">Mon niveau (tronc commun)</label><select class="inp" id="c-n">${opt(d.troncs)}</select></div>
+        <div class="field mt-s"><label for="c-c">Mon cap (module)</label><select class="inp" id="c-c">${opt(d.caps)}</select></div>
+        <p class="small mt-s">Ce choix est définitif pour cette commande. Si tu hésites, écris-moi avant de valider.</p>`;
+        mb.innerHTML = `<button class="btn btn-ink" type="button" id="c-ok">Valider et télécharger <span class="ar">→</span></button>`;
+        document.getElementById("c-ok").onclick = () => { const ch = { niveau: document.getElementById("c-n").value, cap: document.getElementById("c-c").value }; mx.innerHTML = "<p>Je prépare tes fichiers…</p>"; mb.innerHTML = ""; appel(ch).then(montre).catch(err); };
+        return;
+      }
+      const n = d.fichiers.length;
+      mx.innerHTML = `<p>Ton achat : <strong>${esc(d.titre)}</strong>. ${n > 1 ? `Tes ${n} fichiers sont prêts.` : "Ton fichier est prêt."} Tu reçois aussi un e-mail avec un lien permanent vers cette page : garde-le, il te permet de retélécharger quand tu veux.</p>`;
+      mb.innerHTML = `<div style="display:grid;gap:10px;width:100%">` + d.fichiers.map((f) => `<a class="btn ${n > 1 ? "btn-line" : "btn-ink"}" href="${esc(f.url)}" rel="noopener">${esc(f.titre)} <span class="ar">↓</span></a>`).join("") + `</div>`;
+    };
+    const err = () => { mx.innerHTML = "<p>La connexion a échoué. Recharge la page dans un instant. Si ça persiste, écris-moi : je t'envoie tes fichiers.</p>"; };
+    appel().then(montre).catch(err);
   } else if (prod && prod.fichier) {
     mx.innerHTML = `<p>Ton achat : <strong>${esc(prod.titre)}</strong>. Télécharge-le maintenant et garde-le précieusement.</p>`;
     mb.innerHTML = `<a class="btn btn-ink" href="${esc(prod.fichier)}" target="_blank" rel="noopener">Télécharger <span class="ar">→</span></a>`;
+  } else if (q.get("produit")) {
+    mx.innerHTML = "<p>Ton paiement est bien passé, mais le lien de téléchargement est incomplet. Écris-moi en transférant ton reçu Stripe : je t'envoie tes fichiers tout de suite.</p>";
   }
 }
 </script>

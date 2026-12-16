@@ -76,9 +76,33 @@ STRIPE = {
     "defi-corps": "https://buy.stripe.com/5kQ7sK33u08K9D02HeeUU0B",
     "defi-mariage": "https://buy.stripe.com/6oU6oG9rSdZAbL84PmeUU0C",
     "defi-mission": "https://buy.stripe.com/3cI4gyfQg6x8g1o0z6eUU0D",
+    "temple-reprendre": "https://buy.stripe.com/dRm3cu47ybRs6qO0z6eUU0I",
+    "temple-fonder": "https://buy.stripe.com/4gMaEWdI86x8dTggy4eUU0J",
+    "temple-construire": "https://buy.stripe.com/5kQ9AS33u7BcaH45TqeUU0K",
+    "temple-forger": "https://buy.stripe.com/14AfZgeMc2gS5mK1DaeUU0L",
+    "cap-secher": "https://buy.stripe.com/14AbJ09rS8Fg4iG3LieUU0M",
+    "cap-se-construire": "https://buy.stripe.com/4gM14mfQgg7I02qdlSeUU0N",
+    "cap-devenir-fort": "https://buy.stripe.com/cNi5kCeMcg7IeXkfu0eUU0O",
+    "cap-sec-et-muscle": "https://buy.stripe.com/bJefZg47ycVwaH495CeUU0P",
+    "cap-retrouver-la-forme": "https://buy.stripe.com/7sY9AS1ZqaNodTgepWeUU0Q",
+    "cap-athlete-hybride": "https://buy.stripe.com/fZudR86fGg7IcPcdlSeUU0R",
+    "cap-maitrise-poids-du-corps": "https://buy.stripe.com/4gM6oGcE4bRs02q1DaeUU0S",
+    "parcours-temple": "https://buy.stripe.com/28E7sK0Vm1cO7uSfu0eUU0T",
+    "bibliotheque-temple": "https://buy.stripe.com/cNi14mdI8dZAbL84PmeUU0U",
 }
 # Lien de téléchargement remis après paiement (page /merci/?produit=id). Vide = pas encore en vente.
 FICHIERS = {}
+# Produits payants livrés par la fonction Supabase « livraison » (PDF dans le stockage privé « ebooks »).
+PRETS = {"plan-anti-rechute", "partenaire-redevabilite", "ecrans-et-dopamine", "trente-jours-de-priere", "jeune-guide-pratique",
+    "lire-la-bible", "nutrition-simple", "routine-du-matin", "cinquante-repas-proteines", "cinquante-questions-fiancailles",
+    "trente-jours-aimer-ta-femme", "celibat-salle-d-attente", "ecrire-ton-temoignage", "donner-generosite", "batir-pour-l-eternite",
+    "vanite-ou-eternite", "cent-versets", "progressions-accords-louange", "grilles-20-cantiques", "guide-complet-musculation",
+    "nutrition-du-sportif", "jouer-a-l-oreille", "bibliotheque-homme-de-dieu", "sbd-mastery",
+    "temple-reprendre", "temple-fonder", "temple-construire", "temple-forger", "cap-secher", "cap-se-construire", "cap-devenir-fort",
+    "cap-sec-et-muscle", "cap-retrouver-la-forme", "cap-athlete-hybride", "cap-maitrise-poids-du-corps", "parcours-temple", "bibliotheque-temple"}
+# Guides gratuits en PDF (site_catalogue Supabase, envoyés par e-mail via le formulaire).
+GRATUITS_PDF = {"jean-21-jours", "partager-l-evangile", "trouver-tes-dons", "se-preparer-a-rencontrer-sa-femme", "quatre-accords",
+    "bible-en-un-an", "bien-debuter-musculation", "calcule-tes-besoins"}
 
 # ======================= FORMATIONS ET ACCOMPAGNEMENT =======================
 add(id="rencontrer-jesus", dom="foi", type="Formation", titre="Rencontrer Jésus", prix="0 €", gratuit=True, statut="bientot",
@@ -293,12 +317,12 @@ PAID = [
     ("ecrans-et-dopamine", "liberte", "Écrans et dopamine", "15 €", "Reprendre le contrôle de ton téléphone. Comprendre ce qui se passe dans ton cerveau, faire une désintox de 14 jours, et construire des habitudes qui te rendent ton temps, ton attention et ta paix.", ["La dopamine en 5 minutes", "Le diagnostic", "La désintox de 14 jours", "Remplacer", "Tes règles pour durer"], "plan-anti-rechute", "Celui qui scrolle des heures et se sent vidé.", [("Je dois supprimer mes réseaux ?", "Pas forcément : tu choisis tes limites.")]),
     ("trente-jours-de-priere", "foi", "30 jours de prière", "12 €", "Apprendre à prier pour de vrai. Chaque jour, un verset, un enseignement court et une prière guidée. 10 minutes pour bâtir une habitude qui change tout.", ["Venir comme un fils", "Le Notre Père", "Prier pour les autres", "Le combat et l'attente", "Ta règle de prière"], "jeune-guide-pratique", "Celui qui ne sait pas quoi dire à Dieu.", [("Et si je rate un jour ?", "Tu reprends le lendemain.")]),
     ("jeune-guide-pratique", "foi", "Le jeûne, guide pratique", "9 €", "Jeûner avec sagesse et pour les bonnes raisons. Ce que dit la Bible, les différents types de jeûne, comment te préparer, et les précautions à prendre.", ["Les raisons de jeûner", "Les types de jeûne", "Avant, pendant, après", "Précautions", "Journal de jeûne"], "trente-jours-de-priere", "Celui qui n'a jamais jeûné, ou qui veut aller plus loin.", [("Et si j'ai un souci de santé ?", "Demande l'avis de ton médecin avant.")]),
-    ("lire-la-bible", "foi", "Lire la Bible quand on ne sait pas par où commencer", "12 €", "Ouvrir la Bible sans te perdre. Comment elle est construite, par où commencer, comment lire, comment méditer, et des plans simples pour tenir.", ["La carte de la Bible", "Par où commencer", "La méthode LIRE", "Méditer", "Les obstacles", "Les plans"], "cent-versets", "Celui qui a déjà abandonné la lecture.", [("Quelle traduction ?", "La Louis Segond 1910 est la référence utilisée ici.")]),
+    ("lire-la-bible", "foi", "Lire la Bible quand on ne sait pas par où commencer", "12 €", "Ouvrir la Bible sans te perdre. Comment elle est construite, par où commencer, comment lire, comment méditer, et des plans simples pour tenir.", ["La carte de la Bible", "Par où commencer", "La méthode L.O.A.P.", "Méditer", "Les obstacles", "Les plans"], "cent-versets", "Celui qui a déjà abandonné la lecture.", [("Quelle traduction ?", "La Louis Segond 1910 est la référence utilisée ici.")]),
     ("nutrition-simple", "corps", "Le guide de la nutrition simple", "15 €", "Bien manger sans compter chaque calorie. Les bases, l'assiette type, les courses, les erreurs courantes, et un plan pour avoir plus d'énergie et des résultats qui durent.", ["Les 5 bases", "La méthode de la main", "Journées types", "La liste de courses", "Les erreurs", "Plan de 4 semaines"], "cinquante-repas-proteines", "Celui qui mange n'importe comment.", [("C'est un régime ?", "Non, des bases durables.")]),
-    ("routine-du-matin", "finances", "La routine du matin", "9 €", "Commencer chaque journée avec Dieu et avec énergie. Une routine pas à pas, en trois versions (10, 30 et 60 minutes), pour arrêter de subir tes matins.", ["La veille", "Version 10 minutes", "Version 30 minutes", "Version 60 minutes", "Les obstacles", "Suivi 30 jours"], "trente-jours-de-priere", "Celui qui subit ses matins.", [("Je ne suis pas du matin.", "Commence par 10 minutes.")]),
+    ("routine-du-matin", "finances", "La routine du matin", "9 €", "Commencer chaque journée avec Dieu et avec énergie. Une routine pas à pas, en trois versions (15, 30 et 60 minutes), pour arrêter de subir tes matins.", ["La veille", "Version 15 minutes", "Version 30 minutes", "Version 60 minutes", "Les obstacles", "Suivi 30 jours"], "trente-jours-de-priere", "Celui qui subit ses matins.", [("Je ne suis pas du matin.", "Commence par la version de 15 minutes.")]),
     ("cinquante-repas-proteines", "corps", "50 repas protéinés simples", "15 €", "50 idées de repas rapides, riches en protéines et pensées pour un petit budget. Avec les quantités, les étapes, et des listes de courses prêtes à l'emploi.", ["Petits-déjeuners", "Déjeuners", "Dîners", "Collations", "Listes de courses"], "nutrition-du-sportif", "Celui qui ne sait pas cuisiner, ou qui manque de temps.", [("C'est cher ?", "Les recettes sont pensées pour un budget serré.")]),
     ("cinquante-questions-fiancailles", "amour", "50 questions avant les fiançailles", "15 €", "Parler de tout avant de s'engager. 50 questions classées en 8 thèmes, et une méthode pour les vivre à deux en 6 à 8 rendez-vous.", ["Dieu et la foi", "Ton histoire", "Communication et conflits", "Familles", "Argent et travail", "Rôles et maison", "Enfants", "Intimité et vision", "Bilan"], "trente-jours-aimer-ta-femme", "Les couples sérieux.", [("On doit tout faire d'un coup ?", "Non, sur 6 à 8 rendez-vous.")]),
-    ("trente-jours-aimer-ta-femme", "amour", "30 jours pour aimer ta femme", "12 €", "Raviver l'amour dans ton couple, en commençant par toi. Chaque jour, un verset, un geste et une question. Elle n'a pas besoin de le savoir.", ["Regarder", "Servir", "Honorer", "Conduire", "Grille de 30 jours"], "restaurer-son-mariage", "L'homme marié.", [("Ma femme doit le faire aussi ?", "Non, tu commences.")]),
+    ("trente-jours-aimer-ta-femme", "amour", "30 jours pour aimer ta femme", "12 €", "Raviver l'amour dans ton couple, en commençant par toi. Chaque jour, un verset, un geste et une question. Elle n'a pas besoin de le savoir.", ["Regarder ta femme comme Dieu la regarde", "Servir", "Parler avec vie", "Bâtir pour durer", "Le bilan des 30 jours"], "restaurer-son-mariage", "L'homme marié.", [("Ma femme doit le faire aussi ?", "Non, tu commences.")]),
     ("celibat-salle-d-attente", "amour", "Le célibat n'est pas une salle d'attente", "12 €", "Vivre pleinement ta saison de célibat. Son sens, ta mission, ta pureté, ta préparation, et comment arrêter de subir le temps qui passe.", ["Ce que dit la Bible", "L'idole du mariage", "La pureté", "La mission de ta saison", "Te préparer", "Contre la solitude", "Plan de 30 jours"], "cinquante-questions-fiancailles", "Le célibataire qui attend et s'impatiente.", [("C'est pour me dire d'attendre ?", "Non, c'est pour vivre maintenant.")]),
     ("ecrire-ton-temoignage", "foi", "Écrire et raconter ton témoignage", "9 €", "Raconter ton histoire avec Dieu en 1, 3 ou 10 minutes. Un guide à remplir, trois versions, des exemples, et les erreurs à éviter.", ["La structure", "Les questions à remplir", "Versions 1, 3 et 10 minutes", "Les erreurs", "Ton défi"], "partager-l-evangile", "Tout chrétien.", [("Mon histoire n'est pas spectaculaire.", "Elle n'a pas besoin de l'être.")]),
     ("donner-generosite", "finances", "Donner, le guide de la générosité", "9 €", "Comprendre et vivre la générosité biblique, sans culpabilité ni pression. Ce que dit la Bible, comment commencer, et les questions qu'on se pose tous.", ["Les fondements", "La dîme", "Les 4 cercles", "Le plan en 4 étapes", "FAQ", "Suivi"], "budget-homme-qui-batit", "Celui qui veut donner sans culpabilité ni pression.", []),
@@ -323,10 +347,82 @@ add(id="bibliotheque-homme-de-dieu", dom="foi", type="Pack", titre="La biblioth�
     faq=[("Et si je suis dans la formation Ecclesia ?", "Elle est déjà incluse.")], ensuite="formation-ecclesia")
 
 
+# ======================= BIBLIOTHÈQUE TEMPLE (formation personnalisée) =======================
+# Vente : les 2 offres visibles (parcours, bibliothèque) ; les 11 modules à la carte restent accessibles dans la liste complète.
+add(id="parcours-temple", dom="corps", type="Formation", titre="Mon parcours TEMPLE", prix="97 €", gratuit=False, statut="bientot",
+    action=("page", "../../diagnostic/corps/"), vedette=True,
+    promesse="Le bon savoir, au bon niveau, pour ton objectif : ton tronc commun de niveau et le module de ton cap, choisis par ton Bilan.",
+    pour="L'homme qui a déjà essayé de se remettre en forme et qui veut savoir exactement quoi faire, à son niveau, pour son objectif.",
+    pas_pour="Celui qui veut un suivi personnel chaque semaine : c'est le coaching 12 semaines, qui inclut ce parcours.",
+    contenu=["Le tronc commun de ton niveau : 6 leçons, un programme type et le test de sortie", "Le module de ton cap : 5 leçons", "Ta section du cap, écrite pour ton niveau : priorité, entraînement, assiette, repère à 12 semaines, piège à éviter", "Une check-list de fin de module", "Le format de chaque leçon : l'essentiel, comprendre, faire, les erreurs, ta mission, pour l'esprit"],
+    resultat="Savoir précisément quoi faire, pourquoi, et comment vérifier que ça marche, sans lire tout le reste.",
+    faq=[("Comment je sais quel parcours est pour moi ?", "Le Bilan TEMPLE te donne ton niveau et ton cap. Il te recommande le parcours qui correspond."), ("Et si je change d'objectif ?", "Tu peux acheter un autre module à la carte, à 67 €."), ("C'est dans le coaching ?", "Oui : le parcours est offert dans le coaching 12 semaines.")],
+    ensuite="coaching-12-semaines")
+add(id="bibliotheque-temple", dom="corps", type="Pack", titre="La bibliothèque TEMPLE complète", prix="247 €", gratuit=False, statut="bientot",
+    action=AB, vedette=True,
+    promesse="Les 4 troncs communs et les 7 modules de cap : tout le savoir de la méthode TEMPLE, pour toi et pour ceux que tu accompagnes.",
+    pour="Celui qui veut tout avoir, à tous les niveaux, et y revenir au fil de sa progression.",
+    pas_pour="Celui qui veut seulement un objectif précis : prends le parcours à 97 €.",
+    contenu=["Les 4 troncs communs (Reprendre, Fonder, Construire, Forger), 6 leçons chacun", "Les 7 modules de cap (Sécher, Se construire, Devenir fort, Sec et musclé, Retrouver la forme, L'athlète hybride, La maîtrise du poids du corps)", "Chaque module décliné aux 4 niveaux", "Les tests de sortie de chaque niveau"],
+    resultat="Une bibliothèque de référence pour progresser toute ta vie, à ton niveau et selon ton objectif.",
+    faq=[("Valeur séparée ?", "Les 4 troncs à 47 € et les 7 modules à 67 € : 657 € au total. Tu économises 410 €."), ("Et si j'achète seulement un module ?", "Tu peux : chaque tronc commun et chaque module se vend seul, à 47 € ou 67 €.")],
+    ensuite="parcours-temple")
+add(id="temple-reprendre", dom="corps", type="Formation", titre="Tronc commun · Niveau 1 · Reprendre", prix="47 €", gratuit=False, statut="bientot",
+    action=AB,
+    promesse="Les bases que tout homme doit maîtriser avant de se charger : technique, assiette, sommeil et mental.",
+    pour="Celui qui reprend après des années d'arrêt, ou qui débute réellement.",
+    pas_pour="Celui qui s'entraîne depuis deux ans ou plus : regarde le niveau 2 ou 3.",
+    contenu=["6 leçons, de 10 à 15 minutes chacune", "La technique des mouvements de base", "L'assiette simple et la régularité", "Le sommeil et la récupération", "Le mental : tenir sans te juger", "Un programme type pour ton niveau", "Le test de sortie : valider avant le niveau 2"],
+    resultat="Une base solide, une routine qui tient, et la preuve que tu peux recommencer.",
+    faq=[("Je n'ai jamais fait de musculation.", "C'est le niveau fait pour toi.")], ensuite="parcours-temple")
+add(id="temple-fonder", dom="corps", type="Formation", titre="Tronc commun · Niveau 2 · Fonder", prix="47 €", gratuit=False, statut="bientot",
+    action=AB,
+    promesse="Passer de l'essai à la régularité : progression, force, déficit mesuré et mental.",
+    pour="Celui qui s'entraîne depuis quelques mois sans progression claire.",
+    pas_pour="Celui qui débute complètement : commence par Reprendre.",
+    contenu=["6 leçons, de 10 à 15 minutes chacune", "La progression linéaire sur les mouvements clés", "Le RIR : savoir combien de répétitions il te reste", "Protéines et déficit mesuré", "Le sommeil et la décharge", "Un programme type pour ton niveau", "Le test de sortie : valider avant le niveau 3"],
+    resultat="Une progression que tu vois, et des repères qui ne dépendent plus de l'humeur.",
+    faq=[("Comment savoir si je suis au niveau 2 ?", "Le Bilan TEMPLE te le dit, avec ton test de niveau.")], ensuite="parcours-temple")
+add(id="temple-construire", dom="corps", type="Formation", titre="Tronc commun · Niveau 3 · Construire", prix="47 €", gratuit=False, statut="bientot",
+    action=AB,
+    promesse="Organiser ton entraînement et ton assiette pour progresser en volume et en force, avec des repères précis.",
+    pour="Celui qui a une vraie base et veut progresser de façon mesurée.",
+    pas_pour="Celui qui cherche des résultats sans organisation ni suivi.",
+    contenu=["6 leçons, de 10 à 15 minutes chacune", "Le volume par muscle et les points faibles", "Les blocs de force et l'échelle d'effort (RPE)", "Une assiette qui suit ton objectif", "La récupération qui sert la progression", "Un programme type pour ton niveau", "Le test de sortie : valider avant le niveau 4"],
+    resultat="Un plan d'entraînement que tu comprends, et des progrès qui se planifient.",
+    faq=[("Il me faut une salle ?", "Non, mais la salle facilite la progression des charges.")], ensuite="parcours-temple")
+add(id="temple-forger", dom="corps", type="Formation", titre="Tronc commun · Niveau 4 · Forger", prix="47 €", gratuit=False, statut="bientot",
+    action=AB,
+    promesse="Les principes des hommes entraînés : spécialisation, pic de forme et durabilité sur des années.",
+    pour="L'homme avancé qui veut passer au niveau supérieur et durer.",
+    pas_pour="Le débutant : commence par Reprendre.",
+    contenu=["6 leçons, de 10 à 15 minutes chacune", "Le macrocycle annuel", "La spécificité et le transfert", "L'affûtage et le pic de forme", "Durer : blessures et vieillissement de l'athlète", "L'identité de l'athlète, et transmettre", "Un programme type et le test de sortie du niveau Forger"],
+    resultat="Une discipline de long terme, et la capacité d'en transmettre les principes.",
+    faq=[("Je veux compétir : c'est pour moi ?", "Oui, ce niveau prépare un pic de forme.")], ensuite="parcours-temple")
+CAPS_TEMPLE = [
+    ("cap-secher", "Sécher", "Perdre du gras en gardant ton muscle, avec un déficit mesuré et sans régime extrême.", "L'homme qui veut une silhouette plus nette, sans perdre sa force.", "Celui qui a un passé de restriction alimentaire ou de crises de compulsion : parle-m'en d'abord, et consulte un professionnel.", ["Comment on perd vraiment du gras", "Mesurer juste : tour de taille, photos, moyenne", "L'assiette de sèche, sans régime", "L'entraînement de sèche : garder la force", "Plateaux, faim et sortie de sèche"]),
+    ("cap-se-construire", "Se construire", "Prendre du muscle de façon régulière, avec une assiette et un entraînement qui suivent.", "Le maigre, ou celui qui n'arrive pas à prendre du muscle.", "Celui qui veut prendre vite et sans suivi : la prise lente est la seule qui tient.", ["Pourquoi tu ne prends pas", "Le surplus mesuré", "L'entraînement qui construit", "Les zones qui changent ton allure", "Sommeil, patience et suivi"]),
+    ("cap-devenir-fort", "Devenir fort", "Soulever plus lourd sur les mouvements de base, avec une technique propre.", "Celui qui veut des charges qui progressent : squat, développé couché, soulevé de terre.", "Celui qui cherche la force sans technique : on commence par la technique.", ["Ce qu'est vraiment la force", "Pourcentages, RPE et charges de travail", "La technique de force", "Programmer la force", "Tester et battre un record sans se blesser"]),
+    ("cap-sec-et-muscle", "Sec et musclé", "Gagner du muscle et perdre du gras en même temps, par phases précises.", "Celui qui veut être sec et musclé, sans choisir entre les deux.", "Celui qui veut une transformation express : la recomposition demande de la patience.", ["La recomposition : pour qui elle marche", "L'assiette de recomposition", "L'entraînement de recomposition", "Lire ses résultats", "Quand passer en phases"]),
+    ("cap-retrouver-la-forme", "Retrouver la forme", "Retrouver du souffle, de la mobilité et de la force, de façon durable.", "Celui qui a arrêté depuis longtemps, ou qui reprend après une période difficile.", "Celui qui veut des performances : ce module part de la vie réelle, pas de la compétition.", ["Les 4 piliers de la forme", "Un dos solide", "Le souffle qui donne de l'énergie", "L'énergie de la journée", "Durer : la forme à vie"]),
+    ("cap-athlete-hybride", "L'athlète hybride", "Être fort et endurant à la fois, sans qu'une qualité écrase l'autre.", "Celui qui veut courir, soulever et être polyvalent.", "Celui qui veut une seule qualité : prends Devenir fort ou Se construire.", ["Force et endurance : ennemies ou alliées ?", "Les allures de course", "La semaine hybride", "Nourrir un hybride", "Protéger ses jambes et ses tendons"]),
+    ("cap-maitrise-poids-du-corps", "La maîtrise du poids du corps", "Progresser sur les figures au poids du corps : tractions, dips, pompes et équilibre.", "Celui qui s'entraîne sans salle ou veut des figures.", "Celui qui veut uniquement des charges lourdes en salle.", ["La logique des progressions", "Les 4 échelles de base", "La traction et le muscle-up", "Les figures statiques", "Le lest, le poids de corps et l'assiette"]),
+]
+for i, t, pr, po, pas, co in CAPS_TEMPLE:
+    add(id=i, dom="corps", type="Formation", titre=f"Module de cap · {t}", prix="67 €", gratuit=False, statut="bientot",
+        action=AB, promesse=pr, pour=po, pas_pour=pas, contenu=co + ["Une section par niveau (Reprendre, Fonder, Construire, Forger)", "Une check-list de fin de module"],
+        resultat="Savoir exactement quoi faire pour ton objectif, adapté à ton niveau.",
+        faq=[("Je suis débutant, et ça me convient ?", "Oui : la section Reprendre est écrite pour toi.")], ensuite="parcours-temple")
+
 # Bascule automatique : un produit avec un lien Stripe ET un fichier prêt passe en « Acheter ».
 for _p in P:
     if _p["id"] in STRIPE:
         _p["stripe"] = STRIPE[_p["id"]]
-        if FICHIERS.get(_p["id"]):
+        if FICHIERS.get(_p["id"]) or _p["id"] in PRETS:
             _p["statut"] = "dispo"
             _p["action"] = ("lien", STRIPE[_p["id"]])
+
+for _p in P:
+    if _p["id"] in GRATUITS_PDF:
+        _p["statut"] = "dispo"
+        _p["action"] = ("ressource", _p["id"])

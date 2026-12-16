@@ -188,12 +188,37 @@ def product_page(p):
 '''
     return page(f'{p["titre"]} · Boutique · Thomas Boulet', p["promesse"], f'{BASE}boutique/{p["id"]}/', body, up)
 
+PARCOURS = [
+    ("Je lutte contre une addiction", "liberte", "trente-jours-de-purete", "plan-anti-rechute", "bibliotheque-homme-de-dieu",
+     "Tu n'as pas besoin de tout acheter : commence par la lumière, puis le plan qui te donne les premières secondes."),
+    ("Je veux reprendre mon corps", "corps", "sept-jours-corps-esprit", "parcours-temple", "coaching-12-semaines",
+     "Une semaine pour commencer, puis le parcours qui correspond à ton niveau et à ton objectif."),
+    ("Je pense au mariage, ou je veux raviver mon couple", "amour", "suis-je-pret", "trente-jours-aimer-ta-femme", "preparer-son-mariage",
+     "Des questions honnêtes d'abord, un guide pour agir, puis la formation si tu veux aller loin."),
+    ("Je veux une vie de prière et de Parole", "foi", "jean-21-jours", "trente-jours-de-priere", "bibliotheque-homme-de-dieu",
+     "Lire, prier, puis une bibliothèque pour grandir domaine par domaine."),
+    ("Je veux jouer pour la louange", "piano", "quatre-accords", "progressions-accords-louange", "apprendre-le-piano",
+     "Quatre accords pour commencer dès cette semaine, puis la méthode complète."),
+]
+
+def parcours_page(up):
+    blocs = ""
+    for titre, dom, free, guide, aller, texte in PARCOURS:
+        cols = ""
+        for n, (lib, pid) in enumerate([("Gratuit pour commencer", free), ("Le guide", guide), ("Aller plus loin", aller)], 1):
+            q = BYID[pid]
+            cols += (f'<a class="parc-step" href="{up}boutique/{pid}/" style="--pc:{DOMAINES[q["dom"]][1]}">'
+                     f'<i>{n}</i><span class="parc-lib">{e(lib)}</span><b>{e(q["titre"])}</b>'
+                     f'<span class="parc-pr">{e(q["prix"])}</span></a>')
+        blocs += (f'<div class="parc rv" style="--pc:{DOMAINES[dom][1]}"><p class="k">{e(titre)}</p>'
+                  f'<p class="parc-t">{e(texte)}</p><div class="parc-steps">{cols}</div></div>')
+    return blocs
+
 def index_page():
     up = "../"
     chips = '<button class="chip" type="button" data-f="tout" aria-pressed="true">Tout</button>'
     chips += '<button class="chip" type="button" data-f="gratuit" aria-pressed="false">Gratuit</button>'
     chips += "".join(f'<button class="chip" type="button" data-f="{k}" aria-pressed="false">{e(v[0])}</button>' for k, v in DOMAINES.items())
-    vedettes = "".join(card(p, up) for p in P if p["vedette"])
     order = {"Formation": 0, "Accompagnement": 1, "Application": 2, "Défi 40 jours": 3, "Pack": 4, "Programme": 5, "Google Sheet": 6, "Template Notion": 7, "E-book": 8}
     allp = sorted(P, key=lambda p: (order.get(p["type"], 9), p["gratuit"] is False and 0 or 1))
     cards = "".join(card(p, up) for p in allp)
@@ -204,30 +229,40 @@ def index_page():
     body = f'''
 <section class="bhero"><div class="wrap">
   <p class="k">Boutique</p>
-  <h1 class="bh1">Tout ce que je propose, au même endroit.</h1>
-  <p class="lead mt" style="max-width:52ch">Formations, défis, programmes, outils et e-books : pour ton corps, ton âme et ton esprit. {n} ressources, dont {nfree} gratuites. Des prix bas, sans pression.</p>
+  <h1 class="bh1">Dis-moi où tu en es, je te dis par où commencer.</h1>
+  <p class="lead mt" style="max-width:52ch">Chaque chemin commence par une ressource gratuite, puis un guide à petit prix. L'accompagnement n'arrive que si tu le veux.</p>
   <p class="pcharte" style="max-width:52ch">{e(CHARTE)}</p>
 </div></section>
 <section class="sec-tight"><div class="wrap">
-  <p class="k">Par où commencer ?</p>
+  <p class="k">Commence gratuitement</p>
   <div class="pstart mt-s">{starts}</div>
 </div></section>
 <section class="sec-tight"><div class="wrap">
-  <p class="k">À la une</p>
-  <div class="prail mt-s">{vedettes}</div>
+  <p class="k">Choisis ton chemin</p>
+  <div class="mt-s">{parcours_page(up)}</div>
+</div></section>
+<section class="sec-tight"><div class="wrap">
+  <div class="pprix rv">
+    <div><p class="k">Gratuit</p><p>{nfree} ressources pour commencer, sans carte bancaire.</p></div>
+    <div><p class="k">Guides</p><p>Entre 9 € et 27 €. Un guide suffit pour avancer.</p></div>
+    <div><p class="k">Accompagnement</p><p>Quand tu veux un suivi personnel, sur candidature.</p></div>
+  </div>
 </div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap">
-  <div class="chips" role="group" aria-label="Domaines" style="margin-bottom:24px">{chips}</div>
-  <p class="bcount small" aria-live="polite"></p>
-  <div class="pgrid" id="shop">{cards}</div>
+  <details class="shop-all">
+    <summary>Voir les {n} ressources, classées par domaine</summary>
+    <div class="chips" role="group" aria-label="Domaines" style="margin:24px 0">{chips}</div>
+    <p class="bcount small" aria-live="polite"></p>
+    <div class="pgrid" id="shop">{cards}</div>
+  </details>
   <p class="small mt-l">Paiement sécurisé par Stripe. Conditions dans les <a href="../cgv/">CGV</a>.</p>
 </div></section>
 '''
     js = '''<script>(function(){var cs=document.querySelectorAll(".chip"),ps=document.querySelectorAll("#shop .pcard"),n=document.querySelector(".bcount");
 function f(v){var c=0;cs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===v)});ps.forEach(function(p){var ok=v==="tout"||(v==="gratuit"?p.dataset.free==="1":p.dataset.dom===v);p.hidden=!ok;if(ok)c++});n.textContent=c+" ressource"+(c>1?"s":"")}
 cs.forEach(function(b){b.addEventListener("click",function(){f(b.dataset.f);history.replaceState(null,"",b.dataset.f==="tout"?location.pathname:"?d="+b.dataset.f)})});
-var d=new URLSearchParams(location.search).get("d");f(d&&document.querySelector('.chip[data-f="'+d+'"]')?d:"tout")})();</script>'''
-    return page("Boutique · Thomas Boulet", "Formations, défis, programmes, outils et e-books de Thomas Boulet : foi, liberté, mariage, corps, finances et piano.", f"{BASE}boutique/", body, up, extra_js=js)
+var d=new URLSearchParams(location.search).get("d");if(d){var el=document.querySelector(".shop-all");if(el)el.open=true}f(d&&document.querySelector('.chip[data-f="'+d+'"]')?d:"tout")})();</script>'''
+    return page("Boutique · Thomas Boulet", "Formations, défis, programmes, outils et e-books de Thomas Boulet : par où commencer selon ton besoin, et tous les produits.", f"{BASE}boutique/", body, up, extra_js=js)
 
 def main():
     open(os.path.join(ROOT, "boutique", "index.html"), "w").write(index_page())

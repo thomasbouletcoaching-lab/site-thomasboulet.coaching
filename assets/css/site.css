@@ -780,3 +780,21 @@ main{counter-reset:ch}
 .tb-fin p{font:italic 400 18px/1.55 var(--serif)}.tb-fin .small{color:#CFC6B8;font-style:normal}
 @media(max-width:620px){.tb-map{grid-template-columns:1fr}.tb-scores{grid-template-columns:repeat(3,1fr)}.tb-fc{grid-template-columns:1fr}.tb-dim .qz-row{grid-template-columns:130px 1fr 30px}.tb-yn{grid-template-columns:1fr}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Boutique : parcours par problème, prix, liste complète repliée */
+.parc{border:1px solid var(--line,#e6e0d4);border-left:4px solid var(--pc);border-radius:14px;padding:22px;margin-bottom:16px;background:#fff}
+.parc-t{font-size:1.05rem;margin:6px 0 14px;max-width:60ch}
+.parc-steps{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:900px){.parc-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.parc-step{display:grid;gap:4px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--pc) 8%,#fff);text-decoration:none;color:inherit;transition:transform .15s}
+.parc-step:hover{transform:translateY(-2px)}
+.parc-step i{font-style:normal;font-weight:700;color:var(--pc)}
+.parc-lib{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.parc-step b{font-size:1rem}
+.parc-pr{font-size:.9rem;font-weight:600}
+.pprix{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:860px){.pprix{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pprix>div{padding:16px 18px;border-top:2px solid var(--line,#e6e0d4)}
+.shop-all{border:1px solid var(--line,#e6e0d4);border-radius:14px;padding:18px 22px;background:#fff}
+.shop-all summary{cursor:pointer;font-weight:600;font-size:1.05rem;padding:4px 0}
+.shop-all[open] summary{margin-bottom:18px}

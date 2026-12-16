@@ -19,7 +19,7 @@
   function render() {
     chips.forEach((c) => c.setAttribute("aria-pressed", c.dataset.u === u));
     const items = data.filter((d) => (u === "tout" || d.univers === u) && (!dom.value || d.domaine === dom.value));
-    if (u === "piano") {
+    if (u === "piano" && !items.length) {
       grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>Les ressources piano arrivent.</h3><p class="mt-s">Inscris-toi pour être prévenu de la sortie de la formation.</p><button type="button" class="btn btn-ink mt" id="wp">Rejoindre la liste d'attente <span class="ar">→</span></button></div>`;
       document.getElementById("wp").onclick = () => TBopen({ slug: "attente-piano", titre: "Formation piano à l'oreille", kicker: "Liste d'attente", texte: "Je te préviens dès l'ouverture, avant tout le monde.", bouton: "Me prévenir " });
       count.textContent = "";
