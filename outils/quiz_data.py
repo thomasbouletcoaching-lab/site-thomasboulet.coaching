@@ -54,8 +54,8 @@ Q["bilan"] = {
                      "plan": ["Note toutes tes dépenses pendant 30 jours.", "Fixe ce que tu donnes, ce que tu épargnes, puis ce que tu dépenses.", "Fais le diagnostic Finances pour un plan adapté."],
                      "reco": ["u:diagnostic/finances/|Faire le diagnostic Finances", "r:budget", "p:planificateur-budgetaire", "p:mon-budget-selon-la-bible"]},
         "piano": {"nom": "Ton chantier prioritaire : la musique et la louange", "texte": "Tu as peut-être un appel à servir par la musique que tu n'exploites pas. J'ai appris le piano seul, à l'oreille. Avec 4 accords, on accompagne déjà des dizaines de chants.",
-                  "plan": ["Apprends les 4 accords de la tonalité de Sol.", "Joue 10 minutes par jour, sur un chant que tu aimes.", "Fais le diagnostic Piano pour savoir par où commencer."],
-                  "reco": ["u:diagnostic/piano/|Faire le diagnostic Piano", "p:quatre-accords", "p:apprendre-le-piano", "p:progressions-accords-louange"]},
+                  "plan": ["Apprends les 4 accords de la tonalité de Sol.", "Joue 10 minutes par jour, sur un chant que tu aimes.", "Fais le test de positionnement piano pour savoir par où commencer."],
+                  "reco": ["u:piano/test/|Faire le test de positionnement piano", "p:quatre-accords", "p:apprendre-le-piano", "p:progressions-accords-louange"]},
     },
 }
 
@@ -418,4 +418,4 @@ Q["piano"] = {
     },
 }
 
-ORDRE = ["bilan", "corps", "foi", "liberte", "mariage", "finances", "piano"]
+ORDRE = ["bilan", "corps", "foi", "liberte", "mariage", "finances"]  # le piano a son test de positionnement : /piano/test/

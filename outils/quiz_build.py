@@ -88,6 +88,7 @@ def hub():
         n = len(q["questions"])
         big = " qz-big" if qid == "bilan" else ""
         cards.append(f'''<a class="qz-tile{big}" href="{qid}/" style="--qc:{q['couleur']}"><span class="k">{e(q['court'])} · {n} questions</span><b>{e(q['titre'])}</b><span class="small">{e(q['accroche'])}</span><span class="qz-go">Faire le test <span class="ar" aria-hidden="true">→</span></span></a>''')
+    cards.append('''<a class="qz-tile" href="../piano/test/" style="--qc:#7B5BA6"><span class="k">Piano · 10 minutes</span><b>Test de positionnement piano</b><span class="small">Connaissances, pratique et oreille : ton niveau pour la louange, tes 3 priorités et ton premier exercice.</span><span class="qz-go">Faire le test <span class="ar" aria-hidden="true">→</span></span></a>''')
     cards.append('''<a class="qz-tile" href="../calculateur-1rm/" style="--qc:#1B1915"><span class="k">Outil · 30 secondes</span><b>Calculateur de 1RM</b><span class="small">Ta charge maximale estimée et tes charges de travail pour la force, le muscle et l'endurance.</span><span class="qz-go">Calculer <span class="ar" aria-hidden="true">→</span></span></a>''')
     main = f'''<section class="sec-tight" style="padding-bottom:20px"><div class="wrap">
   <p class="k">Diagnostics gratuits</p>
@@ -173,7 +174,7 @@ if __name__ == "__main__":
     rm_page()
     print("lignes catalogue :", catalogue_sql())
     sm = open("sitemap.xml", encoding="utf-8").read()
-    sm = re.sub(r"\s*<url><loc>[^<]*boulet\.coaching/(diagnostic/[^<]*|calculateur-1rm/)</loc></url>", "", sm)
-    urls = ["diagnostic/"] + [f"diagnostic/{q}/" for q in QD.ORDRE] + ["calculateur-1rm/"]
+    sm = re.sub(r"\s*<url><loc>[^<]*boulet\.coaching/(diagnostic/[^<]*|calculateur-1rm/|piano/test/)</loc></url>", "", sm)
+    urls = ["diagnostic/"] + [f"diagnostic/{q}/" for q in QD.ORDRE] + ["calculateur-1rm/", "piano/test/"]
     sm = sm.replace("</urlset>", "".join(f"\n  <url><loc>{SITE}{u}</loc></url>" for u in urls) + "\n</urlset>")
     open("sitemap.xml", "w", encoding="utf-8").write(sm)

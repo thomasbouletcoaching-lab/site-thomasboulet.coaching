@@ -56,3 +56,10 @@ Le bouton devient « Acheter maintenant », et la page /merci/ donne le fichier 
 
 ## Histoire : pages Physique et Musique
 `python3 outils/histoire_pages.py` régénère /mon-histoire/physique/ et /mon-histoire/musique/ à partir de l’histoire complète, et met à jour le défilement d’évolution et les onglets. À relancer après chaque modification de mon-histoire/index.html.
+
+## Piano : test de positionnement
+Page `/piano/test/`, moteur et questions dans `assets/js/test-piano.js` (parties A à D, calcul du niveau, priorités, exercices, offre conseillée).
+Dans les connaissances (B), la bonne réponse est toujours écrite en premier : l'ordre est mélangé à l'affichage.
+La partie oreille est jouée par le navigateur (piano synthétisé), sans fichier audio.
+Le formulaire du résultat inscrit sur la liste d'attente `attente-piano` (source `test-piano`) ; le résultat arrive dans la colonne `notes` de `site_leads`.
+L'ancien diagnostic `/diagnostic/piano/` redirige vers le test.
