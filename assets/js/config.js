@@ -57,7 +57,7 @@ window.TB = {
   boutique: [
     { id: "coaching", univers: "coaching", type: "Accompagnement", titre: "Coaching 12 semaines", texte: "Le cycle complet avec moi : bilan, feuille de route, ajustement chaque semaine.", prix: "voir la page", page: "coaching/", statut: "ouvert" },
     { id: "app", univers: "coaching", type: "Application", titre: "App TB my Coach Premium", texte: "Ton programme, ton carnet et ton suivi. 14 jours offerts, puis 19,99 € par mois.", prix: "19,99 € / mois", lienExterne: "app", statut: "ouvert" },
-    { id: "ecclesia", univers: "ecclesia", type: "Formation", titre: "Formation Ecclesia", texte: "Le parcours complet de l'homme de Dieu, en 64 leçons.", prix: "790 € (fondateur)", stripe: "", statut: "bientot", attente: "attente-ecclesia" },
+    { id: "ecclesia", univers: "ecclesia", type: "Formation", titre: "Formation Ecclesia", texte: "Le parcours complet de l'homme de Dieu, en 77 leçons.", prix: "790 € (fondateur)", stripe: "", statut: "bientot", attente: "attente-ecclesia" },
     { id: "defis", univers: "ecclesia", type: "Défi", titre: "Défis de 40 jours", texte: "Un thème, 40 jours, une étape par jour.", prix: "", stripe: "", statut: "bientot", attente: "attente-defi" },
     { id: "mariage", univers: "ecclesia", type: "Formation", titre: "Préparer son mariage", texte: "Pour l'homme qui veut demander, ou qui est fiancé.", prix: "", stripe: "", statut: "bientot", attente: "attente-mariage" },
     { id: "couple", univers: "ecclesia", type: "Formation", titre: "Restaurer son mariage", texte: "À vivre à deux, pour les couples qui s'usent.", prix: "", stripe: "", statut: "bientot", attente: "attente-couple" },

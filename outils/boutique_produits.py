@@ -123,7 +123,7 @@ add(id="formation-ecclesia", dom="foi", type="Formation", titre="Formation Eccle
     action=("page", "../../ecclesia/"), vedette=True,
     promesse="Le parcours complet de l'homme de Dieu : corps, âme et esprit.",
     pour="Les hommes, croyants ou non, qui veulent devenir solides dans tous les domaines.",
-    contenu=["64 leçons en 12 parcours : rencontre, guérison, renouvellement, construction, envoi", "Les 5 défis de 40 jours", "Toute la bibliothèque de ressources", "12 mois de communauté (la Fraternité) et 1 live par mois", "Accès aux vidéos à vie"],
+    contenu=["77 leçons en 12 parcours : rencontre, guérison, renouvellement, construction, envoi", "Les 5 défis de 40 jours", "Toute la bibliothèque de ressources", "12 mois de communauté (la Fraternité) et 1 live par mois", "Accès aux vidéos à vie"],
     resultat="Un homme debout : libre, discipliné, présent pour sa famille, envoyé.",
     faq=[("Je peux payer en plusieurs fois ?", "Oui : 6 × 219 € ou 12 × 109 €."), ("Pourquoi 790 € ?", "C'est le prix fondateur des 20 premiers, en échange d'un retour honnête.")],
     ensuite="fraternite-ecclesia")
