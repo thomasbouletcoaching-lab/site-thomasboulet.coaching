@@ -87,6 +87,9 @@ def hub():
         q = QD.Q[qid]
         n = len(q["questions"])
         big = " qz-big" if qid == "bilan" else ""
+        if qid == "corps":  # le Bilan TEMPLE remplace l'ancien test Corps (outils/temple_build.py)
+            cards.append('''<a class="qz-tile" href="corps/" style="--qc:#E66A28"><span class="k">Corps, âme, esprit · 48 questions · 10 min</span><b>Le Bilan TEMPLE</b><span class="small">Ton profil, ta carte des 18 facettes, ton niveau, ton cap à 12 semaines et tes 3 premiers pas.</span><span class="qz-go">Faire le Bilan <span class="ar" aria-hidden="true">→</span></span></a>''')
+            continue
         cards.append(f'''<a class="qz-tile{big}" href="{qid}/" style="--qc:{q['couleur']}"><span class="k">{e(q['court'])} · {n} questions</span><b>{e(q['titre'])}</b><span class="small">{e(q['accroche'])}</span><span class="qz-go">Faire le test <span class="ar" aria-hidden="true">→</span></span></a>''')
     cards.append('''<a class="qz-tile" href="../piano/test/" style="--qc:#7B5BA6"><span class="k">Piano · 10 minutes</span><b>Test de positionnement piano</b><span class="small">Connaissances, pratique et oreille : ton niveau pour la louange, tes 3 priorités et ton premier exercice.</span><span class="qz-go">Faire le test <span class="ar" aria-hidden="true">→</span></span></a>''')
     cards.append('''<a class="qz-tile" href="../calculateur-1rm/" style="--qc:#1B1915"><span class="k">Outil · 30 secondes</span><b>Calculateur de 1RM</b><span class="small">Ta charge maximale estimée et tes charges de travail pour la force, le muscle et l'endurance.</span><span class="qz-go">Calculer <span class="ar" aria-hidden="true">→</span></span></a>''')
@@ -133,7 +136,7 @@ def rm_page():
     <p class="k acc">Et maintenant ?</p>
     <p class="mt-s">Connaître ses charges, c'est bien. Savoir les faire progresser semaine après semaine, c'est ce qui change ton corps.</p>
     <div class="qz-recos mt-s">
-      <a class="qz-reco" href="../diagnostic/corps/"><span class="qz-type">Diagnostic gratuit</span><b>Quel profil d'entraînement es-tu ?</b><span class="qz-tag free">Gratuit</span><span class="ar" aria-hidden="true">→</span></a>
+      <a class="qz-reco" href="../diagnostic/corps/"><span class="qz-type">Diagnostic gratuit</span><b>Le Bilan TEMPLE : ton profil en 10 minutes</b><span class="qz-tag free">Gratuit</span><span class="ar" aria-hidden="true">→</span></a>
       <a class="qz-reco" href="../ressources/?r=effort"><span class="qz-type">Ressource · Progresser</span><b>Jusqu'où pousser une série ?</b><span class="qz-tag free">Gratuit</span><span class="ar" aria-hidden="true">→</span></a>
       <a class="qz-reco" href="../boutique/calculateur-1rm/"><span class="qz-type">Google Sheet</span><b>Calculateur de 1RM et de charges</b><span class="qz-tag">Bientôt</span><span class="ar" aria-hidden="true">→</span></a>
       <a class="qz-reco" href="../coaching/"><span class="qz-type">Accompagnement</span><b>Coaching 12 semaines</b><span class="ar" aria-hidden="true">→</span></a>
@@ -169,7 +172,8 @@ def catalogue_sql():
 
 if __name__ == "__main__":
     for qid in QD.ORDRE:
-        quiz_page(qid)
+        if qid != "corps":  # page générée par outils/temple_build.py
+            quiz_page(qid)
     hub()
     rm_page()
     print("lignes catalogue :", catalogue_sql())
