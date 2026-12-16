@@ -42,6 +42,11 @@ AB = ("attente", "attente-boutique")
 # Liens de paiement Stripe (compte « Thomas Boulet Transformation », créés le 12/12/2026).
 # Un produit passe en vente quand son statut est "dispo" ET que son fichier est prêt (voir FICHIERS).
 STRIPE = {
+    "planificateur-budgetaire": "https://buy.stripe.com/dRm14m33uf3E4iG1DaeUU0V",
+    "mon-budget-selon-la-bible": "https://buy.stripe.com/28EeVccE408K9D06XueUU0W",
+    "calculateur-1rm": "https://buy.stripe.com/3cI28qavWdZA02q95CeUU0X",
+    "tableau-habitudes-90-jours": "https://buy.stripe.com/14A7sK33u4p03eC81yeUU0Y",
+    "tracker-entrainement-alimentation": "https://buy.stripe.com/7sYeVccE46x86qO2HeeUU0Z",
     "plan-anti-rechute": "https://buy.stripe.com/eVq14mavWbRs5mKdlSeUU06",
     "partenaire-redevabilite": "https://buy.stripe.com/9B66oGdI86x8g1o1DaeUU07",
     "ecrans-et-dopamine": "https://buy.stripe.com/5kQeVc0Vm1cO6qO5TqeUU08",
@@ -99,10 +104,11 @@ PRETS = {"plan-anti-rechute", "partenaire-redevabilite", "ecrans-et-dopamine", "
     "vanite-ou-eternite", "cent-versets", "progressions-accords-louange", "grilles-20-cantiques", "guide-complet-musculation",
     "nutrition-du-sportif", "jouer-a-l-oreille", "bibliotheque-homme-de-dieu", "sbd-mastery",
     "temple-reprendre", "temple-fonder", "temple-construire", "temple-forger", "cap-secher", "cap-se-construire", "cap-devenir-fort",
-    "cap-sec-et-muscle", "cap-retrouver-la-forme", "cap-athlete-hybride", "cap-maitrise-poids-du-corps", "parcours-temple", "bibliotheque-temple"}
+    "cap-sec-et-muscle", "cap-retrouver-la-forme", "cap-athlete-hybride", "cap-maitrise-poids-du-corps", "parcours-temple", "bibliotheque-temple",
+    "planificateur-budgetaire", "mon-budget-selon-la-bible", "calculateur-1rm", "tableau-habitudes-90-jours", "tracker-entrainement-alimentation", "cycle-base-12-semaines"}
 # Guides gratuits en PDF (site_catalogue Supabase, envoyés par e-mail via le formulaire).
 GRATUITS_PDF = {"jean-21-jours", "partager-l-evangile", "trouver-tes-dons", "se-preparer-a-rencontrer-sa-femme", "quatre-accords",
-    "bible-en-un-an", "bien-debuter-musculation", "calcule-tes-besoins"}
+    "bible-en-un-an", "bien-debuter-musculation", "calcule-tes-besoins", "se-construire-4-semaines"}
 
 # ======================= FORMATIONS ET ACCOMPAGNEMENT =======================
 add(id="rencontrer-jesus", dom="foi", type="Formation", titre="Rencontrer Jésus", prix="0 €", gratuit=True, statut="bientot",
@@ -195,7 +201,7 @@ for i, d, t, pr, po, co, en in DEFIS:
         faq=[("Et si je rate un jour ?", "Tu reprends le lendemain, sans culpabilité."), ("Combien de temps par jour ?", "10 à 20 minutes.")], ensuite=en)
 
 # ======================= OUTILS =======================
-add(id="planificateur-budgetaire", dom="finances", type="Google Sheet", titre="Mon planificateur budgétaire", prix="Prix à venir", gratuit=False, statut="bientot",
+add(id="planificateur-budgetaire", dom="finances", type="Google Sheet", titre="Mon planificateur budgétaire", prix="27 €", gratuit=False, statut="bientot",
     action=AB, vedette=True,
     promesse="L'outil que j'ai construit pour gérer les finances de mon foyer, l'année où je suis devenu mari, beau-père et indépendant.",
     pour="Le couple ou l'homme qui veut savoir où va son argent, et l'indépendant qui doit séparer le pro et le perso.",
@@ -203,19 +209,19 @@ add(id="planificateur-budgetaire", dom="finances", type="Google Sheet", titre="M
     resultat="Voir clair, même les mois serrés. Certains mois, il me restait moins de 300 € net : grâce à Dieu et à cet outil, nous n'avons jamais été en galère.",
     faq=[("Il faut un compte Google ?", "Oui. Tu reçois ta propre copie du Google Sheet."), ("C'est compliqué ?", "Non : tu saisis tes dépenses, le tableau fait les calculs.")],
     ensuite="mon-budget-selon-la-bible")
-add(id="mon-budget-selon-la-bible", dom="finances", type="Google Sheet", titre="Mon budget selon la Bible", prix="Prix à venir", gratuit=False, statut="bientot", action=AB,
+add(id="mon-budget-selon-la-bible", dom="finances", type="Google Sheet", titre="Mon budget selon la Bible", prix="19 €", gratuit=False, statut="bientot", action=AB,
     promesse="Savoir où va ton argent, et lui donner une mission.",
     pour="Celui qui finit le mois à zéro.",
     contenu=["Revenus et 11 catégories, la générosité en premier", "Prévu, réel, écart", "Part du revenu et reste à affecter", "Un guide pour s'en servir"],
     resultat="Un budget clair, de l'épargne, et de la générosité.",
     faq=[("Je gagne peu.", "C'est justement là que le budget aide le plus.")], ensuite="donner-generosite")
-add(id="calculateur-1rm", dom="corps", type="Google Sheet", titre="Calculateur de 1RM et de charges", prix="Prix à venir", gratuit=False, statut="bientot", action=AB,
+add(id="calculateur-1rm", dom="corps", type="Google Sheet", titre="Calculateur de 1RM et de charges", prix="9 €", gratuit=False, statut="bientot", action=AB,
     promesse="Connaître tes vraies charges, sans te blesser.",
     pour="Celui qui s'entraîne en salle.",
     contenu=["Ton 1RM estimé à partir d'une série de 3 à 10 répétitions", "La table des charges de 55 à 100 %", "Charges arrondies à tes disques", "Le guide d'utilisation"],
     resultat="Des séances au bon niveau : force, muscle ou endurance.",
     faq=[("C'est fiable ?", "C'est une estimation, précise entre 3 et 10 répétitions.")], ensuite="guide-complet-musculation")
-add(id="tableau-habitudes-90-jours", dom="finances", type="Google Sheet", titre="Tableau d'habitudes 90 jours", prix="Prix à venir", gratuit=False, statut="bientot", action=AB,
+add(id="tableau-habitudes-90-jours", dom="finances", type="Google Sheet", titre="Tableau d'habitudes 90 jours", prix="9 €", gratuit=False, statut="bientot", action=AB,
     promesse="Tenir tes habitudes 90 jours, case après case.",
     pour="Celui qui commence et ne finit pas.",
     contenu=["6 habitudes à renommer", "Cases à cocher et score du jour", "Taux de réussite par habitude", "Version PDF à imprimer"],
@@ -233,7 +239,7 @@ add(id="se-construire-4-semaines", dom="corps", type="Programme", titre="Se cons
     contenu=["3 séances par semaine, sans matériel", "Un Google Sheet de suivi", "Séries et répétitions réglables"],
     resultat="Une base physique, et une habitude.",
     faq=[("Il faut une salle ?", "Non.")], ensuite="cycle-base-12-semaines")
-add(id="tracker-entrainement-alimentation", dom="corps", type="Google Sheet", titre="Tracker d'entraînement et d'alimentation", prix="Prix à venir", gratuit=False, statut="bientot", action=AB,
+add(id="tracker-entrainement-alimentation", dom="corps", type="Google Sheet", titre="Tracker d'entraînement et d'alimentation", prix="9 €", gratuit=False, statut="bientot", action=AB,
     promesse="Suivre tes séances, tes repas et tes mesures au même endroit.",
     pour="Celui qui s'entraîne seul et veut voir ses progrès.",
     contenu=["Carnet d'entraînement", "Suivi alimentaire", "Mensurations et poids", "Graphiques de progression"],
