@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=17">
+<link rel="stylesheet" href="../assets/css/site.css?v=21">
 <style>body[data-page=piano] .tp-l{background:#7B5BA6}body[data-page=piano] .offer.main{background:#241A30;border-color:#241A30}body[data-page=piano] .offer.main p,body[data-page=piano] .offer.main li{color:#D8CFE3}body[data-page=piano] .offer.main .pnote{color:#BBAECB}body[data-page=piano] .offer.main .badge{background:#A889CF;color:#1B1915}body[data-page=piano] .offer.main li::before{border-color:#A889CF}body[data-page=piano] .offer.main .btn-acc{background:#A889CF;color:#1B1915}body[data-page=piano] .offer.main a{color:#E6DDF0}</style>
 </head>
 <body data-page="piano" data-u="piano">
@@ -156,6 +156,11 @@
   </div>
 </div></section>
 
+<section class="sec alt" id="diagnostic"><div class="wrap">
+  <div class="head rv"><p class="k acc">Le diagnostic d'abord</p><h2>Avant de parler de l'offre, parlons de toi.</h2><p class="lead">Avant de te proposer une formation, je veux savoir où tu en es et ce que tu veux vraiment jouer. Trois questions, trois minutes. Pour ton niveau précis, fais aussi le test de positionnement.</p></div>
+  <div class="pc" data-parcours="piano"></div>
+</div></section>
+
 <section class="sec" id="offre" data-u="piano"><div class="wrap">
   <div class="head rv"><p class="k acc">La formation</p><h2>Servir en 12 semaines.</h2>
   <p class="lead">En 12 semaines, à 20 minutes par jour : accompagner un temps de louange de 4 chants, sans partition, et jouer la base dans les 12 tonalités. Quelle que soit la tonalité du chanteur, tu peux l'accompagner.</p></div>
@@ -203,6 +208,8 @@
 <section class="sec alt"><div class="wrap">
   <div class="head center rv"><p class="k acc">Questions</p><h2>Avant de t'inscrire</h2></div>
   <div class="faq rv">
+    <details><summary>J'ai déjà essayé des tutos et des applis.</summary><div>Ils t'ont appris à copier, pas à entendre. C'est pour ça que tu bloques dès que la tonalité change. Ici, on part de l'oreille, on joue la base dans les 12 tonalités, et j'écoute ton enregistrement chaque semaine. Calcule <a href="#diagnostic">plus haut</a> ce que ça te coûte de continuer comme avant.</div></details>
+    <details><summary>C'est trop cher pour moi.</summary><div>Compare-le à ce que tu as déjà mis dans des cours, des applis et des heures de tutos, et aux dimanches où tu n'as pas pu servir. Si le budget bloque vraiment, écris-moi : personne ne doit être empêché de servir par l'argent.</div></details>
     <details><summary>Je pars de zéro. C'est possible ?</summary><div>Oui. Le niveau 1 part du clavier vide : où sont les notes, comment poser les mains, ton premier accord, ton premier chant.</div></details>
     <details><summary>Je ne lis pas la partition.</summary><div>Tant mieux, on n'en a pas besoin. Tu apprends à lire ce que lisent les musiciens de louange : les accords au-dessus des paroles (C, Am, F, G) et les grilles en degrés (1 – 5 – 6 – 4).</div></details>
     <details><summary>Les 12 tonalités, vraiment ? Même en débutant ?</summary><div>Oui, pour la base. Au niveau 1, tu construis les accords dans les 12 tonalités et tu joues ta première grille lentement partout. À la fin du niveau 2, tu joues la base dans les 12, au tempo, dans une tonalité tirée au sort. Le vocabulaire riche vient ensuite.</div></details>
@@ -217,7 +224,7 @@
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="cta-band rv">
     <div><h2>Commence par savoir où tu en es.</h2><p class="mt-s">10 minutes, gratuit. Ton niveau, tes trois priorités et ton premier exercice.</p></div>
-    <a class="btn btn-bone" href="test/">Faire le test de positionnement <span class="ar">→</span></a>
+    <div style="display:grid;gap:10px"><a class="btn btn-bone" href="test/">Faire le test de positionnement <span class="ar">→</span></a><a class="btn btn-line" href="#" data-lien="calendly">Réserver un appel diagnostic</a></div>
   </div>
 </div></section>
 </main>
@@ -262,5 +269,6 @@
 </div>
 <script src="../assets/js/config.js?v=1"></script>
 <script src="../assets/js/site.js?v=1"></script>
+<script src="../assets/js/parcours.js?v=2"></script>
 </body>
 </html>
