@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=21">
+<link rel="stylesheet" href="../assets/css/site.css?v=23">
 <style>body[data-page=piano] .tp-l{background:#7B5BA6}body[data-page=piano] .offer.main{background:#241A30;border-color:#241A30}body[data-page=piano] .offer.main p,body[data-page=piano] .offer.main li{color:#D8CFE3}body[data-page=piano] .offer.main .pnote{color:#BBAECB}body[data-page=piano] .offer.main .badge{background:#A889CF;color:#1B1915}body[data-page=piano] .offer.main li::before{border-color:#A889CF}body[data-page=piano] .offer.main .btn-acc{background:#A889CF;color:#1B1915}body[data-page=piano] .offer.main a{color:#E6DDF0}</style>
 </head>
 <body data-page="piano" data-u="piano">
@@ -39,29 +39,27 @@
   <img class="" src="../assets/img/piano-scene-640.webp" srcset="../assets/img/piano-scene-640.webp 640w, ../assets/img/piano-scene-1100.webp 1100w" sizes="100vw" width="640" height="825" alt="Thomas joue du clavier sur scène pendant la louange, lumières bleues" fetchpriority="high" style="object-position:60% 35%">
   <div class="wrap">
     <span class="tag">Piano · Louange à l'oreille</span>
-    <h1>Louange à l'oreille, au piano.</h1>
-    <p class="lead">Accompagne la louange sans partition, dans les 12 tonalités, en comprenant ce que tu joues. Du premier accord au jeu libre.</p>
-    <div class="ctas"><a class="btn btn-bone" href="test/">Faire le test de positionnement <span class="ar">→</span></a><a class="btn btn-line" href="#offre">La formation</a></div>
+    <h1>Tu veux servir. Mais tu bloques.</h1>
+    <p class="lead">Quelques accords, un tuto sous les yeux, et la peur que le chanteur change de tonalité. Avant de te parler d'une formation, regardons où tu en es, et ce que ça te coûte. 3 minutes.</p>
+    <div class="ctas"><a class="btn btn-bone" href="#ou-tu-en-es">Faire mon diagnostic (3 min) <span class="ar">→</span></a><a class="btn btn-line" href="test/">Test de positionnement</a></div>
   </div>
 </section>
 
-<section class="sec"><div class="wrap grid2">
-  <div class="rv">
-    <p class="k acc">À qui je m'adresse</p>
-    <h2 class="mt-s">Tu veux servir. Mais tu bloques.</h2>
-    <ul class="checks">
-      <li>Tu connais quelques accords, mais tu ne sais pas les enchaîner en direct.</li>
-      <li>Tu joues avec un tuto ou une grille sous les yeux. Sans eux, plus rien.</li>
-      <li>Le chanteur change de tonalité, et tu es perdu.</li>
-      <li>Tu as peur d'être une distraction plutôt qu'un soutien.</li>
-      <li>Ou tu sers déjà, mais tu tournes en rond avec les mêmes accords.</li>
-    </ul>
-  </div>
-  <div class="rv prose">
-    <p class="k acc">Le vrai problème</p>
+<section class="sec" id="ou-tu-en-es"><div class="wrap">
+  <div class="head rv"><p class="k acc step-k"><b>1</b> Où tu en es</p><h2>Coche ce qui te ressemble.</h2><p class="lead">Pas de jugement : j'ai été exactement là. Touche chaque phrase qui décrit ton jeu aujourd'hui.</p></div>
+  <div data-pc="situations"></div>
+</div></section>
+
+<section class="sec alt" id="cout"><div class="wrap">
+  <div class="head rv"><p class="k acc step-k"><b>2</b> Ce que ça te coûte</p><h2>Ce que ça te coûte de rester là.</h2><p class="lead">On se dit « je m'y mettrai sérieusement plus tard ». Pendant ce temps, l'argent part dans des cours, les heures dans des tutos, et les dimanches passent sans toi.</p></div>
+  <div data-pc="couts"></div>
+</div></section>
+
+<section class="sec" id="declic"><div class="wrap">
+  <div class="rv prose" style="max-width:760px">
+    <p class="k acc step-k"><b>3</b> Pourquoi ça n'a pas tenu</p>
     <h2 class="mt-s">Tu as appris à copier. Personne ne t'a appris à entendre.</h2>
-    <p>Les tutos t'ont montré où poser les doigts. Ils ne t'ont pas dit pourquoi un accord va vers un autre. Alors dès que le chant sort du tuto, tu bloques.</p>
-    <p>Le problème n'est ni ton âge, ni ton talent, ni ton oreille. Il te manque une méthode : entendre, comprendre, puis faire passer chaque chose dans tes doigts.</p>
+    <p>Les tutos t'ont montré où poser les doigts. Ils ne t'ont pas dit pourquoi un accord va vers un autre. Alors dès que le chant sort du tuto, tu bloques.</p><p><b>Le problème n'est ni ton âge, ni ton talent, ni ton oreille.</b> Il te manque une méthode : entendre, comprendre, puis faire passer chaque chose dans tes doigts. Et quelqu'un qui écoute ton jeu et te corrige.</p>
   </div>
 </div></section>
 
@@ -69,6 +67,37 @@
   <div class="head rv"><p class="k acc">Ce qu'on croit, ce qui est vrai</p><h2>Cinq idées qui t'empêchent de jouer.</h2></div>
   <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
     <article class="card rv"><p style="text-decoration:line-through;text-decoration-color:var(--lilas)">Jouer à l'oreille, c'est un don.</p><h3 class="mt-s" style="font-size:22px">C'est un muscle. Il s'entraîne deux minutes par jour.</h3></article><article class="card rv"><p style="text-decoration:line-through;text-decoration-color:var(--lilas)">Il faut d'abord apprendre le solfège.</p><h3 class="mt-s" style="font-size:22px">Les musiciens de louange lisent des grilles d'accords et des degrés : 1, 5, 6, 4.</h3></article><article class="card rv"><p style="text-decoration:line-through;text-decoration-color:var(--lilas)">Le bouton « transposer » suffit.</p><h3 class="mt-s" style="font-size:22px">Il te rend dépendant. La base s'apprend dans les 12 tonalités.</h3></article><article class="card rv"><p style="text-decoration:line-through;text-decoration-color:var(--lilas)">La technique, c'est charnel.</p><h3 class="mt-s" style="font-size:22px">Les musiciens du temple étaient formés et habiles (1 Chroniques 25:7).</h3></article><article class="card rv"><p style="text-decoration:line-through;text-decoration-color:var(--lilas)">J'ai commencé trop tard.</p><h3 class="mt-s" style="font-size:22px">J'ai commencé à 16 ans, seul, sur YouTube.</h3></article>
+  </div>
+</div></section>
+
+<section class="sec alt" id="gains"><div class="wrap">
+  <div class="head rv"><p class="k acc step-k"><b>4</b> Ce que tu gagnes</p><h2>Maintenant, imagine que tu y arrives.</h2><p class="lead">Même exercice, dans l'autre sens. Voilà ce que tu gagnes si, dans 12 semaines, tu accompagnes la louange à l'oreille.</p></div>
+  <div data-pc="gains"></div>
+  <div class="head rv mt-l"><p class="k acc step-k"><b>5</b> Ce que tu veux vraiment</p><h2>Et toi, qu'est-ce que tu veux ?</h2><p class="lead">Dis-le avec tes mots. Touche une suggestion si tu veux. Je partirai de ta phrase pendant l'appel.</p></div>
+  <div data-pc="voeu"></div>
+  <div class="pc-ecart-box" data-pc="ecart"><p class="k">Ton écart</p></div>
+</div></section>
+
+<section class="sec alt mp" id="mon-parcours"><div class="wrap">
+  <div class="mp-head rv"><p class="k acc">Moi aussi, j'y étais</p><h2 class="mt-s">À 16 ans, je ne savais jouer qu'un seul morceau.</h2><p class="lead mt-s">Pas de conservatoire, pas de professeur, presque pas de solfège. Juste le piano de ma mère, YouTube, et l'envie de jouer pour Dieu.</p></div>
+  <ol class="mp-steps"><li class="rv"><span class="mp-d">Septembre 2019 · 16 ans</span><h3>Un morceau, sur YouTube.</h3><p>Le piano de ma mère est dans le salon. J'apprends un premier morceau en vidéo. Puis un autre. Personne ne m'a jamais appris.</p></li><li class="rv"><span class="mp-d">2020</span><h3>Jouer librement.</h3><p>Un an plus tard, je suis à l'aise. Je découvre que je peux rejouer à l'oreille un chant que j'entends, dans n'importe quelle tonalité. Le gospel, un peu de jazz, la louange.</p></li><li class="rv"><span class="mp-d">Janvier 2021</span><h3>La guitare, seul aussi.</h3><p>Même chemin : l'oreille d'abord, les accords ensuite, la théorie quand j'en ai besoin.</p></li><li class="rv"><span class="mp-d">18 février 2024</span><h3>Je conduis la louange.</h3><p>Pour la première fois, je mène la louange dans mon église. Moi, le garçon timide qui toussait pour couvrir le nom de Jésus dans la voiture.</p></li><li class="rv"><span class="mp-d">Aujourd'hui</span><h3>Le groupe s'appuie sur moi.</h3><p>Je joue chaque semaine. Je compose aussi, sur Logic Pro. Des années sans rien publier, par peur que ce ne soit pas parfait.</p></li></ol>
+  <div class="mp-end">
+    <div class="mp-box rv"><p class="k acc">Ce que j'en ai retenu</p><ul class="mp-lessons"><li><b>L'oreille avant la partition.</b><span>Je lis encore mal une partition, et pourtant je joue. Je lis ce que lisent les musiciens de louange : les accords au-dessus des paroles, et les grilles en degrés.</span></li><li><b>Le don se cultive.</b><span>Je n'avais pas plus de talent que toi. J'avais une raison de jouer, et je jouais tous les jours.</span></li><li><b>Le perfectionnisme enterre le don.</b><span>Comme le serviteur qui cache son talent par peur (Matthieu 25:25). Un don qu'on cache ne sert personne.</span></li></ul></div>
+    <div class="mp-box mp-why rv"><p class="k acc">Pourquoi je fais ça</p><p>On me demandait sans cesse des cours. J'ai compris que ce que j'ai trouvé seul, en tâtonnant pendant des années, je pouvais le transmettre en quelques semaines. Je veux te faire gagner ces années.</p><p class="mp-you">Tu n'as pas besoin d'avoir commencé enfant. Il te faut une oreille entraînée, quelques accords, et un chant que tu aimes.</p><div class="ctas"><a class="btn btn-pc" href="#methode">Voir la méthode <span class="ar">→</span></a></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap grid2">
+  <div class="rv prose">
+    <p class="k acc">Le cœur du musicien</p>
+    <h2 class="mt-s">Jouer pour servir, pas pour briller.</h2>
+    <p>Un musicien de louange est exposé. Le piège, c'est de chercher le regard des autres, ou de se cacher par peur de mal faire. Chaque niveau de la formation garde du temps pour le cœur : le lieu secret, adorer en esprit et en vérité, servir sans briller, rester authentique, écouter l'Esprit avant de remplir.</p>
+    <p>Tu ne peux pas emmener l'assemblée là où tu n'es jamais allé. Et David était les deux : oint et habile. L'excellence et l'adoration ne s'opposent pas : on travaille sérieusement, comme pour le Seigneur, et on joue pour Lui.</p>
+    <p class="quote">« Chantez-lui un cantique nouveau ! Faites retentir vos instruments et vos voix ! »<small>Psaume 33:3</small></p>
+  </div>
+  <div class="ba rv">
+    <figure><img class="cover" src="../assets/img/chant-piano-640.webp" srcset="../assets/img/chant-piano-640.webp 640w, ../assets/img/chant-piano-1100.webp 1100w" sizes="(min-width:900px) 25vw, 50vw" width="640" height="1136" alt="Thomas chante au piano" loading="lazy" decoding="async"></figure>
+    <figure><img class="cover" src="../assets/img/piano-debuts-640.webp" srcset="../assets/img/piano-debuts-640.webp 640w, ../assets/img/piano-debuts-1100.webp 1100w" sizes="(min-width:900px) 25vw, 50vw" width="640" height="892" alt="Thomas à ses débuts au piano" loading="lazy" decoding="async"></figure>
   </div>
 </div></section>
 
@@ -133,37 +162,9 @@
   </div>
 </div></section>
 
-<section class="sec alt mp" id="mon-parcours"><div class="wrap">
-  <div class="mp-head rv"><p class="k acc">Mon parcours</p><h2 class="mt-s">À 16 ans, je ne savais jouer qu'un seul morceau.</h2><p class="lead mt-s">Pas de conservatoire, pas de professeur, presque pas de solfège. Juste le piano de ma mère, YouTube, et l'envie de jouer pour Dieu.</p></div>
-  <ol class="mp-steps"><li class="rv"><span class="mp-d">Septembre 2019 · 16 ans</span><h3>Un morceau, sur YouTube.</h3><p>Le piano de ma mère est dans le salon. J'apprends un premier morceau en vidéo. Puis un autre. Personne ne m'a jamais appris.</p></li><li class="rv"><span class="mp-d">2020</span><h3>Jouer librement.</h3><p>Un an plus tard, je suis à l'aise. Je découvre que je peux rejouer à l'oreille un chant que j'entends, dans n'importe quelle tonalité. Le gospel, un peu de jazz, la louange.</p></li><li class="rv"><span class="mp-d">Janvier 2021</span><h3>La guitare, seul aussi.</h3><p>Même chemin : l'oreille d'abord, les accords ensuite, la théorie quand j'en ai besoin.</p></li><li class="rv"><span class="mp-d">18 février 2024</span><h3>Je conduis la louange.</h3><p>Pour la première fois, je mène la louange dans mon église. Moi, le garçon timide qui toussait pour couvrir le nom de Jésus dans la voiture.</p></li><li class="rv"><span class="mp-d">Aujourd'hui</span><h3>Le groupe s'appuie sur moi.</h3><p>Je joue chaque semaine. Je compose aussi, sur Logic Pro. Des années sans rien publier, par peur que ce ne soit pas parfait.</p></li></ol>
-  <div class="mp-end">
-    <div class="mp-box rv"><p class="k acc">Ce que j'en ai retenu</p><ul class="mp-lessons"><li><b>L'oreille avant la partition.</b><span>Je lis encore mal une partition, et pourtant je joue. Je lis ce que lisent les musiciens de louange : les accords au-dessus des paroles, et les grilles en degrés.</span></li><li><b>Le don se cultive.</b><span>Je n'avais pas plus de talent que toi. J'avais une raison de jouer, et je jouais tous les jours.</span></li><li><b>Le perfectionnisme enterre le don.</b><span>Comme le serviteur qui cache son talent par peur (Matthieu 25:25). Un don qu'on cache ne sert personne.</span></li></ul></div>
-    <div class="mp-box mp-why rv"><p class="k acc">Pourquoi je fais ça</p><p>On me demandait sans cesse des cours. J'ai compris que ce que j'ai trouvé seul, en tâtonnant pendant des années, je pouvais le transmettre en quelques semaines. Je veux te faire gagner ces années.</p><p class="mp-you">Tu n'as pas besoin d'avoir commencé enfant. Il te faut une oreille entraînée, quelques accords, et un chant que tu aimes.</p><div class="ctas"><a class="btn btn-pc" href="#offre">Voir la formation <span class="ar">→</span></a></div></div>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap grid2">
-  <div class="rv prose">
-    <p class="k acc">Le cœur du musicien</p>
-    <h2 class="mt-s">Jouer pour servir, pas pour briller.</h2>
-    <p>Un musicien de louange est exposé. Le piège, c'est de chercher le regard des autres, ou de se cacher par peur de mal faire. Chaque niveau de la formation garde du temps pour le cœur : le lieu secret, adorer en esprit et en vérité, servir sans briller, rester authentique, écouter l'Esprit avant de remplir.</p>
-    <p>Tu ne peux pas emmener l'assemblée là où tu n'es jamais allé. Et David était les deux : oint et habile. L'excellence et l'adoration ne s'opposent pas : on travaille sérieusement, comme pour le Seigneur, et on joue pour Lui.</p>
-    <p class="quote">« Chantez-lui un cantique nouveau ! Faites retentir vos instruments et vos voix ! »<small>Psaume 33:3</small></p>
-  </div>
-  <div class="ba rv">
-    <figure><img class="cover" src="../assets/img/chant-piano-640.webp" srcset="../assets/img/chant-piano-640.webp 640w, ../assets/img/chant-piano-1100.webp 1100w" sizes="(min-width:900px) 25vw, 50vw" width="640" height="1136" alt="Thomas chante au piano" loading="lazy" decoding="async"></figure>
-    <figure><img class="cover" src="../assets/img/piano-debuts-640.webp" srcset="../assets/img/piano-debuts-640.webp 640w, ../assets/img/piano-debuts-1100.webp 1100w" sizes="(min-width:900px) 25vw, 50vw" width="640" height="892" alt="Thomas à ses débuts au piano" loading="lazy" decoding="async"></figure>
-  </div>
-</div></section>
-
-<section class="sec alt" id="diagnostic"><div class="wrap">
-  <div class="head rv"><p class="k acc">Le diagnostic d'abord</p><h2>Avant de parler de l'offre, parlons de toi.</h2><p class="lead">Avant de te proposer une formation, je veux savoir où tu en es et ce que tu veux vraiment jouer. Trois questions, trois minutes. Pour ton niveau précis, fais aussi le test de positionnement.</p></div>
-  <div class="pc" data-parcours="piano"></div>
-</div></section>
-
 <section class="sec" id="offre" data-u="piano"><div class="wrap">
   <div class="head rv"><p class="k acc">La formation</p><h2>Servir en 12 semaines.</h2>
-  <p class="lead">En 12 semaines, à 20 minutes par jour : accompagner un temps de louange de 4 chants, sans partition, et jouer la base dans les 12 tonalités. Quelle que soit la tonalité du chanteur, tu peux l'accompagner.</p></div>
+  <p class="lead">En 12 semaines, à 20 minutes par jour : accompagner un temps de louange de 4 chants, sans partition, et jouer la base dans les 12 tonalités. Quelle que soit la tonalité du chanteur, tu peux l'accompagner.</p><p class="pc-compare" data-o="compare"></p></div>
   <div class="offers" id="liste">
     <article class="offer main rv">
       <span class="badge">Niveaux 1 et 2 · Cohorte fondatrice</span>
@@ -208,7 +209,7 @@
 <section class="sec alt"><div class="wrap">
   <div class="head center rv"><p class="k acc">Questions</p><h2>Avant de t'inscrire</h2></div>
   <div class="faq rv">
-    <details><summary>J'ai déjà essayé des tutos et des applis.</summary><div>Ils t'ont appris à copier, pas à entendre. C'est pour ça que tu bloques dès que la tonalité change. Ici, on part de l'oreille, on joue la base dans les 12 tonalités, et j'écoute ton enregistrement chaque semaine. Calcule <a href="#diagnostic">plus haut</a> ce que ça te coûte de continuer comme avant.</div></details>
+    <details><summary>J'ai déjà essayé des tutos et des applis.</summary><div>Ils t'ont appris à copier, pas à entendre. C'est pour ça que tu bloques dès que la tonalité change. Ici, on part de l'oreille, on joue la base dans les 12 tonalités, et j'écoute ton enregistrement chaque semaine. Calcule <a href="#cout">plus haut</a> ce que ça te coûte de continuer comme avant.</div></details>
     <details><summary>C'est trop cher pour moi.</summary><div>Compare-le à ce que tu as déjà mis dans des cours, des applis et des heures de tutos, et aux dimanches où tu n'as pas pu servir. Si le budget bloque vraiment, écris-moi : personne ne doit être empêché de servir par l'argent.</div></details>
     <details><summary>Je pars de zéro. C'est possible ?</summary><div>Oui. Le niveau 1 part du clavier vide : où sont les notes, comment poser les mains, ton premier accord, ton premier chant.</div></details>
     <details><summary>Je ne lis pas la partition.</summary><div>Tant mieux, on n'en a pas besoin. Tu apprends à lire ce que lisent les musiciens de louange : les accords au-dessus des paroles (C, Am, F, G) et les grilles en degrés (1 – 5 – 6 – 4).</div></details>
@@ -269,6 +270,6 @@
 </div>
 <script src="../assets/js/config.js?v=1"></script>
 <script src="../assets/js/site.js?v=1"></script>
-<script src="../assets/js/parcours.js?v=2"></script>
+<script src="../assets/js/parcours.js?v=4"></script>
 </body>
 </html>

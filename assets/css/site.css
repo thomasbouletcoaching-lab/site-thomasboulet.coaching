@@ -829,3 +829,45 @@ main{counter-reset:ch}
 .pc-out .pc-a{font:italic 400 19px/1.4 var(--serif)!important;text-transform:none!important;letter-spacing:normal!important;color:var(--paper)}
 @media(max-width:600px){.pc-step{grid-template-columns:1fr;gap:10px;padding:20px}}
 .pc-num{color:var(--paper)!important}
+
+/* ---------- Parcours v3 : situations, curseurs, gains ---------- */
+.sit-grid{display:grid;gap:12px;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.sit{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 18px;font:400 17px/1.45 var(--sans);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.sit:hover{border-color:var(--accent)}
+.sit:active{transform:scale(.99)}
+.sit-c{flex:none;width:24px;height:24px;margin-top:1px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;transition:all .2s}
+.sit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--card))}
+.sit.on .sit-c{background:var(--accent);border-color:var(--accent)}
+.sit.on .sit-c::after{content:"";width:7px;height:12px;border:solid var(--paper);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.sit-out{margin-top:18px;font:600 17px/1.45 var(--sans);color:var(--accent)}
+.pc-def{margin-top:10px;max-width:70ch}
+.sl-list{display:grid;gap:22px;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,30px)}
+.sl-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:10px}
+.sl-top label{font:500 16px/1.35 var(--sans)}
+.sl-top output{flex:none;font:700 18px/1 var(--sans);color:var(--accent);white-space:nowrap}
+.sl input[type=range]{width:100%;height:30px;accent-color:var(--accent);cursor:pointer}
+.cost-board{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.cost-board > div{background:var(--ink);color:var(--paper);border-radius:18px;padding:20px}
+.cost-board .small{color:#CFC8BC}
+.cost-board .big{font:600 clamp(30px,5vw,42px)/1.05 var(--serif);margin-top:6px}
+.cost-board .cb-total{background:var(--accent)}
+.cost-board .cb-total .small{color:rgba(255,255,255,.85)}
+.cost-next{margin-top:16px;font:600 18px/1.45 var(--sans);max-width:70ch}
+.sans-prix:empty{display:none}
+.sans-prix{margin-top:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:18px 20px}
+.sans-prix ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.gain-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.gain-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 46px;position:relative;font:600 17px/1.4 var(--sans)}
+.gain-list li::before{content:"+";position:absolute;left:14px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--paper);display:grid;place-items:center;font:700 16px/1 var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px/1.2 var(--sans);cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.pc-ecart-box{background:var(--ink);color:var(--paper);border-radius:24px;padding:clamp(24px,4vw,40px);display:grid;gap:14px;margin-top:24px}
+.pc-ecart-box .small{color:#CFC8BC}
+.pc-ecart-box .pc-a{font:italic 400 19px/1.4 var(--serif);color:var(--paper)}
+.pc-ecart-box .pc-prix{color:#E4DED3}
+.pc-ecart-box .btn-line{color:var(--paper);border-color:rgba(255,255,255,.5)}
+.pc-compare{margin-top:10px;font:600 15px/1.45 var(--sans);color:var(--accent)}
+.step-k{display:inline-flex;align-items:center;gap:10px}
+.step-k b{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--paper)!important;display:grid;place-items:center;font:700 15px/1 var(--sans);letter-spacing:0}
+.pc-ecart-box .pc-a{font:italic 400 19px/1.4 var(--serif)!important;text-transform:none!important;letter-spacing:normal!important}
