@@ -871,3 +871,4 @@ main{counter-reset:ch}
 .step-k{display:inline-flex;align-items:center;gap:10px}
 .step-k b{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--paper)!important;display:grid;place-items:center;font:700 15px/1 var(--sans);letter-spacing:0}
 .pc-ecart-box .pc-a{font:italic 400 19px/1.4 var(--serif)!important;text-transform:none!important;letter-spacing:normal!important}
+.chip{max-width:100%;text-align:left;white-space:normal}
