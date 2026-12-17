@@ -910,3 +910,20 @@ main{counter-reset:ch}
   .uhero p.lead{font-size:15px;line-height:1.5;margin-top:12px}
   .uhero .wrap{padding-top:80px}
 }
+
+/* ---------- Couleurs par univers (17/12/2026) : Ecclésia or, Piano bleu, Coaching orange ---------- */
+:root{
+  --ecc:#8F6A10; --ecc-soft:#F3E7C6; --gold:#E3B94E;      /* or : texte sur fond clair / sur fond sombre */
+  --piano:#2A5594; --piano-soft:#DCE6F5; --lilas:#9CC0F0; /* bleu : texte sur fond clair / sur fond sombre */
+  --orange-txt:#C4521A;                                  /* orange lisible sur fond clair */
+  --bleu:#9CC0F0;
+}
+[data-u=coaching]{--accent:var(--orange-txt)}
+[data-u=ecclesia]{--accent-hl:#E8BF52}
+[data-u=coaching]{--accent-hl:#FF8A4C}
+[data-u=piano]{--accent-hl:#A9CBF5}
+.uhero{--accent:var(--accent-hl,var(--bone))}
+[data-u=coaching] .pc-fl{color:var(--orange-txt)}
+/* Lisibilité du texte posé sur une photo */
+.uhero .tag,.uhero h1,.uhero p.lead{text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 18px rgba(0,0,0,.45)}
+.uhero .wrap::before{content:"";position:absolute;left:0;right:0;bottom:0;height:72%;z-index:-1;background:radial-gradient(120% 80% at 20% 70%,rgba(10,10,12,.55),rgba(10,10,12,0) 70%);pointer-events:none}
