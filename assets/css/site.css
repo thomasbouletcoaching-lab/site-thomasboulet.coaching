@@ -893,3 +893,5 @@ main{counter-reset:ch}
 .tf-vid{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .tf-vid video{display:block;width:100%;aspect-ratio:9/16;max-height:640px;object-fit:cover;background:#111}
 .tf-vid figcaption{padding:14px 16px;font-size:15px}
+
+.uhero h1.long{font-size:clamp(36px,7vw,92px);line-height:.95}
