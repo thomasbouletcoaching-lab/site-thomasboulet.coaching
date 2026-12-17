@@ -884,3 +884,6 @@ main{counter-reset:ch}
 .tf figcaption{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--paper);font:700 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
 .tf-pair figure:last-child figcaption{background:var(--accent)}
 @media(min-width:900px){.tf-pair{grid-template-columns:1fr 1fr;max-width:760px}}
+
+.tf-after{outline:3px solid var(--accent);outline-offset:-3px}
+.tf-dur{display:inline-block;margin-left:8px;font:700 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);vertical-align:middle}
