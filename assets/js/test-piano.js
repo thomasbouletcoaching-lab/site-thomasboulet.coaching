@@ -292,7 +292,7 @@
         <p class="k acc">La formation conseillée</p>
         <h3 class="mt-s">JOUER LIBREMENT · ${esc(oN)}</h3>
         <p class="mt-s">${esc(oP)}</p>
-        <p class="small mt-s">La formation ouvre bientôt. Inscris-toi sur la liste d'attente : je garde ton résultat pour te conseiller, et je te préviens en premier, avec le tarif fondateur.</p>
+        <p class="small mt-s">La formation ouvre bientôt. Inscris-toi sur la liste d'attente pour être prévenu de l'ouverture et des modalités de lancement.</p>
         <form class="form mt-s" novalidate>
           <div class="field"><label for="t-prenom">Prénom</label><input class="inp" id="t-prenom" name="prenom" autocomplete="given-name" required maxlength="60"></div>
           <div class="field"><label for="t-email">E-mail</label><input class="inp" id="t-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
@@ -302,7 +302,7 @@
           <label class="cb"><input type="checkbox" name="consent_tel"><span>J'accepte d'être contacté par téléphone ou WhatsApp.</span></label>
           <p class="err" role="alert" aria-live="polite"></p>
           <button class="btn btn-ink btn-wide" type="submit">Rejoindre la liste d'attente <span class="ar" aria-hidden="true">→</span></button>
-          <p class="small">Tes réponses et tes données restent chez moi, jamais revendues. <a href="../../confidentialite/">Confidentialité</a></p>
+          <p class="small">Ton résultat détaillé reste sur cet appareil. La demande de liste d'attente ne transmet pas tes réponses au CRM. <a href="../../confidentialite/">Confidentialité</a></p>
         </form>
       </div>
       <div class="qz-end">
