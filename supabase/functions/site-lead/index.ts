@@ -142,7 +142,7 @@ Deno.serve(async (req) => {
   ].join(" ");
 
   const { data: row, error } = await db.from("site_leads").insert({
-    prenom, email, telephone, univers: item.univers, domaine: item.domaine, ressource: resourceSlug,
+    prenom, email, telephone: telephone ?? "", univers: item.univers, domaine: item.domaine, ressource: resourceSlug,
     ressource_titre: item.titre, offre: item.offre, source,
     consent_email: consentEmail, consent_tel: consentTel && !!telephone, consent_texte: consentTexte,
     // Les diagnostics et tests ne sont jamais recopiés dans le CRM.
