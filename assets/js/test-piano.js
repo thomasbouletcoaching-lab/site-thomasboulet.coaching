@@ -9,7 +9,7 @@
   if (!root) return;
   const T = window.TB || {};
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const NIV = { 1: "Fondations", 2: "Accompagner", 3: "Enrichir", 4: "Maîtriser" };
+  const NIV = { 1: "Fondations du piano à l'oreille", 2: "Servir", 3: "Enrichir", 4: "Maîtriser" };
 
   const A = [
     { q: "Ton objectif principal ?", o: ["Débuter", "Accompagner la louange", "Enrichir mon jeu", "Être libre et conduire"] },
@@ -245,14 +245,14 @@
     4: ["Le 2 – 5 – 1 et le 7 – 3 – 6 dans les 12 tonalités", "Tenir un temps spontané", "Moduler en direct", "Transmettre ce que tu sais à un débutant"],
   };
   const EXO = {
-    1: ["La maison en 10 minutes", "Joue Do et chante-le : c'est ta maison. Puis joue C – G – Am – F (1 – 5 – 6 – 4), basse à gauche, accord à droite, 4 temps par accord, à 60 BPM. Chante une louange libre dessus. Enfin, écoute un chant que tu aimes et cherche sa dernière note : c'est sa maison."],
+    1: ["Ton premier chant en 10 minutes", "Joue Do et chante-le : c'est ton point de repère. Puis joue C – G – Am – F (1 – 5 – 6 – 4), basse à gauche, accord à droite, 4 temps par accord, à 60 BPM. Chante une louange libre dessus. Enfin, écoute un chant que tu aimes et cherche sa dernière note : c'est sa maison."],
     2: ["La tonalité du jour", "Joue 1 – 5 – 6 – 4 avec les renversements, sans déplacer ta main droite, dans une nouvelle tonalité chaque jour en suivant le cycle : C, G, D, A, E, B, F#, Db, Ab, Eb, Bb, F. Départ à 60 BPM. Trois passages propres : +4 BPM. En 12 jours, tu as fait le tour."],
     3: ["Recolorer un chant", "Prends un chant que tu joues déjà. Remplace le 1 par un add9 et le 6 par un m7. Joue-le dans 3 tonalités, puis enregistre-toi et compare avec la version d'avant."],
     4: ["Le 2 – 5 – 1 autour du cycle", "Joue le 2 – 5 – 1 en voicings tierce-septième dans les 12 tonalités, en suivant le cycle des quintes, à 60 BPM. Puis improvise 2 minutes sur un vamp 1 – 4 dans une tonalité tirée au hasard."],
   };
   const OFFRE = {
-    1: ["Servir en 12 semaines", "Les niveaux 1 et 2 : du clavier vide à l'accompagnement d'un temps de louange, avec la base dans les 12 tonalités."],
-    2: ["Servir en 12 semaines", "Tu peux suivre le parcours depuis le début pour solidifier la maison, ou entrer directement au niveau 2."],
+    1: ["Niveau 1 · Fondations du piano à l'oreille", "La formation du niveau 1 : du clavier vide aux premiers accords, dans les 12 tonalités."],
+    2: ["Niveau 2 · Servir", "La formation du niveau 2 : accompagner un temps de louange sans partition. Tu peux suivre le niveau 1 avant, ou entrer ici si ta base est solide."],
     3: ["Enrichir", "Le niveau 3 : accords de 7e et de 9e, voicings, basses, grooves, fills et couleurs par émotion."],
     4: ["Maîtriser", "Le niveau 4 : modes, 2 – 5 – 1, réharmonisation, spontané, modulations, couleurs gospel et jazz, conduire."],
   };

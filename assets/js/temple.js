@@ -232,7 +232,7 @@
     let t;
     if (P.offre === "appel") t = `<p>Pour ton profil, je préfère commencer par un appel de 15 minutes : on regarde ensemble ce dont tu as vraiment besoin, sans engagement.</p><div class="tb-btns mt">${btnAppel.replace("btn-line", "btn-ink")}${btnCoaching.replace("btn-ink", "btn-line")}</div>`;
     else if (P.offre === "autonomie") t = `<p>Tu as déjà les connaissances. Deux chemins : un programme unique de 12 semaines dans l'app TB my Coach, en autonomie, ou le coaching si tu veux quelqu'un qui t'empêche de changer de route.</p><div class="tb-btns mt">${btnCoaching}${btnAppel}</div>`;
-    else t = `<p>Ton blocage n'est pas un manque d'information. C'est exactement ce que traite le coaching TEMPLE : 12 semaines, 3 séances par semaine, un plan qui survit à ta vie, et moi qui lis tes séances chaque semaine. 597 €, payable en 1 à 4 fois, sur candidature.</p><div class="tb-btns mt">${btnCoaching}${btnAppel}</div>`;
+    else t = `<p>Ton blocage n'est pas un manque d'information. C'est exactement ce que traite le coaching TEMPLE : 12 semaines, 3 séances par semaine, un plan qui survit à ta vie, et moi qui lis tes séances chaque semaine. 1 600 € TTC, sur candidature. Les modalités de règlement te sont confirmées après l'appel.</p><div class="tb-btns mt">${btnCoaching}${btnAppel}</div>`;
     if (r.dims[2] < 40 && (r.reg === "curieux" || r.reg === "croyant")) t += `<p class="small mt">Et si ce que tu vis dépasse le corps, Ecclesia est là : <a href="${BASE}ecclesia/">découvrir Ecclesia</a>.</p>`;
     return t;
   }

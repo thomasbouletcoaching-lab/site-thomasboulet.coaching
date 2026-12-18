@@ -29,34 +29,26 @@
   const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }) : null;
   $$(".rv").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
 
-  /* Prix et statuts lus dans config.js */
-  const O = T.offres || {};
-  const eur = (n) => (n == null ? "" : Number(n).toLocaleString("fr-FR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " €");
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const fondateurActif = () => { const c = O.coaching; if (!c || !c.finFondateur) return false; const [y, m, d] = c.finFondateur.split("-").map(Number); return today <= new Date(y, m - 1, d); };
-  const vals = {
-    "coaching.actuel": () => eur(fondateurActif() ? O.coaching.prixFondateur : O.coaching.prix),
-    "coaching.normal": () => eur(O.coaching.prix),
-    "coaching.fondateur": () => eur(O.coaching.prixFondateur),
-    "coaching.mensuel": () => eur(Math.ceil(((fondateurActif() ? O.coaching.prixFondateur : O.coaching.prix) / O.coaching.versements) * 100) / 100),
-    "coaching.versements": () => String(O.coaching.versements),
-    "coaching.fin": () => new Date(O.coaching.finFondateur + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }),
-    "app.prix": () => eur(O.app.prixMois),
-    "app.essai": () => String(O.app.essaiJours),
-    "ecclesia.prix": () => eur(O.ecclesia.prix),
+  /* Prix et statuts lus dans config.js (TB.produits) */
+  const P = T.produits || {};
+  const eur = (n) => Number(n).toLocaleString("fr-FR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " €";
+  // data-prix="id" : « 79 € TTC », « Gratuit » ou « Tarif à confirmer » (prix null)
+  const prixTxt = (id) => {
+    const p = P[id]; if (!p) return null;
+    if (p.prix === 0) return "Gratuit";
+    if (p.prix == null) return "Tarif à confirmer";
+    return eur(p.prix) + " TTC";
   };
-  $$("[data-prix]").forEach((el) => { const f = vals[el.dataset.prix]; try { if (f) el.textContent = f(); } catch (e) {} });
-  $$("[data-fondateur]").forEach((el) => { el.hidden = (el.dataset.fondateur === "oui") !== fondateurActif(); });
-  $$("[data-statut]").forEach((el) => { const [k, v] = el.dataset.statut.split(":"); el.hidden = ((O[k] && O[k].statut) || "bientot") !== v; });
+  $$("[data-prix]").forEach((el) => { const t = prixTxt(el.dataset.prix); if (t) el.textContent = t; });
+  if (P.app) $$("[data-app-prix]").forEach((el) => { el.textContent = eur(P.app.prixMois); });
+  // data-statut="id:statut" : n'affiche l'élément que si le produit est à ce statut
+  $$("[data-statut]").forEach((el) => { const [id, v] = el.dataset.statut.split(":"); el.hidden = ((P[id] && P[id].statut) || "preparation") !== v; });
 
-  /* Liens configurables : data-lien="calendly" | "app" | "offres.coaching.stripe1x" | "instagram.principal" */
+  /* Liens configurables : data-lien="calendly" | "app" | "instagram.principal" (aucun lien de paiement ici) */
   const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), T);
   $$("[data-lien]").forEach((a) => {
-    let key = a.dataset.lien;
-    if (/^offres\.coaching\.stripe[14]x$/.test(key) && !fondateurActif()) key += "Normal";
-    const u = get(key);
+    const u = get(a.dataset.lien);
     if (u) { a.href = u; if (/^https?:/.test(u)) { a.target = "_blank"; a.rel = "noopener"; } }
-    else if (a.dataset.lien.includes("stripe")) { a.href = T.calendly; a.target = "_blank"; a.rel = "noopener"; a.dataset.fallback = "calendly"; }
   });
 
   /* Formulaire : modale commune (ressource gratuite, liste d'attente, contact) */

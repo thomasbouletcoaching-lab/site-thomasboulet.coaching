@@ -49,7 +49,8 @@
     if (Q.mode === "bilan") {
       const sum = {}, max = {};
       Q.questions.forEach((q, n) => { sum[q.d] = (sum[q.d] || 0) + (answers[n] || 0); max[q.d] = (max[q.d] || 0) + 3; });
-      const scores = Object.keys(sum).map((d) => ({ d, pct: Math.round((sum[d] / max[d]) * 100) }));
+      // Pas de pourcentage ni de classement pour la foi : l'orientation spirituelle ne se mesure pas (voir diagnostic Ecclésia).
+      const scores = Object.keys(sum).filter((d) => d !== "foi").map((d) => ({ d, pct: Math.round((sum[d] / max[d]) * 100) }));
       const low = scores.slice().sort((a, b) => a.pct - b.pct)[0];
       return { key: low.d, scores, extra: [] };
     }
