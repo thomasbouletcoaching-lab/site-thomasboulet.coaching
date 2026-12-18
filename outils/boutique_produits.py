@@ -119,13 +119,13 @@ add(id="rencontrer-jesus", dom="foi", type="Formation", titre="Rencontrer Jésus
     resultat="Comprendre l'Évangile, et pouvoir faire un choix libre.",
     faq=[("Je ne suis pas croyant.", "C'est justement pour toi."), ("C'est vraiment gratuit ?", "Oui. L'Évangile reste gratuit, toujours.")],
     ensuite="jean-21-jours")
-add(id="formation-ecclesia", dom="foi", type="Formation", titre="Formation Ecclesia", prix="1 190 € · fondateur 790 €", gratuit=False, statut="bientot",
+add(id="formation-ecclesia", dom="foi", type="Formation", titre="Formation Ecclesia", prix="297 € TTC · tarif de référence", gratuit=False, statut="bientot",
     action=("page", "../../ecclesia/"), vedette=True,
     promesse="Le parcours complet de l'homme de Dieu : corps, âme et esprit.",
     pour="Les hommes, croyants ou non, qui veulent devenir solides dans tous les domaines.",
     contenu=["77 leçons en 12 parcours : rencontre, guérison, renouvellement, construction, envoi", "Les 5 défis de 40 jours", "Toute la bibliothèque de ressources", "12 mois de communauté (la Fraternité) et 1 live par mois", "Accès aux vidéos à vie"],
     resultat="Un homme debout : libre, discipliné, présent pour sa famille, envoyé.",
-    faq=[("Je peux payer en plusieurs fois ?", "Oui : 6 × 219 € ou 12 × 109 €."), ("Pourquoi 790 € ?", "C'est le prix fondateur des 20 premiers, en échange d'un retour honnête.")],
+    faq=[("Quel est le tarif ?", "297 € TTC, tarif de référence. Les modalités de règlement seront confirmées avant l'ouverture des inscriptions.")],
     ensuite="fraternite-ecclesia")
 add(id="fraternite-ecclesia", dom="foi", type="Accompagnement", titre="La Fraternité Ecclesia", prix="49 € / mois", gratuit=False, statut="bientot",
     action=("attente", "attente-ecclesia"),
@@ -135,14 +135,14 @@ add(id="fraternite-ecclesia", dom="foi", type="Accompagnement", titre="La Frater
     resultat="Un rythme, des frères, et la Parole au centre chaque mois.",
     faq=[("Je peux arrêter quand je veux ?", "Oui, la résiliation se fait en un clic."), ("Existe-t-il une formule annuelle ?", "Oui : 490 € par an.")],
     ensuite="formation-ecclesia")
-add(id="coaching-12-semaines", dom="corps", type="Accompagnement", titre="Coaching 12 semaines · Méthode TEMPLE", prix="597 € · ou 3 × 199 €", gratuit=False, statut="dispo",
+add(id="coaching-12-semaines", dom="corps", type="Accompagnement", titre="Coaching 12 semaines · Méthode TEMPLE", prix="1 600 € TTC · sur candidature", gratuit=False, statut="dispo",
     action=("page", "../../coaching/#offre"), vedette=True,
     promesse="En 12 semaines : plus fort, plus sec et plus discipliné, sans régime, en 3 séances par semaine. Le corps d'abord, l'homme avec.",
     pour="Les hommes qui ont déjà essayé et abandonné, et qui veulent un plan qui tient dans leur vraie vie.",
     pas_pour="Celui qui cherche un résultat express, ou qui ne veut pas remplir son bilan chaque semaine.",
     contenu=["Programme écrit pour toi dans l'app TB my Coach", "Plan alimentaire sur de vrais plats, sans régime", "Un bilan chaque semaine, avec mon retour écrit sous 48 h", "3 appels visio de 30 minutes", "Correction de tes mouvements sur vidéo", "Bonus : défi de 40 jours Corps, 12 méditations « Le corps, temple », concours de transformation"],
     resultat="Un corps plus fort, une routine qui tient, et un homme qui tient sa parole.",
-    faq=[("Combien de places ?", "10 hommes en même temps, sur candidature : on commence par un appel de 15 minutes."), ("Je peux payer en plusieurs fois ?", "Oui : 547 € en une fois, ou en 2, 3 ou 4 fois."), ("Et si je ne progresse pas ?", "Garantie Tenue : si tu as fait tes séances et rempli tes 12 bilans sans progresser, je te suis un mois de plus, gratuitement.")],
+    faq=[("Combien de places ?", "10 hommes en même temps, sur candidature : on commence par un appel de 15 minutes."), ("Comment se passe le règlement ?", "Aucun paiement n'est demandé sur ce site. Les modalités te sont confirmées par écrit après l'appel."), ("Et si je ne progresse pas ?", "Garantie Tenue : si tu as fait tes séances et rempli tes 12 bilans sans progresser, je te suis un mois de plus, gratuitement.")],
     ensuite="app-tb-my-coach")
 add(id="app-tb-my-coach", dom="corps", type="Application", titre="App TB my Coach Premium", prix="19,99 € / mois", gratuit=False, statut="dispo",
     action=("page", "../../coaching/"),
@@ -151,20 +151,20 @@ add(id="app-tb-my-coach", dom="corps", type="Application", titre="App TB my Coac
     contenu=["Programmes et carnet d'entraînement", "Journal alimentaire", "Suivi des progrès", "14 jours d'essai offerts"],
     resultat="Des séances claires, et des progrès que tu vois.",
     ensuite="coaching-12-semaines")
-add(id="preparer-son-mariage", dom="amour", type="Formation", titre="Préparer son mariage", prix="197 €", gratuit=False, statut="bientot",
+add(id="preparer-son-mariage", dom="amour", type="Formation", titre="Préparer son mariage", prix="Tarif à confirmer", gratuit=False, statut="bientot",
     action=("attente", "attente-mariage"), vedette=True,
     promesse="Deviens l'homme avant de chercher la femme : 8 modules pour te préparer au mariage avec Dieu au centre.",
     pour="Le célibataire qui veut se préparer, l'homme en couple sérieux, le fiancé.",
     pas_pour="Celui qui cherche une technique de séduction.",
     contenu=["Devenir l'homme avant de chercher la femme", "Pureté, liberté, guérison", "Relation avec Dieu, dons, appel", "Corps et santé", "Le mariage selon la Bible", "Reconnaître, approcher, fréquenter", "Les fiançailles", "Préparer le foyer"],
-    resultat="Arriver au mariage sans offrir tes blessures, tes addictions et tes flous à ta femme dès le premier jour.",
+    resultat="Arriver au mariage sans offrir tes blessures, tes habitudes envahissantes et tes flous à ta femme dès le premier jour.",
     faq=[("Je ne suis même pas en couple.", "C'est le meilleur moment : tu as le temps de te construire."), ("On a déjà la préparation de l'église.", "Très bien, garde-la. Cette formation travaille surtout l'homme que tu deviens."), ("Je n'ai pas le temps.", "Une leçon par semaine, 20 à 30 minutes.")],
     ensuite="preparer-le-mariage-a-deux")
 add(id="preparer-le-mariage-a-deux", dom="amour", type="Formation", titre="Préparer le mariage à deux", prix="297 € par couple", gratuit=False, statut="bientot",
     action=("attente", "attente-couple"),
     promesse="Préparez votre mariage, pas seulement votre fête.",
     pour="Les fiancés, ou les couples sérieux qui pensent au mariage.",
-    pas_pour="Les couples en crise grave (violence, addiction lourde) : il faut d'abord un accompagnement professionnel.",
+    pas_pour="Les couples en crise grave (violence, difficultés de maîtrise de soi très lourdes) : il faut d'abord un accompagnement professionnel.",
     contenu=["Le mariage selon Dieu", "Se connaître", "Communication et conflits", "La pureté pendant les fiançailles", "Argent et projets", "Les familles d'origine", "L'intimité dans le mariage", "Une vision commune"],
     resultat="Commencer votre mariage sur le roc, en ayant parlé de tout.",
     faq=[("On s'entend très bien.", "Tant mieux. La préparation, c'est pour garder ce que vous avez."), ("Mon ou ma fiancé(e) n'est pas motivé(e).", "Commence par la formation homme, puis proposez-la ensemble.")],
@@ -178,7 +178,7 @@ add(id="restaurer-son-mariage", dom="amour", type="Formation", titre="Restaurer 
     resultat="Un couple qui se retrouve, avec Dieu au centre.",
     faq=[("Mon conjoint ne veut pas.", "Commence seul : un cœur qui revient à Dieu change l'atmosphère d'une maison."), ("Ça remplace un conseiller conjugal ?", "Non. Cette formation ne remplace pas un professionnel.")],
     ensuite="trente-jours-aimer-ta-femme")
-add(id="apprendre-le-piano", dom="piano", type="Formation", titre="Apprendre le piano pour la louange", prix="197 €", gratuit=False, statut="bientot",
+add(id="apprendre-le-piano", dom="piano", type="Formation", titre="Apprendre le piano pour la louange", prix="297 € TTC · tarif de référence", gratuit=False, statut="bientot",
     action=("attente", "attente-piano"), vedette=True,
     promesse="Accompagne la louange au piano, sans solfège : de zéro à jouer en groupe à l'église.",
     pour="Le débutant complet, ou l'ancien musicien qui veut reprendre.",
@@ -190,7 +190,7 @@ add(id="apprendre-le-piano", dom="piano", type="Formation", titre="Apprendre le 
 
 DEFIS = [
     ("defi-relation-avec-dieu", "foi", "Défi 40 jours : Relation avec Dieu", "40 jours pour passer de la religion à une vraie relation avec Dieu.", "Celui qui va à l'église mais se sent loin de Dieu, ou qui veut commencer.", ["Un contenu débloqué chaque jour", "Un verset, un enseignement court, une action", "Une grille de suivi des 40 jours"], "trente-jours-de-priere"),
-    ("defi-liberte", "liberte", "Défi 40 jours : Liberté", "40 jours pour être libre, pas seulement pour arrêter.", "L'homme qui lutte contre une addiction (pornographie, écrans).", ["La lumière : la grâce plus forte que la honte", "Tes déclencheurs", "Remplacer", "Te tenir redevable", "Inclus : le plan anti-rechute et le guide du partenaire de redevabilité"], "plan-anti-rechute"),
+    ("defi-liberte", "liberte", "Défi 40 jours : Liberté", "40 jours pour être libre, pas seulement pour arrêter.", "L'homme qui lutte contre des comportements répétitifs (pornographie, écrans).", ["La lumière : la grâce plus forte que la honte", "Tes déclencheurs", "Remplacer", "Te tenir redevable", "Inclus : le plan anti-rechute et le guide du partenaire de redevabilité"], "plan-anti-rechute"),
     ("defi-corps", "corps", "Défi 40 jours : Corps", "40 jours pour reprendre ton corps, avec Dieu au centre.", "Le débutant, ou celui qui reprend.", ["Le corps, temple du Saint-Esprit", "Les bases de l'entraînement", "Nourrir son corps", "Sommeil et discipline", "Inclus : le programme des 40 jours, en salle ou à la maison"], "cycle-base-12-semaines"),
     ("defi-mariage", "amour", "Défi 40 jours : Préparer son mariage", "40 jours pour devenir l'homme qu'elle pourra suivre.", "Le célibataire ou le fiancé qui veut se préparer.", ["Devenir l'homme", "La pureté", "Mission et provision", "Le mariage biblique", "Reconnaître et fréquenter"], "preparer-son-mariage"),
     ("defi-mission", "foi", "Défi 40 jours : Mission", "40 jours pour découvrir pourquoi tu es sur terre.", "Celui qui avance sans direction.", ["Pourquoi je suis sur terre", "Mes dons et talents", "Mon pourquoi", "Habitudes et organisation", "Passer à l'action, et l'argent selon Dieu", "Inclus : le guide « Trouver tes dons et ton appel »"], "batir-pour-l-eternite"),
@@ -296,7 +296,7 @@ add(id="plans-alimentaires", dom="corps", type="Programme", titre="Plans aliment
 # ======================= E-BOOKS GRATUITS =======================
 FREE = [
     ("sept-jours-corps-esprit", "corps", "7 jours pour reprendre ton corps et ton esprit", "20 minutes par jour. Une action pour ton corps, une pour ton esprit, une pour ton âme. Sans matériel, sans régime, sans discours compliqué.", ["Le réveil", "Bouger", "Manger", "Ranger", "Les écrans", "Les gens", "Le bilan", "Grille de suivi"], "bien-debuter-musculation", "7jours"),
-    ("trente-jours-de-purete", "liberte", "30 jours de pureté", "Sortir de l'addiction autrement. Pas en serrant les dents, mais par la lumière, en comprenant tes déclencheurs, en remplaçant, et en marchant avec un frère.", ["La lumière", "Les déclencheurs", "Remplacer", "Durer", "Plan anti-rechute", "Grille de suivi"], "plan-anti-rechute", "purete"),
+    ("trente-jours-de-purete", "liberte", "30 jours de pureté", "Sortir des comportements répétitifs autrement. Pas en serrant les dents, mais par la lumière, en comprenant tes déclencheurs, en remplaçant, et en marchant avec un frère.", ["La lumière", "Les déclencheurs", "Remplacer", "Durer", "Plan anti-rechute", "Grille de suivi"], "plan-anti-rechute", "purete"),
     ("suis-je-pret", "amour", "Suis-je prêt à demander en mariage ?", "17 questions honnêtes à te poser avant de faire ta demande. À faire seul d'abord, puis à prier, puis à partager.", ["Toi et Dieu", "Toi", "Elle", "Vous deux", "Autour de vous", "La paix", "Résultat"], "cinquante-questions-fiancailles", "pret"),
     ("le-pere-present", "amour", "Le père présent", "Le rituel des 15 minutes par jour pour retrouver ta femme, tes enfants et ton Dieu, même quand tu donnes tout à tout le monde.", ["5 blocs de 3 minutes", "Bonus de la semaine", "Grille de 4 semaines"], "trente-jours-aimer-ta-femme", "pere"),
     ("revenir", "foi", "Revenir", "7 jours pour retrouver Dieu quand tu crois encore, mais que tu ne sens plus rien. Sans te remettre en ordre avant.", ["Le fils qui revient", "Dire la vérité", "Le pardon", "La honte", "Les blessures", "Revenir à la maison", "Les premières œuvres"], "trente-jours-de-priere", "revenir"),
@@ -318,7 +318,7 @@ for i, d, t, pr, co, en, r in FREE:
 
 # ======================= E-BOOKS PAYANTS =======================
 PAID = [
-    ("plan-anti-rechute", "liberte", "Mon plan anti-rechute", "12 €", "Savoir exactement quoi faire avant, pendant et après une tentation. Un plan écrit, personnel, prêt à l'emploi.", ["Mon combat", "Mes déclencheurs", "Mes 10 premières secondes", "Si je tombe", "Combler le vide", "Suivi 12 semaines"], "partenaire-redevabilite", "Celui qui veut tenir sur la durée.", [("Ça remplace un professionnel ?", "Non. Pour une addiction lourde, consulte aussi.")]),
+    ("plan-anti-rechute", "liberte", "Mon plan anti-rechute", "12 €", "Savoir exactement quoi faire avant, pendant et après une tentation. Un plan écrit, personnel, prêt à l'emploi.", ["Mon combat", "Mes déclencheurs", "Mes 10 premières secondes", "Si je tombe", "Combler le vide", "Suivi 12 semaines"], "partenaire-redevabilite", "Celui qui veut tenir sur la durée.", [("Ça remplace un professionnel ?", "Non. Pour une difficulté lourde de maîtrise de soi, consulte aussi un professionnel de santé.")]),
     ("partenaire-redevabilite", "liberte", "Le guide du partenaire de redevabilité", "12 €", "Être, ou trouver, le frère qui aide vraiment. Le rôle, les bonnes questions, les erreurs à éviter, et un cadre simple pour une redevabilité qui libère au lieu de surveiller.", ["Trouver le bon frère", "Ton rôle", "Les questions de chaque semaine", "Quand il tombe", "Votre accord", "Fiche de rendez-vous"], "ecrans-et-dopamine", "Les binômes, les responsables, les amis.", [("Je ne suis pas pasteur.", "Pas besoin : il faut être fidèle.")]),
     ("ecrans-et-dopamine", "liberte", "Écrans et dopamine", "15 €", "Reprendre le contrôle de ton téléphone. Comprendre ce qui se passe dans ton cerveau, faire une désintox de 14 jours, et construire des habitudes qui te rendent ton temps, ton attention et ta paix.", ["La dopamine en 5 minutes", "Le diagnostic", "La désintox de 14 jours", "Remplacer", "Tes règles pour durer"], "plan-anti-rechute", "Celui qui scrolle des heures et se sent vidé.", [("Je dois supprimer mes réseaux ?", "Pas forcément : tu choisis tes limites.")]),
     ("trente-jours-de-priere", "foi", "30 jours de prière", "12 €", "Apprendre à prier pour de vrai. Chaque jour, un verset, un enseignement court et une prière guidée. 10 minutes pour bâtir une habitude qui change tout.", ["Venir comme un fils", "Le Notre Père", "Prier pour les autres", "Le combat et l'attente", "Ta règle de prière"], "jeune-guide-pratique", "Celui qui ne sait pas quoi dire à Dieu.", [("Et si je rate un jour ?", "Tu reprends le lendemain.")]),

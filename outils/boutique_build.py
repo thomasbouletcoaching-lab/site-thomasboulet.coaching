@@ -67,14 +67,21 @@ def cover(p, small=False, up=None):
             f'<span class="pc-ty">{e(p["type"])}</span><span class="pc-t">{e(p["titre"])}</span>'
             f'<span class="pc-a">Thomas Boulet</span></div>')
 
+# Aucun bouton de paiement sans mode vente explicite : TB_MODE=vente python3 outils/boutique_build.py
+VENTE = os.environ.get("TB_MODE") == "vente"
+
 def status(p):
-    return '<span class="pstat ok">Disponible</span>' if p["statut"] == "dispo" else '<span class="pstat">Bientôt</span>'
+    if p["statut"] == "dispo":
+        return '<span class="pstat ok">Disponible</span>' if VENTE else '<span class="pstat">En préparation</span>'
+    return '<span class="pstat">Bientôt</span>'
 
 def cta(p, up):
     k, v = p["action"]
     t = e(p["titre"])
     if k == "ressource":
         return f'<a class="btn btn-ink btn-lg" href="{up}ressources/?r={v}">Recevoir gratuitement <span class="ar">→</span></a>'
+    if k == "lien" and not VENTE:
+        k, v = "attente", "attente-boutique"
     if k == "lien":
         return f'<a class="btn btn-ink btn-lg" href="{v}" target="_blank" rel="noopener">Acheter maintenant <span class="ar">→</span></a>'
     if k == "page":
@@ -110,7 +117,7 @@ def free_start(p):
     return c[0] if c else None
 
 def author(up):
-    txt = ("23 ans, coach sportif diplômé STAPS, mari et papa. De 52 à 92 kg, libéré d'une addiction de près de 10 ans, "
+    txt = ("23 ans, coach sportif diplômé STAPS, mari et papa. De 52 à 92 kg, qui a mené seul un combat de près de dix ans, "
            "musicien autodidacte. Je transmets ce que j'ai vécu, pas une théorie.")
     return ('<section class="sec-tight"><div class="wrap"><div class="pauth rv">'
             f'<img src="{up}assets/img/coach-bras-croises-640.webp" alt="Thomas Boulet" loading="lazy" decoding="async">'
@@ -155,7 +162,7 @@ def product_page(p):
     charte = "" if p["gratuit"] else f'<p class="pcharte">{e(CHARTE)}</p>'
     note = {"fraternite-ecclesia": "Soit 1,60 € par jour. Sans engagement.",
             "bibliotheque-homme-de-dieu": f"Valeur séparée : {VALEUR} €. Tu économises {VALEUR-97} €.",
-            "formation-ecclesia": "Ou 6 × 219 €, ou 12 × 109 €.",
+            "formation-ecclesia": "Tarif de référence. Modalités de règlement à confirmer avant l'ouverture.",
             "coaching-12-semaines": "Paiement possible en 4 fois."}.get(p["id"], "")
     if note:
         charte = f'<p class="pnote">{e(note)}</p>' + charte
@@ -189,7 +196,7 @@ def product_page(p):
     return page(f'{p["titre"]} · Boutique · Thomas Boulet', p["promesse"], f'{BASE}boutique/{p["id"]}/', body, up)
 
 PARCOURS = [
-    ("Je lutte contre une addiction", "liberte", "trente-jours-de-purete", "plan-anti-rechute", "bibliotheque-homme-de-dieu",
+    ("Je lutte contre une habitude difficile à changer", "liberte", "trente-jours-de-purete", "plan-anti-rechute", "bibliotheque-homme-de-dieu",
      "Tu n'as pas besoin de tout acheter : commence par la lumière, puis le plan qui te donne les premières secondes."),
     ("Je veux reprendre mon corps", "corps", "sept-jours-corps-esprit", "parcours-temple", "coaching-12-semaines",
      "Une semaine pour commencer, puis le parcours qui correspond à ton niveau et à ton objectif."),
@@ -243,14 +250,14 @@ def index_page():
 </div></section>
 <section class="sec-tight"><div class="wrap">
   <div class="pprix rv">
-    <div><p class="k">Gratuit</p><p>{nfree} ressources pour commencer, sans carte bancaire.</p></div>
+    <div><p class="k">Gratuit</p><p>{nfree} ressources gratuites pour commencer, sans carte bancaire.</p></div>
     <div><p class="k">Guides</p><p>Entre 9 € et 27 €. Un guide suffit pour avancer.</p></div>
     <div><p class="k">Accompagnement</p><p>Quand tu veux un suivi personnel, sur candidature.</p></div>
   </div>
 </div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap">
   <details class="shop-all">
-    <summary>Voir les {n} ressources, classées par domaine</summary>
+    <summary>Voir les {n} produits, classés par domaine (gratuits et payants)</summary>
     <div class="chips" role="group" aria-label="Domaines" style="margin:24px 0">{chips}</div>
     <p class="bcount small" aria-live="polite"></p>
     <div class="pgrid" id="shop">{cards}</div>
