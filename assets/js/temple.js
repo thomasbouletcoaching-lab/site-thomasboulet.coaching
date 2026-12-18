@@ -344,7 +344,7 @@
   function gateHTML() {
     return `<div class="qz-gate">
       <h3>Reçois ton Bilan complet</h3>
-      <p class="small mt-s">Je débloque tes 3 premiers pas ici, et je t'envoie ton profil par e-mail pour que tu le gardes.</p>
+      <p class="small mt-s">Je débloque tes 3 premiers pas ici. Je t'envoie aussi la ressource demandée par e-mail.</p>
       <form class="form mt-s" novalidate>
         <div class="field"><label for="q-prenom">Prénom</label><input class="inp" id="q-prenom" name="prenom" autocomplete="given-name" required maxlength="60"></div>
         <div class="field"><label for="q-email">E-mail</label><input class="inp" id="q-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
