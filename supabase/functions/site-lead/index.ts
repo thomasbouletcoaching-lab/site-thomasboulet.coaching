@@ -123,9 +123,13 @@ Deno.serve(async (req) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ error: "Ton adresse e-mail ne semble pas valide." }, 400, origin);
   const { data: item } = await db.from("site_catalogue").select("univers,domaine,titre,offre,lien").eq("slug", slug).eq("actif", true).maybeSingle<Item>();
   if (!item) return json({ error: "Ressource inconnue." }, 400, origin);
-  if (!telRaw) return json({ error: "Ton numéro de téléphone est manquant." }, 400, origin);
-  const telephone = phoneE164(telRaw);
-  if (!telephone) return json({ error: "Ton numéro de téléphone ne semble pas valide." }, 400, origin);
+  // Le téléphone est facultatif. S'il est fourni, on le valide ; il n'est utilisé
+  // que si la personne a explicitement accepté un contact téléphonique.
+  const telephone = telRaw ? phoneE164(telRaw) : null;
+  if (telRaw && !telephone) return json({ error: "Ton numéro de téléphone ne semble pas valide." }, 400, origin);
+  // Les variantes de profil TEMPLE servent uniquement à choisir la ressource à livrer.
+  // Elles ne doivent pas devenir des données de profil dans le CRM.
+  const resourceSlug = slug.startsWith("diag-temple-") ? "diag-temple" : slug;
 
   // Limite simple : 6 envois par adresse et par heure.
   const since = new Date(Date.now() - 3600_000).toISOString();
@@ -134,14 +138,16 @@ Deno.serve(async (req) => {
 
   const consentTexte = [
     consentEmail ? "E-mail : j'accepte de recevoir les e-mails de Thomas Boulet (désinscription en un clic)." : "E-mail : livraison de la ressource uniquement.",
-    consentTel ? "Téléphone : j'accepte d'être contacté par téléphone ou WhatsApp." : "Téléphone : non.",
+    consentTel && telephone ? "Téléphone : j'accepte d'être contacté par téléphone ou WhatsApp." : "Téléphone : non.",
   ].join(" ");
 
   const { data: row, error } = await db.from("site_leads").insert({
-    prenom, email, telephone, univers: item.univers, domaine: item.domaine, ressource: slug,
+    prenom, email, telephone, univers: item.univers, domaine: item.domaine, ressource: resourceSlug,
     ressource_titre: item.titre, offre: item.offre, source,
     consent_email: consentEmail, consent_tel: consentTel && !!telephone, consent_texte: consentTexte,
-    notes: message || null,
+    // Les diagnostics et tests ne sont jamais recopiés dans le CRM.
+    // Seul le message explicitement saisi via le formulaire de contact est conservé.
+    notes: slug === "contact" ? (message || null) : null,
   }).select("id").single();
   if (error) { console.error(error); return json({ error: "Enregistrement impossible. Réessaie." }, 500, origin); }
 
@@ -156,7 +162,7 @@ Deno.serve(async (req) => {
           replyTo: { email: SENDER_EMAIL, name: SENDER_NAME },
           subject: item.lien ? `${prenom}, ta ressource : ${item.titre}` : `${prenom}, c'est noté pour « ${item.titre} »`,
           htmlContent: mail(prenom, item),
-          tags: ["site", slug],
+          tags: ["site", resourceSlug],
         });
         brevoOk = true;
       } catch (e) { console.error(String(e)); }
@@ -165,9 +171,9 @@ Deno.serve(async (req) => {
     try {
       await ensureSetup();
       const listIds = consentEmail ? (await Promise.all(["ALL", item.offre].map(listId))).filter((n): n is number => Number.isInteger(n)) : [];
-      const attributes: Record<string, unknown> = { PRENOM: prenom, UNIVERS: item.univers, RESSOURCE: slug, OFFRE: item.offre };
-      if (consentTel) attributes.WHATSAPP = telephone;
-      try { await brevo("/contacts", { email, attributes: consentTel ? { ...attributes, SMS: telephone } : attributes, listIds, updateEnabled: true }); }
+      const attributes: Record<string, unknown> = { PRENOM: prenom, UNIVERS: item.univers, RESSOURCE: resourceSlug, OFFRE: item.offre };
+      if (consentTel && telephone) attributes.WHATSAPP = telephone;
+      try { await brevo("/contacts", { email, attributes: consentTel && telephone ? { ...attributes, SMS: telephone } : attributes, listIds, updateEnabled: true }); }
       catch { await brevo("/contacts", { email, attributes, listIds, updateEnabled: true }); } // numéro déjà utilisé par un autre contact
       if (slug === "contact") brevoOk = true;
     } catch (e) { console.error(String(e)); brevoOk = false; }
