@@ -143,7 +143,7 @@ Deno.serve(async (req) => {
 
   const { data: row, error } = await db.from("site_leads").insert({
     prenom, email, telephone: telephone ?? "", univers: item.univers, domaine: item.domaine, ressource: resourceSlug,
-    ressource_titre: item.titre, offre: item.offre, source,
+    ressource_titre: resourceSlug === "diag-temple" ? "Ton Bilan TEMPLE" : item.titre, offre: item.offre, source,
     consent_email: consentEmail, consent_tel: consentTel && !!telephone, consent_texte: consentTexte,
     // Les diagnostics et tests ne sont jamais recopiés dans le CRM.
     // Seul le message explicitement saisi via le formulaire de contact est conservé.
