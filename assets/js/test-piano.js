@@ -9,7 +9,7 @@
   if (!root) return;
   const T = window.TB || {};
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const NIV = { 1: "La maison", 2: "Servir", 3: "Enrichir", 4: "Maîtriser" };
+  const NIV = { 1: "Fondations", 2: "Accompagner", 3: "Enrichir", 4: "Maîtriser" };
 
   const A = [
     { q: "Ton objectif principal ?", o: ["Débuter", "Accompagner la louange", "Enrichir mon jeu", "Être libre et conduire"] },
