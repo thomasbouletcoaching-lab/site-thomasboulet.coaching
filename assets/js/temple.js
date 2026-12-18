@@ -344,17 +344,17 @@
   function gateHTML() {
     return `<div class="qz-gate">
       <h3>Reçois ton Bilan complet</h3>
-      <p class="small mt-s">Je débloque tes 3 premiers pas ici, et je t'envoie ton profil par e-mail pour que tu le gardes.</p>
+      <p class="small mt-s">Je débloque tes 3 premiers pas ici. Je t'envoie aussi la ressource demandée par e-mail.</p>
       <form class="form mt-s" novalidate>
         <div class="field"><label for="q-prenom">Prénom</label><input class="inp" id="q-prenom" name="prenom" autocomplete="given-name" required maxlength="60"></div>
         <div class="field"><label for="q-email">E-mail</label><input class="inp" id="q-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
-        <div class="field"><label for="q-tel">Téléphone</label><input class="inp" id="q-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="06 12 34 56 78"></div>
+        <div class="field"><label for="q-tel">Téléphone (facultatif)</label><input class="inp" id="q-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="06 12 34 56 78"></div>
         <div class="hp" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></div>
         <label class="cb"><input type="checkbox" name="consent_email"><span>J'accepte de recevoir les e-mails de Thomas : conseils et offres. Désinscription en un clic.</span></label>
         <label class="cb"><input type="checkbox" name="consent_tel"><span>J'accepte d'être contacté par téléphone ou WhatsApp.</span></label>
         <p class="err" role="alert" aria-live="polite"></p>
         <button class="btn btn-ink btn-wide" type="submit">Voir mes 3 premiers pas <span class="ar" aria-hidden="true">→</span></button>
-        <p class="small">Seul ton profil et tes scores sont enregistrés, jamais tes réponses sur ta santé ou ton moral. <a href="${BASE}confidentialite/">Confidentialité</a></p>
+        <p class="small">Tes réponses restent sur cet appareil. Pour t'envoyer la ressource, seules les informations nécessaires à la livraison sont transmises ; aucun score ni détail de tes réponses n'est envoyé au CRM. <a href="${BASE}confidentialite/">Confidentialité</a></p>
       </form></div>`;
   }
 
@@ -364,24 +364,14 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault(); err.textContent = "";
       const fd = new FormData(form);
-      const resume = [
-        "Bilan TEMPLE · " + nomComplet,
-        "Niveau " + D.niveaux[r.niv].nom, "Saison " + (D.saisons[r.saison] || {}).nom,
-        "Cap " + D.profils[r.main].devient + ", " + D.caps[r.cap].nom,
-        "Corps " + r.dims[0] + " · Âme " + r.dims[1] + " · Esprit " + r.dims[2],
-        "Forces : " + r.forces.map((n) => D.facettes[n][1]).join(", "),
-        "Chantiers : " + r.chantiers.map((n) => D.facettes[n][1]).join(", "),
-        "Registre " + r.reg,
-        st.a.G1 ? "Ses mots : « " + st.a.G1 + " »" : "", st.a.G2 ? "Dans 12 semaines : « " + st.a.G2 + " »" : ""
-      ].filter(Boolean).join(" | ");
       const body = {
         prenom: (fd.get("prenom") || "").trim(), email: (fd.get("email") || "").trim(), telephone: (fd.get("telephone") || "").trim(),
         site: fd.get("site") || "", consent_email: fd.get("consent_email") === "on", consent_tel: fd.get("consent_tel") === "on",
-        ressource: "diag-temple-" + r.main, source: "diagnostic-temple", message: resume.slice(0, 1000)
+        ressource: "diag-temple-" + r.main, source: "diagnostic-temple", message: ""
       };
       if (!body.prenom) { err.textContent = "Ton prénom est manquant."; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) { err.textContent = "Vérifie ton adresse e-mail."; return; }
-      if (body.telephone.replace(/[^\d]/g, "").length < 9) { err.textContent = "Ajoute ton numéro de téléphone."; return; }
+      if (body.telephone && body.telephone.replace(/[^\d]/g, "").length < 9) { err.textContent = "Vérifie ton numéro de téléphone ou laisse le champ vide."; return; }
       btn.disabled = true; btn.firstChild.textContent = "Envoi… ";
       try {
         const res = await fetch(T.supabaseUrl + "/functions/v1/site-lead", { method: "POST", headers: { "content-type": "application/json", apikey: T.supabaseKey }, body: JSON.stringify(body) });
@@ -390,7 +380,7 @@
         try { localStorage.setItem(UNLOCK, r.main); localStorage.setItem("tb_id", JSON.stringify({ prenom: body.prenom, email: body.email })); } catch (x) {}
         const plan = document.getElementById("qz-plan");
         plan.classList.add("open");
-        plan.insertAdjacentHTML("afterbegin", `<p class="qz-ok">C'est noté, ${esc(body.prenom)}. Ton profil est aussi dans ta boîte mail.</p>`);
+        plan.insertAdjacentHTML("afterbegin", `<p class="qz-ok">C'est noté, ${esc(body.prenom)}. Ta demande est confirmée ; tes réponses détaillées restent sur cet appareil.</p>`);
         plan.scrollIntoView({ block: "start", behavior: "smooth" });
       } catch (x) { err.textContent = x.message; }
       finally { btn.disabled = false; btn.firstChild.textContent = "Voir mes 3 premiers pas "; }

@@ -1,4 +1,4 @@
-/* Test de positionnement · Louange à l'oreille, au piano
+/* Test de placement · JOUER LIBREMENT — piano et oreille
    4 parties : A profil (non noté), B connaissances (savoir), C pratique (auto-évaluation 0 à 4), D oreille (audio).
    Pour chaque niveau : Savoir = bonnes réponses de B (sur 5) ; Pratique = moyenne de C (sur 4).
    Niveau recommandé = premier niveau où la pratique est sous 3 (pas encore automatique),
@@ -9,7 +9,7 @@
   if (!root) return;
   const T = window.TB || {};
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const NIV = { 1: "La maison", 2: "Servir", 3: "Enrichir", 4: "Maîtriser" };
+  const NIV = { 1: "Fondations", 2: "Accompagner", 3: "Enrichir", 4: "Maîtriser" };
 
   const A = [
     { q: "Ton objectif principal ?", o: ["Débuter", "Accompagner la louange", "Enrichir mon jeu", "Être libre et conduire"] },
@@ -290,19 +290,19 @@
       <div class="qz-card"><p class="k acc">Ton premier exercice, cette semaine</p><h3 class="mt-s">${esc(exT)}</h3><p class="mt-s">${esc(exP)}</p></div>
       <div class="qz-card qz-plan open" id="qz-plan">
         <p class="k acc">La formation conseillée</p>
-        <h3 class="mt-s">Louange à l'oreille · ${esc(oN)}</h3>
+        <h3 class="mt-s">JOUER LIBREMENT · ${esc(oN)}</h3>
         <p class="mt-s">${esc(oP)}</p>
-        <p class="small mt-s">La formation ouvre bientôt. Inscris-toi sur la liste d'attente : je garde ton résultat pour te conseiller, et je te préviens en premier, avec le tarif fondateur.</p>
+        <p class="small mt-s">La formation ouvre bientôt. Inscris-toi sur la liste d'attente pour être prévenu de l'ouverture et des modalités de lancement.</p>
         <form class="form mt-s" novalidate>
           <div class="field"><label for="t-prenom">Prénom</label><input class="inp" id="t-prenom" name="prenom" autocomplete="given-name" required maxlength="60"></div>
           <div class="field"><label for="t-email">E-mail</label><input class="inp" id="t-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
-          <div class="field"><label for="t-tel">Téléphone</label><input class="inp" id="t-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="06 12 34 56 78"></div>
+          <div class="field"><label for="t-tel">Téléphone (facultatif)</label><input class="inp" id="t-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="06 12 34 56 78"></div>
           <div class="hp" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></div>
           <label class="cb"><input type="checkbox" name="consent_email"><span>J'accepte de recevoir les e-mails de Thomas : conseils et offres. Désinscription en un clic.</span></label>
           <label class="cb"><input type="checkbox" name="consent_tel"><span>J'accepte d'être contacté par téléphone ou WhatsApp.</span></label>
           <p class="err" role="alert" aria-live="polite"></p>
           <button class="btn btn-ink btn-wide" type="submit">Rejoindre la liste d'attente <span class="ar" aria-hidden="true">→</span></button>
-          <p class="small">Tes réponses et tes données restent chez moi, jamais revendues. <a href="../../confidentialite/">Confidentialité</a></p>
+          <p class="small">Ton résultat détaillé reste sur cet appareil. La demande de liste d'attente ne transmet pas tes réponses au CRM. <a href="../../confidentialite/">Confidentialité</a></p>
         </form>
       </div>
       <div class="qz-end">
@@ -325,18 +325,18 @@
       const body = {
         prenom: (fd.get("prenom") || "").trim(), email: (fd.get("email") || "").trim(), telephone: (fd.get("telephone") || "").trim(),
         site: fd.get("site") || "", consent_email: fd.get("consent_email") === "on", consent_tel: fd.get("consent_tel") === "on",
-        ressource: "attente-piano", source: "test-piano", message: ("Test de positionnement piano · " + resume).slice(0, 1000),
+        ressource: "attente-piano", source: "test-piano", message: "",
       };
       if (!body.prenom) { err.textContent = "Ton prénom est manquant."; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) { err.textContent = "Vérifie ton adresse e-mail."; return; }
-      if (body.telephone.replace(/[^\d]/g, "").length < 9) { err.textContent = "Ajoute ton numéro de téléphone."; return; }
+      if (body.telephone && body.telephone.replace(/[^\d]/g, "").length < 9) { err.textContent = "Vérifie ton numéro de téléphone ou laisse le champ vide."; return; }
       btn.disabled = true; btn.firstChild.textContent = "Envoi… ";
       try {
         const r = await fetch(T.supabaseUrl + "/functions/v1/site-lead", { method: "POST", headers: { "content-type": "application/json", apikey: T.supabaseKey }, body: JSON.stringify(body) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.error || "Envoi impossible. Réessaie dans un instant.");
         try { localStorage.setItem("tb_id", JSON.stringify({ prenom: body.prenom, email: body.email })); } catch (x) {}
-        f.outerHTML = `<p class="qz-ok">C'est noté, ${esc(body.prenom)}. Tu es sur la liste d'attente : je te préviens en premier, et j'ai ton résultat pour te conseiller.</p>`;
+        f.outerHTML = `<p class="qz-ok">C'est noté, ${esc(body.prenom)}. Tu es sur la liste d'attente ; ton résultat détaillé reste sur cet appareil.</p>`;
       } catch (x) { err.textContent = x.message; }
       finally { if (btn.isConnected) { btn.disabled = false; btn.firstChild.textContent = "Rejoindre la liste d'attente "; } }
     });
