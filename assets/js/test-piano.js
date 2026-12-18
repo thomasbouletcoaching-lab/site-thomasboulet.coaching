@@ -1,4 +1,4 @@
-/* Test de positionnement · Louange à l'oreille, au piano
+/* Test de placement · JOUER LIBREMENT — piano et oreille
    4 parties : A profil (non noté), B connaissances (savoir), C pratique (auto-évaluation 0 à 4), D oreille (audio).
    Pour chaque niveau : Savoir = bonnes réponses de B (sur 5) ; Pratique = moyenne de C (sur 4).
    Niveau recommandé = premier niveau où la pratique est sous 3 (pas encore automatique),
@@ -290,7 +290,7 @@
       <div class="qz-card"><p class="k acc">Ton premier exercice, cette semaine</p><h3 class="mt-s">${esc(exT)}</h3><p class="mt-s">${esc(exP)}</p></div>
       <div class="qz-card qz-plan open" id="qz-plan">
         <p class="k acc">La formation conseillée</p>
-        <h3 class="mt-s">Louange à l'oreille · ${esc(oN)}</h3>
+        <h3 class="mt-s">JOUER LIBREMENT · ${esc(oN)}</h3>
         <p class="mt-s">${esc(oP)}</p>
         <p class="small mt-s">La formation ouvre bientôt. Inscris-toi sur la liste d'attente : je garde ton résultat pour te conseiller, et je te préviens en premier, avec le tarif fondateur.</p>
         <form class="form mt-s" novalidate>
