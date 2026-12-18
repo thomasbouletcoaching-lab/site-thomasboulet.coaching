@@ -41,6 +41,12 @@
   };
   $$("[data-prix]").forEach((el) => { const t = prixTxt(el.dataset.prix); if (t) el.textContent = t; });
   if (P.app) $$("[data-app-prix]").forEach((el) => { el.textContent = eur(P.app.prixMois); });
+  // Libellé de statut lisible : <span data-statut-txt="id"></span>
+  $$("[data-statut-txt]").forEach((el) => { const p = P[el.dataset.statutTxt]; el.textContent = (p && T.statuts[p.statut]) || T.statuts.preparation; });
+  // Preuves clients masquées tant que l'autorisation écrite n'est pas confirmée
+  if (!(T.preuves && T.preuves.clients)) $$("[data-preuve]").forEach((el) => { el.hidden = true; });
+  // VSL : l'emplacement n'apparaît que si l'URL de la vidéo est renseignée dans config.js
+  $$("[data-vsl]").forEach((el) => { const u = (T.vsl || {})[el.dataset.vsl]; if (u) { const v = el.querySelector("video"); if (v) v.src = u; el.hidden = false; } else el.hidden = true; });
   // data-statut="id:statut" : n'affiche l'élément que si le produit est à ce statut
   $$("[data-statut]").forEach((el) => { const [id, v] = el.dataset.statut.split(":"); el.hidden = ((P[id] && P[id].statut) || "preparation") !== v; });
 

@@ -32,31 +32,34 @@ window.TB = {
   /* Produits : un identifiant par formation indépendante.
      Les prix sont des tarifs de référence pour la préparation (à valider avant vente). */
   produits: {
-    /* CORPS SOLIDE · coaching et musculation */
-    reprendre:  { nom: "Reprendre", univers: "coaching", prix: 79, statut: "preparation", stripe: "" },
-    autonomie:  { nom: "TEMPLE Autonomie", univers: "coaching", prix: 297, statut: "preparation", stripe: "", note: "niveau principal, niveau exact à confirmer" },
-    fonder:     { nom: "Fonder", univers: "coaching", prix: null, statut: "preparation", stripe: "" },
+    /* CORPS SOLIDE · coaching et musculation (formations indépendantes) */
+    reprendre:  { nom: "Reprendre", univers: "coaching", prix: 79,   statut: "preparation", stripe: "" },
+    fonder:     { nom: "Fonder · TEMPLE Autonomie", univers: "coaching", prix: 297, statut: "preparation", stripe: "" },
     construire: { nom: "Construire", univers: "coaching", prix: null, statut: "preparation", stripe: "" },
     forger:     { nom: "Forger", univers: "coaching", prix: null, statut: "preparation", stripe: "" },
-    coaching:   { nom: "Coaching TEMPLE individuel · 12 semaines", univers: "coaching", prix: 1600, statut: "preparation", stripe: "", note: "accompagnement humain premium, sur candidature" },
+    coaching:   { nom: "Coaching TEMPLE personnalisé · 12 semaines", univers: "coaching", prix: 1600, statut: "preparation", stripe: "", note: "accompagnement humain premium, sur candidature" },
 
     /* JOUER LIBREMENT · piano et louange */
-    piano1:     { nom: "Niveau 1 · fondations du piano à l'oreille", univers: "piano", prix: 79, statut: "preparation", stripe: "", note: "à confirmer : correspondance avec « Trouver ses accords à l'oreille »" },
-    piano:      { nom: "Formation piano autonome · niveau principal", univers: "piano", prix: 297, statut: "preparation", stripe: "", note: "niveau exact à confirmer" },
-    piano2:     { nom: "Niveau 2 · Servir", univers: "piano", prix: null, statut: "preparation", stripe: "" },
-    piano3:     { nom: "Niveau 3 · Enrichir", univers: "piano", prix: null, statut: "preparation", stripe: "" },
-    piano4:     { nom: "Niveau 4 · Maîtriser", univers: "piano", prix: null, statut: "preparation", stripe: "" },
+    piano1:     { nom: "Fondations", univers: "piano", prix: 79,   statut: "preparation", stripe: "" },
+    piano2:     { nom: "Servir", univers: "piano", prix: 297, statut: "preparation", stripe: "" },
+    piano3:     { nom: "Enrichir", univers: "piano", prix: null, statut: "preparation", stripe: "" },
+    piano4:     { nom: "Maîtriser", univers: "piano", prix: null, statut: "preparation", stripe: "" },
 
     /* UNE FOI QUI SE VIT · formation chrétienne */
-    fondements: { nom: "Fondements", univers: "ecclesia", prix: 79, statut: "preparation", stripe: "" },
-    ecclesia:   { nom: "Formation Ecclesia · niveau principal", univers: "ecclesia", prix: 297, statut: "preparation", stripe: "", note: "niveau exact à confirmer" },
-    incarner:   { nom: "Incarner", univers: "ecclesia", prix: null, statut: "preparation", stripe: "" },
+    jesus:      { nom: "Rencontrer Jésus", univers: "ecclesia", prix: 0, statut: "preparation", stripe: "", note: "gratuit, sans inscription commerciale obligatoire" },
+    fondements: { nom: "Fondements", univers: "ecclesia", prix: 79,   statut: "preparation", stripe: "" },
+    incarner:   { nom: "Incarner", univers: "ecclesia", prix: 297, statut: "preparation", stripe: "" },
     servir:     { nom: "Servir et transmettre", univers: "ecclesia", prix: null, statut: "preparation", stripe: "" },
-    jesus:      { nom: "Rencontrer Jésus", univers: "ecclesia", prix: 0, statut: "preparation", stripe: "", note: "gratuit, sans inscription obligatoire" },
 
-    /* Application (outil existant, hors des trois univers) */
-    app:        { nom: "App TB my Coach Premium", univers: "coaching", prixMois: 19.99, essaiJours: 14, statut: "vente", stripe: "", note: "abonnement existant : à revoir avec les trois univers" }
+    /* Hors parcours commercial principal (conservés dans le dépôt) */
+    app:        { nom: "App TB my Coach Premium", univers: "coaching", prixMois: 19.99, essaiJours: 14, statut: "vente", stripe: "", note: "outil existant, hors parcours principal" }
   },
+
+  /* Preuves clients (témoignages, photos, vidéos de clients) : masquées tant que l'autorisation écrite n'est pas confirmée. */
+  preuves: { clients: false },
+
+  /* Vidéos de présentation (VSL) : laisser vide tant que la vidéo n'existe pas. Un emplacement reste masqué sans lecteur vide. */
+  vsl: { coaching: "", piano: "", ecclesia: "" },
 
   /* Boutique : ajoute un produit en copiant une ligne.
      statut "vente" + stripe = bouton « Acheter » ; autre statut = liste d'attente.
