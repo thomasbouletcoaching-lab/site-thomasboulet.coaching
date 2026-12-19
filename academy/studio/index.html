@@ -31,13 +31,21 @@ button:disabled{opacity:.5}
 </section>
 
 <section id="studio" hidden>
-  <div class="card">
+  <div class="card"><a href="../">Retour à Academy</a><h2>Leçons</h2>
     <label for="lessons">Leçon</label>
     <select id="lessons"></select>
     <label for="title">Titre</label><input id="title">
     <div id="fields"></div>
     <button id="save" type="button">Enregistrer le brouillon</button>
     <p class="muted" id="result"></p>
+  </div>
+  <div class="card">
+    <h2>Ressources privées</h2>
+    <p>Dépose un PDF associé à un produit en brouillon. Le fichier reste en préparation jusqu’à validation. Seuls les emplacements du catalogue sont acceptés.</p>
+    <label for="resource">Produit et ressource</label><select id="resource"></select>
+    <label for="pdf">Fichier PDF</label><input id="pdf" type="file" accept=".pdf,application/pdf">
+    <button id="deposit" type="button" disabled>Déposer et vérifier le fichier</button>
+    <p id="resource-result" role="status"></p>
   </div>
 </section>
 
@@ -55,6 +63,7 @@ async function enter(){
   $('login-box').hidden=true;$('studio').hidden=false;say('status','Connecté en administrateur.');
   const {data:rows,error:le}=await db.from('academy_lessons').select('id,title,student_content').order('title');
   if(le){say('result','Lecture impossible : '+le.message);return}
+  await loadResources();
   lessons=rows;$('lessons').replaceChildren(...rows.map(l=>new Option(l.id+" · "+l.title,l.id)));show();
 }
 const fields={student_text:'Cours',exercises:'Exercices',corrections:'Corrigés',memo:'Fiche mémo',criteria:'Évaluation',remediation:'Pour retravailler la leçon'};
@@ -78,7 +87,7 @@ function show(){
   $('lessons').dataset.previous=l.id;
   dirty=false;say('result','');
 }
-$('studio').oninput=e=>{if(e.target!==$('lessons'))dirty=true};
+$('studio').oninput=e=>{if(e.target===$('title')||e.target.closest('#fields'))dirty=true};
 $('lessons').onchange=()=>{
   if(dirty&&!confirm('Abandonner les modifications en cours ?')){
     $('lessons').value=$('lessons').dataset.previous;return;
@@ -89,7 +98,7 @@ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.return
 $('login').onsubmit=async e=>{e.preventDefault();say('status','Connexion…');
   const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pwd').value});
   if(error){say('status','Connexion refusée.');return}
-  await enter();};
+  $('pwd').value='';await enter();};
 
 function readDraft(original){
   const next={...original};
@@ -116,6 +125,35 @@ $('save').onclick=async()=>{
     show();say('result','Brouillon enregistré.');
   }catch(e){say('result',e.message||'Enregistrement impossible.')}
   finally{controls.forEach(c=>c.disabled=false)}
+};
+
+
+let resources=[];
+async function loadResources(){
+ const [catalog,products]=await Promise.all([db.from('academy_resources').select('id,product_id,title,object_path,kind,ready').order('title'),db.from('academy_products').select('id,title,published')]);
+ if(catalog.error||products.error){say('resource-result','Catalogue indisponible.');return}
+ const allowed=new Map(products.data.filter(p=>!p.published).map(p=>[p.id,p.title]));
+ resources=catalog.data.filter(r=>!r.ready&&r.kind==='pdf'&&allowed.has(r.product_id));
+ $('resource').replaceChildren(...resources.map(r=>new Option(allowed.get(r.product_id)+' · '+r.title,r.id)));
+ $('deposit').disabled=!resources.length;
+}
+$('deposit').onclick=async()=>{
+ const r=resources.find(r=>r.id===$('resource').value),file=$('pdf').files[0];
+ if(!r||!file){say('resource-result','Choisis une ressource et un PDF.');return}
+ if(file.size>20*1024*1024||file.size<5||await file.slice(0,5).text()!=='%PDF-'){say('resource-result','Choisis un PDF valide de 20 Mo au maximum.');return}
+ const controls=[$('resource'),$('pdf'),$('deposit')];controls.forEach(c=>c.disabled=true);
+ try{
+  say('resource-result','Dépôt privé en cours…');
+  const store=db.storage.from('academy-resources');
+  const {error}=await store.upload(r.object_path,file,{contentType:'application/pdf',upsert:false});
+  if(error)throw Error('Dépôt refusé. Ce fichier existe peut-être déjà ou le produit a changé de statut.');
+  const result=await store.download(r.object_path);
+  if(result.error||!result.data)throw Error('Dépôt effectué, vérification impossible. Contacte le support avant tout nouvel essai.');
+  const digest=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))).map(n=>n.toString(16).padStart(2,'0')).join('');
+  if(await digest(file)!==await digest(result.data))throw Error('Dépôt effectué, contenu à contrôler avant validation.');
+  $('pdf').value='';say('resource-result','PDF déposé et vérifié octet par octet. Statut en préparation conservé.');
+ }catch(e){say('resource-result',e.message||'Opération interrompue.')}
+ finally{controls.forEach(c=>c.disabled=false)}
 };
 
 db.auth.getSession().then(({data})=>{if(data.session)enter()});
