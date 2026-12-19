@@ -1,0 +1,8 @@
+.legal{overflow-wrap:anywhere}
+@media(max-width:600px){
+ .legal table,.legal tbody,.legal tr,.legal td{display:block;width:100%;box-sizing:border-box}
+ .legal tr:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .legal tr+tr{margin:18px 0;border:1px solid #827a6e;border-radius:12px;overflow:hidden}
+ .legal td{padding:10px 14px}
+ .legal td::before{content:attr(data-label);display:block;font-weight:700;font-size:.88em}
+}

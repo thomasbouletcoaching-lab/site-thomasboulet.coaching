@@ -1,0 +1,51 @@
+.piano{--bg:#081426;--panel:#102443;--line:#30496c;--fg:#f1f6ff;--accent:#91c5ff;--light:#bedfff;--glow:#407bff33}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;font-size:16px}
+header a{font-weight:bold;text-decoration:none}
+.brand{font:22px Anton,sans-serif;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.brand:before{content:'';width:26px;height:24px;background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 7px);transform:skew(-12deg)}
+header a:last-child{padding:10px 14px;border:1px solid #407bff99;border-radius:12px}
+.hero{background:linear-gradient(90deg,#081426 48%,transparent 80%),linear-gradient(0deg,#081426,transparent 40%),url(../../../assets/img/piano-scene-1100.webp) right 35%/52% auto no-repeat}
+.hero article{width:58%}
+.hero p{max-width:45ch}
+em,.levels strong,.more{color:var(--accent);font-style:normal}
+small{display:block;color:var(--muted);margin-top:14px;font-size:15px}
+button,select{cursor:pointer;font:inherit;color:inherit;background:#091831;border:1px solid #547297;border-radius:10px;padding:10px;min-height:46px}
+button:hover,button[aria-pressed=true]{background:#244f98;border-color:var(--accent)}
+#studio{background:linear-gradient(145deg,#193c75,#0e1e37 70%);box-shadow:0 20px 70px #0004}
+#chords{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:20px 0}
+#chords button{padding:8px 0;font-weight:bold}
+#chords span{display:block;font-size:14px;color:var(--accent)}
+#keys{height:clamp(110px,13vw,164px);position:relative;margin:0 0 14px}
+#keys button{position:absolute;height:100%;padding:0;border:1px solid #122445;background:linear-gradient(#cdd9ed,white);border-radius:0 0 5px 5px}
+#keys .black{height:61%;z-index:1;background:linear-gradient(#060b15,#172337);box-shadow:0 4px 4px #0006}
+#keys button.lit{background:#407bff}
+#keys button:active,#keys button:focus-visible{background:var(--accent)}
+#studio .row{font-size:16px;flex-wrap:wrap}
+#show{color:var(--accent);padding:0;border:none;background:none;text-decoration:underline;text-underline-offset:4px}
+#tempo{width:100%;height:40px;margin:0 0 10px;accent-color:var(--accent)}
+#play,#quiz button{width:100%;margin-bottom:6px}
+#quiz{margin-bottom:18px}
+#quiz h3{margin:8px 0 20px}
+#quiz progress{width:100%;accent-color:var(--accent)}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.levels span{float:right;color:var(--accent);font:32px Anton,sans-serif}
+.levels h3{margin:0 0 16px;font-size:clamp(19px,2.4vw,27px)}
+img{width:100%;max-height:380px;object-fit:cover;border-radius:var(--radius)}
+#faq{max-width:780px}
+.final,#ou-tu-en-es{background:radial-gradient(ellipse at bottom,#133774,transparent 75%)}
+.final{text-align:center}
+.final p{margin:0 auto 24px}
+footer{padding:32px 0;flex-wrap:wrap;font-size:15px}
+@media(max-width:760px){
+ header{height:66px;font-size:14px}.brand{font-size:17px}
+ header a:last-child{padding:10px 6px}
+ .ds .hero{padding-block:36px;background:linear-gradient(0deg,#081426 32%,transparent 85%),linear-gradient(90deg,#081426 calc(100% - 230px),#081426b0 60%,transparent),url(../../../assets/img/piano-scene-640.webp) right top/230px auto no-repeat}
+ .hero article{width:100%}.ds h1{max-width:77%;font-size:clamp(36px,9vw,50px);text-wrap:initial}
+ .hero p:not(.tag){color:white}
+ .levels{grid-template-columns:100%}
+ #pratique .split{display:flex;flex-direction:column;align-items:stretch}
+ #pratique p{margin-bottom:10px}
+ #studio{padding:16px}
+ .levels span{font-size:23px}
+}

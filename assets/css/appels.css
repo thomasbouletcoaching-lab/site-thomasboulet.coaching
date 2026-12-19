@@ -1,0 +1,36 @@
+.call{--ink:var(--bg);--glow:color-mix(in srgb,var(--accent) 15%,transparent)}
+.coaching{--accent:#ff782e;--light:#ffad79}
+.piano{--bg:#081426;--panel:#102443;--line:#30496c;--fg:#f1f6ff;--accent:#91c5ff;--light:#bedfff}
+.ecclesia{--bg:#191410;--panel:#292019;--line:#534231;--fg:#faf7ef;--muted:#dbd0c0;--accent:#e3b94e;--light:#ffda80}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;font-size:16px}
+header a{font-weight:bold;text-decoration:none}
+header a:first-child{font:23px Anton,sans-serif;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+header a:first-child:before{content:'';width:25px;height:24px;transform:skew(-16deg);background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 9px)}
+.ecclesia header a:first-child:before{transform:none;background:linear-gradient(90deg,transparent 42%,var(--accent) 42% 58%,transparent 58%),linear-gradient(transparent 27%,var(--accent) 27% 42%,transparent 42%)}
+header a:last-child{padding:10px 14px;border:1px solid var(--line);border-radius:12px}
+.hero,.end{background:radial-gradient(ellipse at 70% 100%,var(--glow),transparent 72%)}
+em,.call main a:not(.cta){color:var(--accent);font-style:normal}
+.call h1{font-size:clamp(42px,5vw,71px)}
+.call .split{grid-template-columns:1.13fr 1fr}
+small{display:block;color:var(--muted);font-size:15px;margin-top:12px}
+.call .box h2{font-size:32px}
+ol{list-style:none;padding:0;counter-reset:step;margin:0}
+li{counter-increment:step;position:relative;padding-left:48px}
+li:before{position:absolute;left:0;content:counter(step,decimal-leading-zero);font:26px Anton,sans-serif;color:var(--accent)}
+li+li{border-top:1px solid var(--line);padding-top:18px}
+.call li p{margin:4px 0 18px;font-size:16px}
+.call li:last-child p{margin-bottom:0}
+#faq{max-width:780px}
+.end{text-align:center}
+.end p{margin:0 auto 24px}
+footer{padding:32px 0;flex-wrap:wrap;font-size:15px}
+@media(max-width:760px){
+ header{height:64px;font-size:14px}
+ header a:first-child{font-size:18px}
+ header a:last-child{padding:9px}
+ .call .split{grid-template-columns:100%;gap:34px}
+ .call .hero{padding-block:36px}
+ .call h1{font-size:clamp(37px,10vw,52px);text-wrap:initial}
+ .call .cta{gap:10px;padding:15px 10px}
+}

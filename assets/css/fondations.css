@@ -1,0 +1,31 @@
+@font-face{font-family:Instrument;src:url(../fonts/instrument-sans-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Instrument;src:url(../fonts/instrument-sans-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Anton;src:url(../fonts/anton-latin-400-normal.woff2);font-display:swap}
+.ds{
+ --bg:#0b1019;--panel:#151e2b;--fg:#f6f7f9;--muted:#c0cad8;--line:#354052;
+ --radius:16px;--gap:clamp(20px,4vw,56px);--space:clamp(48px,6vw,88px);
+ margin:0;background:var(--bg);color:var(--fg);font:18px/1.53 Instrument,system-ui,sans-serif
+}
+.ds *{box-sizing:border-box}
+.ds :focus-visible{outline:3px solid white;outline-offset:4px}
+.ds .wrap{width:min(1120px,90%);margin:auto}
+.ds section{padding-block:var(--space);border-top:1px solid var(--line)}
+.ds :is(h1,h2){font:400 clamp(36px,4.4vw,62px)/1.12 Anton,Impact,sans-serif;text-wrap:balance;margin:0 0 24px}
+.ds h1{font-size:clamp(42px,5.6vw,80px)}
+.ds p{color:var(--muted);max-width:60ch;margin:12px 0 20px}
+.ds .tag{font:bold 13px/1.5 Instrument,sans-serif;color:var(--accent);letter-spacing:.13em;text-transform:uppercase;margin:0 0 16px}
+.ds a{color:inherit;text-underline-offset:5px}
+.ds .cta{display:inline-flex;justify-content:center;align-items:center;gap:20px;padding:15px 23px;min-height:54px;border-radius:12px;background:var(--accent);font-weight:bold;text-decoration:none;color:var(--ink,#0b1019);box-shadow:0 6px 26px var(--glow,transparent)}
+.ds .cta:after{content:'→';font-size:1.3em;line-height:1}
+.ds .cta:hover{background:var(--light)}
+.ds .cta:active{transform:translateY(2px)}
+.ds .split{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:center}
+.ds .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,36px)}
+.ds details{border-bottom:1px solid var(--line)}
+.ds summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:bold;display:flex;justify-content:space-between;gap:16px}
+.ds summary::-webkit-details-marker{display:none}
+.ds summary:after{content:'+';color:var(--accent)}
+.ds details[open] summary:after{content:'−'}
+.ds .skip{position:absolute;top:-200px}
+.ds .skip:focus{top:10px;background:var(--bg);z-index:5}
+@media(max-width:760px){.ds{font-size:17px}.ds .split{grid-template-columns:100%}.ds .cta{width:100%}}

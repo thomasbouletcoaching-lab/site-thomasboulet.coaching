@@ -1,0 +1,47 @@
+
+*{box-sizing:border-box}
+body{margin:0;color:#242721;background:#f5f2e9;font:1rem/1.65 system-ui,sans-serif}
+a{color:#68451c;text-decoration-thickness:1px;text-underline-offset:3px}
+header{background:#fffaf0;border-bottom:1px solid #d6cec1;padding:16px 5%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+header a{color:#272821;font-weight:650}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:780px;padding:36px 5%;margin:auto}
+h1,h2,h3{font:650 clamp(2.2rem,6vw,4rem)/1.12 Georgia,serif;letter-spacing:-.03em;color:#68451c}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin-top:42px}
+h3{font-size:1.2rem}
+.intro,aside{background:#fffdf6;padding:20px;border-left:4px solid #68451c;border-radius:8px}
+section{margin-block:24px}
+button,.action{background:#68451c;color:#fff;padding:12px 18px;font:inherit;border:0;border-radius:8px;cursor:pointer;display:inline-block;text-decoration:none;min-height:44px;margin:6px 6px 6px 0}
+button.secondary{background:#fffdf6;color:#68451c;border:1px solid #68451c}
+fieldset{padding:16px;margin:16px 0;border:1px solid #cdc5b9;border-radius:12px;background:#fffdf6}
+legend{padding:0 6px;font-weight:650}
+label{display:block;margin:10px 0}
+fieldset label{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid #c9c4ba;border-radius:9px;min-height:44px;cursor:pointer;margin:4px}
+textarea{display:block;width:100%;margin-top:8px;border:1px solid #8e8982;border-radius:8px;font:inherit;padding:12px;background:white}
+summary{cursor:pointer;font-weight:bold;color:#68451c}
+.results{background:#fffdf6;border-radius:14px;padding:18px}
+.results dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.results dt{font-weight:bold}
+.results dd{margin:0;text-align:right}
+footer{padding:28px 5%;border-top:1px solid #d6cec1;display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
+.small{font-size:.875rem;color:#484740}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #3156a0;outline-offset:3px}
+@media print{body{background:white}
+header,footer,.noprint,button{display:none!important}
+main{padding:0;max-width:none}
+h2{break-after:avoid}
+fieldset{break-inside:avoid}
+textarea{border:1px solid #aaa}
+}
+
+@media screen{
+ body{background:#faf7ef;color:#191410}
+ body .brand,body .legal-links{background:#191410;color:#faf7ef}
+ body .brand a,body .legal-links a{color:#faf7ef}
+ main a,main .small{color:#674519}
+ main :is(button,a.action,a.xcta){display:inline-block;background:#e3b94e;color:#191410;border:0;border-radius:12px;font-weight:bold;padding:14px 18px;margin:6px 6px 6px 0;text-decoration:none}
+ main :is(aside,section){border-color:#d6c6af}
+ main textarea:focus{outline:3px solid #845719}
+}
+
+main .intro,main aside{border-left-color:#b98c30}

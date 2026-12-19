@@ -1,0 +1,49 @@
+.foi{--bg:#191410;--panel:#292019;--line:#534231;--fg:#faf7ef;--muted:#dbd0c0;--accent:#e3b94e;--light:#ffda80;--ink:#191410;--glow:#e3b94e1a}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;font-size:16px}
+header a{font-weight:bold;text-decoration:none}
+.brand{font:24px Anton,sans-serif;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.brand:before{content:'';width:24px;height:26px;background:linear-gradient(90deg,transparent 42%,var(--accent) 42% 58%,transparent 58%),linear-gradient(transparent 27%,var(--accent) 27% 42%,transparent 42%)}
+header a:last-child{padding:10px 14px;border:1px solid #e3b94e88;border-radius:12px}
+.hero{background:linear-gradient(90deg,#191410 32%,#191410ee 42%,transparent 80%),linear-gradient(#191410 0%,transparent 35%,transparent 72%,#191410),url(../../../assets/img/univers-foi-couverture-1100.webp) right bottom/ max(68%,880px) auto no-repeat}
+.hero article{width:58%}
+.hero p{max-width:45ch}
+em,.levels b,.foi main a:not(.cta){color:var(--accent);font-style:normal}
+small,cite{display:block;color:var(--muted);margin-top:14px;font:15px/1.5 Instrument,sans-serif}
+blockquote{border-left:3px solid var(--accent);margin:28px 0;padding-left:22px;font:italic clamp(24px,2.4vw,34px)/1.32 Georgia,serif}
+#atelier{min-width:0;background:linear-gradient(145deg,#36281c,#241c16)}
+.tabs:not([hidden]){display:flex;gap:4px;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:26px}
+button{color:inherit;cursor:pointer;background:transparent;border:0;font:inherit;min-height:44px}
+.tabs button{flex:1;font-size:15px;padding:3px;border-radius:9px}
+.tabs [aria-pressed=true]{color:var(--ink);background:var(--accent);font-weight:bold}
+.tabs button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+label{display:block;font-weight:bold;font-size:21px;line-height:1.35}
+textarea{width:100%;margin-top:16px;padding:14px;font:inherit;resize:vertical;min-height:105px;border:1px solid #897052;color:var(--fg);background:var(--bg);border-radius:10px}
+textarea::placeholder{color:#bcad99}
+#atelier summary{padding:12px 0;font-size:16px}
+.controls{margin-top:20px;text-align:center}
+#next{width:100%}
+#erase{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#atelier small{margin:0;text-align:center}
+ol{list-style:none;padding:0;counter-reset:number}
+li{counter-increment:number;display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-weight:bold}
+li:before{content:counter(number,decimal-leading-zero);font:26px Anton,sans-serif;color:var(--accent)}
+#mon-parcours,.final{background:radial-gradient(ellipse at bottom,#44301c,transparent 80%)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.levels span{color:var(--accent);font:32px Anton,sans-serif}
+.levels h3{margin:10px 0;font-size:24px}
+.levels p:last-child{margin-bottom:0}
+#faq,.domains{max-width:780px}
+.final{text-align:center}
+.final p{margin:0 auto 24px}
+footer{padding:32px 0;flex-wrap:wrap;font-size:15px}
+@media(max-width:760px){
+ header{height:66px;font-size:14px}.brand{font-size:20px}
+ header a:last-child{padding:10px 8px}
+ .ds .hero{padding-block:32px 120px;background:linear-gradient(#191410 calc(100% - 255px),#191410b0 calc(100% - 160px),transparent 96%,#191410),url(../../../assets/img/univers-foi-couverture-640.webp) center bottom/max(100%,410px) auto no-repeat}
+ .hero article{width:100%}.ds h1{font-size:clamp(38px,9vw,54px);text-wrap:initial}
+ .hero small{text-shadow:0 1px 5px #000;color:white}
+ .levels{grid-template-columns:100%}
+ #atelier{padding:14px}.tabs button{font-size:clamp(13px,3.7vw,15px)}
+ #next{padding-inline:6px;gap:8px}
+}

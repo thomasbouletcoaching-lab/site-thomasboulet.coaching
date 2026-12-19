@@ -1,0 +1,17 @@
+
+ body,body[data-page=appel]{--light:#ff995f;--night:#101522;--glow:#592912;font-family:"Instrument Sans",system-ui,sans-serif}
+ .call-hero .call-k,.pitch .eyebrow{color:#ff995f}
+ .brand,.legal-links{background:#101522;color:white;padding:16px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+ .brand a,.legal-links a{color:inherit;text-decoration:none;font:600 15px/1.35 system-ui}
+ .brand a:first-child{font-weight:800;letter-spacing:-.04em;font-size:20px}
+ .brand a:last-child{border:1px solid #ff995f;border-radius:12px;padding:12px 16px;color:#ff995f}
+ .brand a:hover,.legal-links a:hover{text-decoration:underline}
+ .legal-links{justify-content:center;gap:20px;padding-block:36px 100px}
+ .spot{text-align:center;background:#101522;color:white;padding:54px 22px}
+ .spot h2,.spot p{max-width:48ch;margin:0 auto 20px}
+ .spot h2{max-width:26ch}
+ .spot a{display:inline-block;background:#ff995f;color:#111827!important;padding:16px 24px;border-radius:14px;text-decoration:none;font-weight:700}
+ .spot video{max-width:100%;width:770px;border-radius:18px}
+ .spot[hidden]{display:none}
+ @media(max-width:480px){.brand a:first-child{font-size:17px}.brand a:last-child{font-size:14px;padding:12px}}
+ 
