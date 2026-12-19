@@ -1,1 +1,18 @@
-{"name":"Jouer Librement","short_name":"piano","start_url":"./?univers=piano","scope":"./","display":"standalone","background_color":"#f5f4f0","theme_color":"#171c24","id":"./?univers=piano"}
+{
+  "name": "Jouer Librement",
+  "short_name": "piano",
+  "start_url": "./?univers=piano",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4f0",
+  "theme_color": "#171c24",
+  "id": "./?univers=piano",
+  "icons": [
+    {
+      "src": "icon-piano.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
