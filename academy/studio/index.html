@@ -57,7 +57,7 @@ async function enter(){
   if(le){say('result','Lecture impossible : '+le.message);return}
   lessons=rows;$('lessons').replaceChildren(...rows.map(l=>new Option(l.title,l.id)));show();
 }
-function show(){const l=lessons.find(x=>x.id===$('lessons').value);if(!l)return;$('title').value=l.title??'';$('content').value=l.student_content??''}
+function show(){const l=lessons.find(x=>x.id===$('lessons').value);if(!l)return;$('title').value=l.title??'';$('content').value=JSON.stringify(l.student_content??{},null,2)}
 $('lessons').onchange=show;
 
 $('login').onsubmit=async e=>{e.preventDefault();say('status','Connexion…');
@@ -67,10 +67,11 @@ $('login').onsubmit=async e=>{e.preventDefault();say('status','Connexion…');
 
 $('save').onclick=async()=>{$('save').disabled=true;say('result','Enregistrement…');
   // Écriture soumise aux politiques RLS ; le brouillon ne publie rien.
-  const {error}=await db.from('academy_lessons').update({title:$('title').value,student_content:$('content').value}).eq('id',$('lessons').value);
+  let parsed;try{parsed=JSON.parse($('content').value);if(!parsed||Array.isArray(parsed)||typeof parsed!=='object')throw Error('Objet requis')}catch{ $('save').disabled=false;say('result','JSON invalide.');return }
+  const {data:updated,error}=await db.from('academy_lessons').update({title:$('title').value,student_content:parsed}).eq('id',$('lessons').value).select('id').maybeSingle();
   $('save').disabled=false;
-  say('result',error?'Échec : '+error.message:'Brouillon enregistré.');
-  if(!error){const l=lessons.find(x=>x.id===$('lessons').value);if(l){l.title=$('title').value;l.student_content=$('content').value}}};
+  say('result',error?'Échec : '+error.message:updated?'Brouillon enregistré.':'Aucune ligne modifiée.');
+  if(!error&&updated){const l=lessons.find(x=>x.id===$('lessons').value);if(l){l.title=$('title').value;l.student_content=parsed}}};
 
 db.auth.getSession().then(({data})=>{if(data.session)enter()});
 </script>
