@@ -31,7 +31,7 @@
         <span class="meta"><span class="u">${LAB[d.univers]}</span><span class="dom">${esc(d.domaine)}</span></span>
         <h3>${esc(d.titre)}</h3>
         <p>Pour toi si : ${esc(d.probleme.charAt(0).toLowerCase() + d.probleme.slice(1))}.</p>
-        <span class="get">Recevoir gratuitement →</span>
+        <span class="get">Lire gratuitement →</span>
       </button>`).join("") || '<p class="empty">Aucune ressource ici pour le moment.</p>';
   }
 
@@ -53,6 +53,6 @@
   const r = (q.get("r") || "").toLowerCase();
   if (r) {
     const d = data.find((x) => x.slug === r);
-    if (d) { u = d.univers; fillDomains(); render(); setTimeout(() => open(r), 250); }
+    if (d) { u = d.univers; fillDomains(); render(); const card = [...grid.querySelectorAll(".res")].find(b=>b.dataset.slug===r); if(card){card.focus();card.scrollIntoView({block:"center"});} }
   }
 })();

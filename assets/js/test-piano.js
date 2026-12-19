@@ -269,7 +269,7 @@
     const [exT, exP] = EXO[r.rec];
     const [oN, oP] = OFFRE[r.rec];
     const resume = `Niveau ${r.rec} (${NIV[r.rec]}) · ${pnom} · Savoir ${[1, 2, 3, 4].map((l) => l + ":" + r.sav[l] + "/5").join(" ")} · Pratique ${[1, 2, 3, 4].map((l) => l + ":" + r.pra[l].toFixed(1)).join(" ")} · Oreille ${r.dOk === null ? "non faite" : r.dOk + "/5"} · Objectif : ${A[0].o[ans.A[0]] || "?"} · Sert : ${A[1].o[ans.A[1]] || "?"} · Temps : ${A[2].o[ans.A[2]] || "?"}`;
-    try { localStorage.setItem("tb_test_piano", JSON.stringify({ date: Date.now(), resume })); } catch (x) {}
+    // Aucune réponse au test ni aucun résumé n’est stocké automatiquement.
 
     root.innerHTML = `
       <div class="qz-card qz-res">
@@ -292,7 +292,7 @@
         <p class="k acc">La formation conseillée</p>
         <h3 class="mt-s">JOUER LIBREMENT · ${esc(oN)}</h3>
         <p class="mt-s">${esc(oP)}</p>
-        <p class="small mt-s">La formation ouvre bientôt. Inscris-toi sur la liste d'attente pour être prévenu de l'ouverture et des modalités de lancement.</p>
+        <p class="small mt-s">Le résultat et les exercices sont libres d'accès. Si tu le souhaites, inscris-toi à la liste d'attente pour connaître les modalités lorsque la formation sera disponible.</p>
         <form class="form mt-s" novalidate>
           <div class="field"><label for="t-prenom">Prénom</label><input class="inp" id="t-prenom" name="prenom" autocomplete="given-name" required maxlength="60"></div>
           <div class="field"><label for="t-email">E-mail</label><input class="inp" id="t-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
@@ -302,7 +302,7 @@
           <label class="cb"><input type="checkbox" name="consent_tel"><span>J'accepte d'être contacté par téléphone ou WhatsApp.</span></label>
           <p class="err" role="alert" aria-live="polite"></p>
           <button class="btn btn-ink btn-wide" type="submit">Rejoindre la liste d'attente <span class="ar" aria-hidden="true">→</span></button>
-          <p class="small">Ton résultat détaillé reste sur cet appareil. La demande de liste d'attente ne transmet pas tes réponses au CRM. <a href="../../confidentialite/">Confidentialité</a></p>
+          <p class="small">Ton résultat détaillé reste dans cette page. La demande de liste d'attente ne transmet pas tes réponses au CRM. <a href="../../confidentialite/">Confidentialité</a></p>
         </form>
       </div>
       <div class="qz-end">
@@ -327,6 +327,7 @@
         site: fd.get("site") || "", consent_email: fd.get("consent_email") === "on", consent_tel: fd.get("consent_tel") === "on",
         ressource: "attente-piano", source: "test-piano", message: "",
       };
+      if (!body.consent_tel) body.telephone = "";
       if (!body.prenom) { err.textContent = "Ton prénom est manquant."; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) { err.textContent = "Vérifie ton adresse e-mail."; return; }
       if (body.telephone && body.telephone.replace(/[^\d]/g, "").length < 9) { err.textContent = "Vérifie ton numéro de téléphone ou laisse le champ vide."; return; }
@@ -336,7 +337,7 @@
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.error || "Envoi impossible. Réessaie dans un instant.");
         try { localStorage.setItem("tb_id", JSON.stringify({ prenom: body.prenom, email: body.email })); } catch (x) {}
-        f.outerHTML = `<p class="qz-ok">C'est noté, ${esc(body.prenom)}. Tu es sur la liste d'attente ; ton résultat détaillé reste sur cet appareil.</p>`;
+        f.outerHTML = `<p class="qz-ok">C'est noté, ${esc(body.prenom)}. Tu es sur la liste d'attente ; ton résultat détaillé reste dans cette page.</p>`;
       } catch (x) { err.textContent = x.message; }
       finally { if (btn.isConnected) { btn.disabled = false; btn.firstChild.textContent = "Rejoindre la liste d'attente "; } }
     });
