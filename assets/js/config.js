@@ -37,7 +37,7 @@ window.TB = {
     fonder:     { nom: "Fonder · TEMPLE Autonomie", univers: "coaching", prix: 297, statut: "preparation", stripe: "" },
     construire: { nom: "Construire", univers: "coaching", prix: null, statut: "preparation", stripe: "" },
     forger:     { nom: "Forger", univers: "coaching", prix: null, statut: "preparation", stripe: "" },
-    coaching:   { nom: "Coaching TEMPLE personnalisé · 12 semaines", univers: "coaching", prix: 1600, statut: "preparation", stripe: "", note: "accompagnement humain premium, sur candidature" },
+    coaching:   { nom: "Coaching TEMPLE personnalisé · 12 semaines", univers: "coaching", prix: 1200, statut: "preparation", stripe: "", note: "accompagnement humain premium, sur candidature · tarif futur de 1 600 € non affiché" },
 
     /* JOUER LIBREMENT · piano et louange */
     piano1:     { nom: "Fondations", univers: "piano", prix: 79,   statut: "preparation", stripe: "" },

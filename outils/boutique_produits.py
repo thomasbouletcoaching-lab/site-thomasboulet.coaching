@@ -135,7 +135,7 @@ add(id="fraternite-ecclesia", dom="foi", type="Accompagnement", titre="La Frater
     resultat="Un rythme, des frères, et la Parole au centre chaque mois.",
     faq=[("Je peux arrêter quand je veux ?", "Oui, la résiliation se fait en un clic."), ("Existe-t-il une formule annuelle ?", "Oui : 490 € par an.")],
     ensuite="formation-ecclesia")
-add(id="coaching-12-semaines", dom="corps", type="Accompagnement", titre="Coaching 12 semaines · Méthode TEMPLE", prix="1 600 € TTC · sur candidature", gratuit=False, statut="dispo",
+add(id="coaching-12-semaines", dom="corps", type="Accompagnement", titre="Coaching 12 semaines · Méthode TEMPLE", prix="1 200 € TTC · sur candidature", gratuit=False, statut="dispo",
     action=("page", "../../coaching/#offre"), vedette=True,
     promesse="En 12 semaines : plus fort, plus sec et plus discipliné, sans régime, en 3 séances par semaine. Le corps d'abord, l'homme avec.",
     pour="Les hommes qui ont déjà essayé et abandonné, et qui veulent un plan qui tient dans leur vraie vie.",

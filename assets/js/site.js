@@ -37,6 +37,7 @@
     const p = P[id]; if (!p) return null;
     if (p.prix === 0) return "Gratuit";
     if (p.prix == null) return "Tarif à confirmer";
+    if (p.statut !== "vente") return "Tarif communiqué à l'ouverture";
     return eur(p.prix) + " TTC";
   };
   $$("[data-prix]").forEach((el) => { const t = prixTxt(el.dataset.prix); if (t) el.textContent = t; });
