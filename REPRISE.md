@@ -1,4 +1,4 @@
-# Reprise — lots 1 et 2
+# Reprise — lots 1 à 3
 
 Branche refonte/lot1-coaching, base main 69cf162. Aucune publication.
 Pour identifier le dernier point de reprise, utiliser git log -1 sur cette branche.
@@ -19,6 +19,14 @@ Branche refonte/lot2-piano issue du lot 1 GitHub 567fb5c. Aucun déploiement.
 - Test autonome sur /piano/test/ et redirection depuis /piano/piano/test/. Liens corrigés sur la fiche et la page d’appel Piano.
 - Chromium local à 320, 375, 390, 768 et 1440 px, clavier, transposition, quiz, FAQ et accès au test. À 390 px, signal audio mesuré et parcours des 47 étapes jusqu’au résultat avec réponses fictives. Aucun formulaire transmis. Reste à écouter sur appareil physique et à vérifier la liste d’attente en environnement de test.
 
+## Lot 3 terminé
+
+Branche refonte/lot3-ecclesia issue de refonte/lot2-piano (GitHub b9026e3). Aucun déploiement.
+- Accueil Ecclésia sur le socle .ds, ton or et brun, exercice en trois étapes sur Jacques 1.19–27, indices et réponses commentées sans envoi ni sauvegarde, cinq domaines, trois parcours et neuf FAQ.
+- Guide en cinq étapes avec lien de retour corrigé. Ressource Rencontrer Jésus adaptée de /jesus/ sous ecclesia/ressources avec styles communs aux deux lectures. Conserver les deux versions synchronisées si le texte change.
+- Tests locaux Chromium aux largeurs 320, 375, 390, 768, 1440 sur les trois pages. Notes entre étapes, effacement confirmé, accordéons, accès et retour du guide, liens locaux de l’accueil. Mobile émulé, aucun appareil physique.
+- Avant publication, valider la formulation personnelle de Thomas et faire relire les contenus par un responsable pastoral.
+
 ## Suite
 
-Lot 3 après accord, Ecclésia uniquement. Partir de refonte/lot2-piano et vérifier main. Appliquer le socle .ds avec thème or, exercice privé sur Jacques 1.19–27, accès libre à l’Évangile, trois niveaux et FAQ. Garder la refonte des appels pour le lot dédié. Avant publication, valider textes, tarifs, Safari iPhone et pages légales.
+Lot 4 après accord, pages d’appel propres aux trois univers depuis refonte/lot3-ecclesia. Comparer à main avant travail. Vérifier les liens Calendly sans réserver. Conserver hors ligne. Restent les contrôles transversaux, Safari iPhone, tarifs et mentions légales.
