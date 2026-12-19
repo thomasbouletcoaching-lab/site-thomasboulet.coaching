@@ -22,7 +22,7 @@
 <link rel="preload" href="../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css?v=34">
-<link rel="stylesheet" href="../assets/css/experience.css"></head>
+<link rel="stylesheet" href="../assets/css/experience.css"><link rel="stylesheet" href="../assets/css/premium.css?v=3"></head>
 <body data-page="boutique">
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="nav"><div class="wrap">
@@ -75,7 +75,7 @@
 <script src="../assets/js/config.js?v=1"></script>
 <script src="../assets/js/site.js?v=1"></script>
 <script>(function(){var cs=document.querySelectorAll(".chip"),ps=document.querySelectorAll("#shop .pcard"),n=document.querySelector(".bcount");
-function f(v){var c=0;cs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===v)});ps.forEach(function(p){var ok=v==="tout"||(v==="gratuit"?p.dataset.free==="1":p.dataset.dom===v);p.hidden=!ok;if(ok)c++});n.textContent=c+" ressource"+(c>1?"s":"")}
+function f(v){var c=0;cs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===v)});ps.forEach(function(p){var ok=v==="tout"||(v==="gratuit"?p.dataset.free==="1":p.dataset.dom===v);p.hidden=!ok;if(ok)c++});if(n)n.textContent=c+" ressource"+(c>1?"s":"")}
 cs.forEach(function(b){b.addEventListener("click",function(){f(b.dataset.f);history.replaceState(null,"",b.dataset.f==="tout"?location.pathname:"?d="+b.dataset.f)})});
 var d=new URLSearchParams(location.search).get("d");if(d){var el=document.querySelector(".shop-all");if(el)el.open=true}f(d&&document.querySelector('.chip[data-f="'+d+'"]')?d:"tout")})();</script>
 </body>
