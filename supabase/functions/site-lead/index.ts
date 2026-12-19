@@ -123,10 +123,13 @@ Deno.serve(async (req) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ error: "Ton adresse e-mail ne semble pas valide." }, 400, origin);
   const { data: item } = await db.from("site_catalogue").select("univers,domaine,titre,offre,lien").eq("slug", slug).eq("actif", true).maybeSingle<Item>();
   if (!item) return json({ error: "Ressource inconnue." }, 400, origin);
-  // Le téléphone est facultatif. S'il est fourni, on le valide ; il n'est utilisé
+  // Le téléphone est validé s'il est fourni ; il n'est utilisé
   // que si la personne a explicitement accepté un contact téléphonique.
   const telephone = telRaw ? phoneE164(telRaw) : null;
   if (telRaw && !telephone) return json({ error: "Ton numéro de téléphone ne semble pas valide." }, 400, origin);
+  // Formulaires de collecte (contact, listes d'attente) : téléphone obligatoire. Les ressources gratuites restent en accès direct.
+  const collecte = slug === "contact" || slug.startsWith("attente-");
+  if (collecte && !telephone) return json({ error: "Ton numéro de téléphone est requis pour cette demande." }, 400, origin);
   // Les variantes de profil TEMPLE servent uniquement à choisir la ressource à livrer.
   // Elles ne doivent pas devenir des données de profil dans le CRM.
   const resourceSlug = slug.startsWith("diag-temple-") ? "diag-temple" : slug;

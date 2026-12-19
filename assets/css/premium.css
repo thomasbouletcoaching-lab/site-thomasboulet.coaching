@@ -1,0 +1,37 @@
+/* Couche premium : tokens, boutons, cartes, focus, progression de lecture.
+   S'ajoute après site.css sur les pages de vente. Réduit les animations si demandé. */
+:root {
+  --pm-radius-lg: 24px;
+  --pm-radius: 16px;
+  --pm-shadow-soft: 0 1px 2px rgba(30,24,18,.06), 0 12px 32px rgba(30,24,18,.08);
+  --pm-shadow-lift: 0 2px 4px rgba(30,24,18,.06), 0 20px 48px rgba(30,24,18,.14);
+  --pm-ease: cubic-bezier(.2,.7,.2,1);
+}
+
+/* Focus clavier visible partout */
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 8px; }
+
+/* Boutons */
+.btn { transition: transform .2s var(--pm-ease), box-shadow .2s var(--pm-ease), background-color .2s; letter-spacing: .005em; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(.99); }
+.btn-acc { box-shadow: 0 10px 24px rgba(201,100,40,.28); }
+.btn-acc:hover { box-shadow: 0 14px 30px rgba(201,100,40,.34); }
+.btn-wide { width: 100%; justify-content: center; }
+
+/* Cartes et offres */
+.offer, .card { border-radius: var(--pm-radius-lg); box-shadow: var(--pm-shadow-soft); transition: transform .3s var(--pm-ease), box-shadow .3s var(--pm-ease); }
+@media (hover: hover) { .offer:hover, .card:hover { transform: translateY(-3px); box-shadow: var(--pm-shadow-lift); } }
+.offer.main { box-shadow: var(--pm-shadow-lift); }
+
+/* Badges de statut */
+.badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 10px; font-size: .75rem; font-weight: 600; letter-spacing: .02em; }
+
+/* Barre de progression de lecture (pages longues) */
+.read-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; background: transparent; }
+.read-progress > span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--rp, 0)); background: var(--sim, #C96428); transition: transform .12s linear; }
+
+/* Mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}

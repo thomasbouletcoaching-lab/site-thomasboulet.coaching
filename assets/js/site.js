@@ -135,3 +135,19 @@
   /* Pré-remplit prénom et e-mail pour un visiteur qui revient */
   try { const id = JSON.parse(localStorage.getItem("tb_id") || "null"); if (id) { $("#f-prenom").value = id.prenom || ""; $("#f-email").value = id.email || ""; } } catch (x) {}
 })();
+
+/* Barre de progression de lecture : suit le défilement réel (pages qui contiennent .read-progress). */
+(function () {
+  const bar = document.querySelector(".read-progress");
+  if (!bar) return;
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.setProperty("--rp", p.toFixed(4));
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
