@@ -69,14 +69,23 @@
 
   window.TBopen = (item) => {
     current = item; opener = document.activeElement;
+    // Lecture immédiate indépendante du formulaire. Un lien externe utilise HTTPS.
+    const direct = modal.querySelector('.direct-resource') || document.createElement('a');
+    direct.className='btn btn-line btn-wide mt-s direct-resource';
+    direct.textContent='Lire sans inscription';
+    direct.target='_blank'; direct.rel='noopener noreferrer';
+    if (!direct.isConnected) form.before(direct);
+    let valid='';
+    try {const url=new URL(item.lien||'',location.href); if(item.lien && (url.origin===location.origin || url.protocol==='https:'))valid=url.href;}catch{}
+    direct.hidden=!valid;if(valid)direct.href=valid;else direct.removeAttribute('href');
     $(".m-k", modal).textContent = item.kicker || "Gratuit";
     $(".m-t", modal).textContent = item.titre;
-    $(".m-p", modal).textContent = item.texte || "Indique ton prénom et ton e-mail. Tu y as accès tout de suite, et je te l'envoie aussi par e-mail.";
+    $(".m-p", modal).textContent = item.texte || "Tu peux lire la ressource sans inscription. Le formulaire de suivi est facultatif.";
     btn.firstChild.textContent = item.bouton || "Recevoir maintenant ";
     $(".msg-f", modal).hidden = item.slug !== "contact";
     form.hidden = false; okBox.hidden = true; err.textContent = "";
     modal.classList.add("open"); document.body.classList.add("lock");
-    setTimeout(() => $("#f-prenom").focus(), 60);
+    setTimeout(() => (direct.hidden ? $("#f-prenom") : direct).focus(), 60);
   };
   const close = () => { modal.classList.remove("open"); document.body.classList.remove("lock"); opener && opener.focus && opener.focus(); };
   $$("[data-close]", modal).forEach((b) => b.addEventListener("click", close));
@@ -98,6 +107,7 @@
       consent_email: fd.get("consent_email") === "on", consent_tel: fd.get("consent_tel") === "on",
       ressource: current.slug, source: source(),
     };
+    if (!body.consent_tel) body.telephone = "";
     if (!body.prenom) { err.textContent = "Ton prénom est manquant."; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) { err.textContent = "Vérifie ton adresse e-mail."; return; }
     if (body.telephone && body.telephone.replace(/[^\d]/g, "").length < 9) { err.textContent = "Vérifie ton numéro de téléphone ou laisse le champ vide."; return; }
@@ -113,7 +123,7 @@
       if (win && lien) { win.location.href = lien; } else if (win) { win.close(); }
       form.hidden = true; okBox.hidden = false;
       $(".ok-t", okBox).textContent = lien ? "C'est prêt, " + body.prenom + "." : "C'est noté, " + body.prenom + ".";
-      $(".ok-p", okBox).textContent = lien ? "Ta ressource s'ouvre dans un nouvel onglet. Je te l'ai aussi envoyée par e-mail." : (current.slug === "contact" ? "Ton message est bien arrivé. Je te réponds vite." : "Tu seras parmi les premiers prévenus.");
+      $(".ok-p", okBox).textContent = lien ? "Ta demande a été enregistrée. Tu peux aussi ouvrir la ressource ici." : (current.slug === "contact" ? "Ton message est bien arrivé. Je te réponds vite." : "Ta demande a été enregistrée.");
       const a = $(".ok-a", okBox); a.hidden = !lien; if (lien) a.href = lien;
       try { localStorage.setItem("tb_id", JSON.stringify({ prenom: body.prenom, email: body.email })); } catch (x) {}
     } catch (x) {
