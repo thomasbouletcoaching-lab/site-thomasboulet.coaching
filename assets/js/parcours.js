@@ -14,7 +14,7 @@
   var CONF = {
     coaching: {
       porte: "Coaching (corps, force, alimentation)",
-      offre: "Le Coaching TEMPLE", prix: 597, prixTxt: "597 € pour 12 semaines",
+      offre: "Le Coaching TEMPLE", prix: null, prixTxt: "Tarif communiqué à l'ouverture",
       situations: [
         ["Le lundi, tu te promets que cette fois, c'est la bonne. Trois semaines plus tard, tu as lâché.", "la parole que tu ne tiens plus envers toi-même", "Tenir ce que je me promets"],
         ["Tu évites les miroirs, les photos, la plage. Tu rentres le ventre sans même y penser.", "ton regard sur toi", "Me regarder sans honte, même torse nu"],

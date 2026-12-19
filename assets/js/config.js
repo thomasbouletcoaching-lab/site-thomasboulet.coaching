@@ -18,16 +18,16 @@ window.TB = {
   offres: {
     coaching: {
       nom: "Coaching 12 semaines · Méthode TEMPLE",
-      statut: "ferme",
-      prix: 597,                        // 3 mois, soit 3 × 199 €
+      statut: "bientot",
+      prix: null,
       prixFondateur: null,
       finFondateur: "",                 // pas de tarif fondateur
-      versements: 3,
+      versements: null,
       // Liens de paiement Stripe (compte « Thomas Boulet Transformation », mode réel), envoyés après l'appel
-      stripe1x: "",       // 547 € en une fois
-      stripe2x: "",       // 2 × 299 €
-      stripe3x: "",       // 3 × 199 €
-      stripe4x: "",       // 150 € d'acompte puis 3 × 149 €
+      stripe1x: "",
+      stripe2x: "",
+      stripe3x: "",
+      stripe4x: "",
       stripe1xNormal: "",
       stripe4xNormal: ""
     },
