@@ -24,6 +24,38 @@ h2 { font-size: clamp(1.8rem, 4.6vw, 3rem); }
 p.lead, .lead { color: var(--pm-ink-2); font-size: clamp(1.02rem, 1.6vw, 1.18rem); line-height: 1.6; text-wrap: pretty; }
 .k { font-family: var(--sans); font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 
+
+/* ===== Boutons : un seul système, décliné par univers ===== */
+.u-corps { --u: #E66A28; --u-ink: #1B1915; --u-glow: rgba(230,106,40,.42); }
+.u-jouer { --u: #2A5594; --u-ink: #FFFFFF; --u-glow: rgba(42,85,148,.40); }
+.u-foi   { --u: #E3B94E; --u-ink: #1B1915; --u-glow: rgba(227,185,78,.42); }
+.btn:not(.nav-cta) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 0 26px; border-radius: 999px; border: 1.5px solid transparent;
+  font-family: var(--sans); font-size: 1rem; font-weight: 650; line-height: 1.1; letter-spacing: .005em;
+  text-decoration: none; cursor: pointer; white-space: normal; text-align: center;
+  transition: transform .25s var(--pm-ease), box-shadow .25s var(--pm-ease), background-color .25s, color .25s, border-color .25s;
+}
+.btn-lg { min-height: 62px; padding: 0 32px; font-size: 1.05rem; }
+.btn-acc {
+  background: var(--u, #E66A28); color: var(--u-ink, #1B1915); border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 14px 30px -10px var(--u-glow, rgba(230,106,40,.42));
+}
+.btn-acc:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 20px 36px -12px var(--u-glow, rgba(230,106,40,.42)); }
+.btn-line { background: transparent; color: var(--pm-ink); border-color: currentColor; }
+.btn-line:hover { background: rgba(27,25,21,.06); transform: translateY(-1px); }
+.btn-ink { background: var(--pm-ink); color: #fff; }
+.btn-ink:hover { transform: translateY(-1px); background: #2B2722; }
+.btn:active { transform: translateY(0) scale(.985); }
+.btn .ar { display: inline-block; transition: transform .25s var(--pm-ease); }
+.btn:hover .ar { transform: translateX(4px); }
+.btn-wide { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+/* Lien texte secondaire (remplace les liens soulignés nus) */
+.tlink { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--pm-ink); text-decoration: none; padding: 8px 0; border-bottom: 1.5px solid currentColor; border-bottom-color: color-mix(in srgb, currentColor 35%, transparent); }
+.tlink:hover { border-bottom-color: currentColor; }
+@media (prefers-reduced-motion: reduce) { .btn, .btn .ar { transition: none; } }
+
 /* Focus clavier visible partout */
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 8px; }
 
@@ -51,3 +83,17 @@ p.lead, .lead { color: var(--pm-ink-2); font-size: clamp(1.02rem, 1.6vw, 1.18rem
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
+
+/* ===== Unification : CTA hérités (xcta) et bouton de navigation ===== */
+.xcta.xcta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 0 26px; margin: 12px 0; border: 0; border-radius: 999px;
+  background: var(--u, var(--accent)); color: var(--u-ink, #1B1915) !important;
+  font-family: var(--sans); font-size: 1rem; font-weight: 650; letter-spacing: .005em; line-height: 1.15;
+  text-decoration: none; text-align: center; max-width: 100%; overflow-wrap: break-word; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 14px 30px -10px var(--u-glow, rgba(230,106,40,.42));
+  transition: transform .25s var(--pm-ease), box-shadow .25s var(--pm-ease);
+}
+.xcta.xcta:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 20px 36px -12px var(--u-glow, rgba(230,106,40,.42)); }
+.xcta.xcta:active { transform: translateY(0) scale(.985); }
+.btn.nav-cta { min-height: 42px; padding: 0 18px; font-size: .9rem; white-space: nowrap; width: auto; }
