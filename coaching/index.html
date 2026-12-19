@@ -22,25 +22,8 @@
 <link rel="preload" href="../assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="../assets/css/site.css?v=33">
 <link rel="stylesheet" href="../assets/css/simulateur.css?v=1">
-<style>
-.academy-hero{background:linear-gradient(135deg,#101827,#172b4d 62%,#245fe8);color:#fff;padding:clamp(34px,7vw,86px) 0}
-.academy-hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
-.academy-hero h1{font-size:clamp(2.8rem,6vw,5.4rem);line-height:.98;color:#fff;letter-spacing:-.06em}
-.academy-hero p{color:#d7e1f3;max-width:54ch}
-.academy-hero img{width:100%;height:520px;object-fit:cover;border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
-.academy-hero .academy-k{color:#a9c7ff;font-weight:800;letter-spacing:.15em}
-.academy-action{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:15px 24px;background:#ff8b4d;color:#101827!important;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 14px 28px rgba(0,0,0,.2)}
-.academy-path{padding:64px 0;background:#f7f8fc;color:#111827}
-.academy-path h2{font-size:clamp(2.2rem,4.6vw,4rem);letter-spacing:-.05em}
-.academy-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.academy-tile{background:white;border:1px solid #e4e8f0;border-radius:22px;padding:24px;box-shadow:0 14px 40px rgba(22,39,73,.07)}
-.academy-tile strong{display:block;font-size:1.3rem}.academy-tile small{color:#526174}
-.academy-demo{background:#111827;color:white;padding:26px;border-radius:22px;margin-top:28px;box-shadow:0 18px 40px rgba(17,24,39,.2)}
-.academy-demo h3{color:white}
-.academy-demo .academy-tile{background:#1d293b;color:white;border-color:#36445a}
-.academy-action:focus-visible{outline:3px solid white;outline-offset:3px}
-@media(max-width:760px){.academy-hero .wrap{grid-template-columns:1fr}.academy-hero .wrap>img{height:300px;order:-1}.academy-hero h1{font-size:clamp(2.8rem,13vw,4.2rem)}.academy-tiles{grid-template-columns:1fr}}
-</style></head>
+<link rel="stylesheet" href="../assets/css/vente.css?v=1">
+</head>
 <body data-page="coaching" data-u="coaching">
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="nav"><div class="wrap">
@@ -50,8 +33,15 @@
   <button class="burger" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
 </div></header>
 <nav class="drawer" id="drawer" aria-label="Menu mobile"><a href="../">Accueil</a><a href="../ecclesia/">Ecclesia</a><a href="../coaching/">Coaching</a><a href="../piano/">Piano</a><a href="../diagnostic/">Diagnostics</a><a href="../ressources/">Ressources</a><a href="../boutique/">Boutique</a><a class="btn btn-ink" href="../ressources/">Ressources gratuites</a></nav>
-<main id="contenu"><div style="background:#245fe8;color:#fff;text-align:center;padding:12px 18px;font:700 13px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase">CORPS SOLIDE · 12 semaines pour construire une pratique durable</div>
-<section class="academy-hero"><div class="wrap"><div><p class="academy-k">CORPS SOLIDE</p><h1>Plus fort. Plus solide. Plus constant.</h1><p>Tu n’as pas besoin d’une semaine parfaite. Tu as besoin d’un plan que tu comprends, d’un minimum utile pour les semaines chargées et de repères pour ajuster ce que tu fais.</p><a class="academy-action" href="../diagnostic/corps/">Faire mon diagnostic</a><p><small>Académie en préparation · aucun achat ouvert</small></p></div><img class="" src="../assets/img/coaching-developpe-640.webp" srcset="../assets/img/coaching-developpe-640.webp 640w, ../assets/img/coaching-developpe-1100.webp 1100w" sizes="100vw" width="640" height="1111" alt="Thomas guide un client au développé couché à Basic-Fit" fetchpriority="high" style="object-position:40% 35%"></div></section>
+<main id="contenu">
+<section class="pitch">
+<p class="eyebrow">Corps solide · Coaching TEMPLE</p>
+<h1>Deviens plus fort avec <span>3 séances par semaine</span></h1>
+<p class="intro">Sur 12 semaines, je t’aide à choisir tes charges, à suivre tes progrès et à adapter tes séances quand ton emploi du temps déborde.</p>
+<ul><li>Un programme sur mesure</li><li>Un bilan chaque semaine</li><li>Un plan B de 25 minutes</li></ul>
+<a class="sales-btn" href="../diagnostic/corps/">Faire mon bilan gratuit</a>
+<small>Coaching sur candidature · Académie en préparation</small>
+</section>
 <section class="sec" data-vsl="coaching" hidden><div class="wrap" style="max-width:880px"><div class="vsl"><video controls playsinline preload="none" aria-label="Vidéo de présentation"></video></div></div></section>
 <section class="sec" id="ou-tu-en-es"><div class="wrap">
   <div class="head rv"><p class="k acc step-k"><b>1</b> Où tu en es</p><h2>Coche ce qui te ressemble.</h2><p class="lead">Pas de jugement. On part de ta réalité actuelle. Touche chaque phrase qui décrit ta vie aujourd'hui.</p></div>
@@ -201,7 +191,7 @@
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="cta-band rv">
-    <div><h2>Ton appel diagnostic.</h2><p class="mt-s">Je te pose des questions pour comprendre ta situation avant de te proposer une direction. On regarde où tu en es, ce que ça te coûte, et ce que tu veux vraiment. À la fin, je te dis honnêtement si je peux t'aider. Tes réponses au diagnostic arrivent avec ta réservation.</p></div>
+    <div><h2>Ton appel diagnostic.</h2><p class="mt-s">Je te pose des questions pour comprendre ta situation avant de te proposer une direction. On regarde où tu en es, ce que ça te coûte, et ce que tu veux vraiment. À la fin, je te dis honnêtement si je peux t'aider. Tu peux apporter les résultats de ton bilan si tu l’as déjà fait.</p></div>
     <a class="btn btn-bone" href="../appel/">Réserver mon appel <span class="ar">→</span></a>
   </div>
 </div></section>
