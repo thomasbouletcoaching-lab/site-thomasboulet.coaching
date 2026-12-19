@@ -8,7 +8,7 @@
      "vente"       : disponible à la vente (liens de paiement à ajouter ici, seulement quand
                      le produit est complet et les conditions de vente validées)
 
-   prix : montant TTC en euros, null = « Tarif à confirmer », 0 = gratuit.
+   prix : prix total en euros, null = « Tarif à confirmer », 0 = gratuit.
    Les anciens liens de paiement ne sont plus dans ce fichier (ils restent dans l'historique git).
    ============================================================ */
 window.TB = {
@@ -41,9 +41,9 @@ window.TB = {
 
     /* JOUER LIBREMENT · piano et louange */
     piano1:     { nom: "Fondations", univers: "piano", prix: 79,   statut: "preparation", stripe: "" },
-    piano2:     { nom: "Servir", univers: "piano", prix: 297, statut: "preparation", stripe: "" },
-    piano3:     { nom: "Enrichir", univers: "piano", prix: null, statut: "preparation", stripe: "" },
-    piano4:     { nom: "Maîtriser", univers: "piano", prix: null, statut: "preparation", stripe: "" },
+    piano2:     { nom: "Accompagnement", univers: "piano", prix: 297, statut: "preparation", stripe: "" },
+    piano3:     { nom: "Oreille", univers: "piano", prix: null, statut: "preparation", stripe: "" },
+    piano4:     { nom: "Enrichissement", univers: "piano", prix: null, statut: "preparation", stripe: "" },
 
     /* UNE FOI QUI SE VIT · formation chrétienne */
     jesus:      { nom: "Rencontrer Jésus", univers: "ecclesia", prix: 0, statut: "preparation", stripe: "", note: "gratuit, sans inscription commerciale obligatoire" },
