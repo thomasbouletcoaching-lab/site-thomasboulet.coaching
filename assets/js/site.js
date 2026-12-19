@@ -64,7 +64,7 @@
   const form = $("form", modal), okBox = $(".ok", modal), err = $(".err", modal), btn = $("button[type=submit]", modal);
   // Une ressource gratuite ne doit pas être conditionnée à la collecte du téléphone.
   const telInput = form.elements.telephone;
-  if (telInput) { telInput.required = false; const label = form.querySelector('label[for="f-tel"]'); if (label) label.textContent = "Téléphone (facultatif)"; }
+  if (telInput) { telInput.required = true; const label = form.querySelector('label[for="f-tel"]'); if (label) label.textContent = "Téléphone (obligatoire)"; }
   let current = null, opener = null;
 
   window.TBopen = (item) => {
@@ -107,10 +107,10 @@
       consent_email: fd.get("consent_email") === "on", consent_tel: fd.get("consent_tel") === "on",
       ressource: current.slug, source: source(),
     };
-    if (!body.consent_tel) body.telephone = "";
+
     if (!body.prenom) { err.textContent = "Ton prénom est manquant."; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) { err.textContent = "Vérifie ton adresse e-mail."; return; }
-    if (body.telephone && body.telephone.replace(/[^\d]/g, "").length < 9) { err.textContent = "Vérifie ton numéro de téléphone ou laisse le champ vide."; return; }
+    if (!body.telephone || body.telephone.replace(/[^\d]/g, "").length < 9) { err.textContent = "Renseigne un numéro de téléphone valide."; return; }
     const hasLink = !!current.lien;
     let win = null;
     if (hasLink) { try { win = window.open("", "_blank"); } catch (x) {} }
