@@ -122,7 +122,10 @@
     b && b.addEventListener("click", () => { s = Math.max(0, s - 1); if (steps[s] === "SON") s = Math.max(0, s - 1); go(); });
     const h = root.querySelector(".qz-q"); h && h.focus({ preventScroll: true });
   }
-  const next = () => setTimeout(() => { s++; go(); }, 160);
+  const next = () => {
+    root.querySelectorAll("button").forEach(button => button.disabled = true);
+    setTimeout(() => { s++; go(); }, 160);
+  };
 
   function intro() {
     root.innerHTML = `<div class="qz-card qz-intro">
@@ -302,12 +305,12 @@
           <label class="cb"><input type="checkbox" name="consent_tel"><span>J'accepte d'être contacté par téléphone ou WhatsApp.</span></label>
           <p class="err" role="alert" aria-live="polite"></p>
           <button class="btn btn-ink btn-wide" type="submit">Rejoindre la liste d'attente <span class="ar" aria-hidden="true">→</span></button>
-          <p class="small">Ton résultat détaillé reste dans cette page. La demande de liste d'attente ne transmet pas tes réponses au CRM. <a href="../../confidentialite/">Confidentialité</a></p>
+          <p class="small">Ton résultat détaillé reste dans cette page. La demande de liste d'attente ne transmet pas tes réponses au CRM. <a href="../confidentialite/">Confidentialité</a></p>
         </form>
       </div>
       <div class="qz-end">
         <button class="btn btn-line" type="button" id="again">Refaire le test</button>
-        <a class="btn btn-line" href="../../">La formation</a>
+        <a class="btn btn-line" href="../">La formation</a>
         <a class="btn btn-ink" href="#" data-lien="instagram.piano">Le compte piano <span class="ar" aria-hidden="true">→</span></a>
       </div>`;
     const ig = root.querySelector('[data-lien="instagram.piano"]'); if (ig && T.instagram) { ig.href = T.instagram.piano; ig.target = "_blank"; ig.rel = "noopener"; }
