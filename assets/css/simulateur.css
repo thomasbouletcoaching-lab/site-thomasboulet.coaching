@@ -1,0 +1,44 @@
+/* Simulateurs interactifs : un seul composant, trois univers (data-sim). */
+.sim { padding: clamp(56px, 8vw, 96px) 0; background: #FBF8F3; }
+.sim-head { max-width: 62ch; margin-bottom: 28px; }
+.sim-head .k { color: var(--sim-ink); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; margin: 0 0 8px; }
+.sim-head h2 { margin: 0 0 10px; }
+.sim-intro { color: #4A4540; margin: 0; }
+
+.sim-body { display: grid; gap: 22px; }
+@media (min-width: 900px) { .sim-body { grid-template-columns: 5fr 6fr; align-items: start; gap: 40px; } }
+
+.sim-inputs { background: #fff; border-radius: 22px; padding: 22px; box-shadow: 0 10px 30px rgba(40,30,20,.07); display: grid; gap: 20px; }
+.sim-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.sim-row label { font-weight: 600; color: #2B2724; font-size: .95rem; }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--sim-ink); white-space: nowrap; font-size: 1.05rem; }
+
+.sim-range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; margin: 0; cursor: pointer; touch-action: pan-y; }
+.sim-range::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--sim) 0 var(--p, 50%), #E6E0D8 var(--p, 50%) 100%); }
+.sim-range::-moz-range-track { height: 6px; border-radius: 6px; background: #E6E0D8; }
+.sim-range::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--sim); }
+.sim-range::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: #fff; border: 3px solid var(--sim); box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.sim-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--sim); }
+.sim-range:focus-visible { outline: 3px solid var(--sim); outline-offset: 4px; border-radius: 8px; }
+
+.sim-results { display: grid; gap: 14px; }
+.sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sim-card { background: var(--sim-bg); border-radius: 20px; padding: 18px 16px; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; animation: simIn .35s ease both; }
+.sim-l { margin: 0; font-size: .82rem; font-weight: 600; color: #4A4540; line-height: 1.3; }
+.sim-n { margin: 6px 0 2px; font-size: clamp(1.5rem, 4.6vw, 2.2rem); font-weight: 800; color: var(--sim-ink); line-height: 1.05; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sim-u { margin: 0; font-size: .75rem; color: #6B645E; }
+.sim-cmp, .sim-note { margin: 0; font-size: .86rem; color: #4A4540; }
+.sim-note { font-style: italic; }
+
+.sim-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.sim-actions .btn { min-height: 44px; }
+
+@keyframes simIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sim-card { animation: none; } }
+
+/* Univers */
+.sim-corps { --sim: #D9691F; --sim-ink: #A8500F; --sim-bg: #FCEBDD; }
+.sim-jouer { --sim: #2A5594; --sim-ink: #1F3F70; --sim-bg: #E3EBF6; }
+.sim-foi   { --sim: #E3B94E; --sim-ink: #7A5B0C; --sim-bg: #FBF1D6; }
+.sim-foi .sim-range::-webkit-slider-thumb { border-color: #B8912E; }
+.sim-foi .sim-range { accent-color: #B8912E; }
