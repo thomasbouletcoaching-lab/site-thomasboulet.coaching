@@ -1,0 +1,83 @@
+/* Système commun aux pages publiques */
+body{--paper:#fff;--paper-2:#f3f5f8;--card:white;--ink:#111623;--ink-2:#475366;--line:#dce1e8;--night:#101522;--light:#ff995f;--tone:#943c13;--glow:#592912;--on:#19120e;--accent:var(--tone);--radius:18px;--lift:0 10px 32px #1015220b}
+body[data-page=piano]{--light:#91c5ff;--tone:#224f95;--glow:#173b75;--on:#091c38}
+body[data-page=ecclesia],body[data-theme=foi]{--light:#f3cb69;--tone:#79540b;--glow:#503519;--night:#191410;--on:#261b09}
+body[data-page=accueil],body[data-page=boutique],body[data-page=diagnostic]{--glow:#263859}
+body .nav{background:#fffffff5;border-color:var(--line)}
+.drawer:not(.open){visibility:hidden}
+body .logo,main :is(h1,h2,h3),.sheet h3{font-family:var(--sans);font-weight:700;letter-spacing:-.04em;line-height:1.1;overflow-wrap:anywhere}
+main h2{font-size:clamp(30px,4vw,48px)}
+body :is(.btn,.ah-link,.academy-action,.call-btn,.sales-btn,.sim-actions a,.sim-actions button){
+ display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:12px;max-width:100%;min-height:52px;padding:15px 23px;border:1px solid transparent;border-radius:14px;font:700 16px/1.3 var(--sans);text-decoration:none;background:var(--light);color:var(--on)!important;box-shadow:0 6px 20px color-mix(in srgb,var(--light) 17%,transparent);transition:transform .18s}
+body .nav .nav-cta{display:none}
+@media(min-width:1050px){body .nav .nav-cta{display:inline-flex;min-height:42px;padding:10px 16px}}
+body :is(.btn-ink,.btn-line,.ah-card .ah-link){background:var(--night);color:white!important;box-shadow:none}
+body :is(.btn,.ah-link,.sales-btn,.sim-actions a):hover{transform:translateY(-2px)}
+body :focus-visible{outline:3px solid #3972eb;outline-offset:4px;box-shadow:0 0 0 4px white}
+main .pitch,main .bhero{background:radial-gradient(ellipse at 50% 110%,var(--glow),transparent 72%),var(--night);color:white;text-align:center;padding:clamp(42px,6vw,82px) 20px}
+.pitch .eyebrow,.bhero .k{color:var(--light);font:700 12px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+main .pitch h1,main .bhero h1{font:700 clamp(36px,5.6vw,76px)/1.04 var(--sans);letter-spacing:-.055em;max-width:21ch;margin:18px auto;color:white;text-transform:none;text-wrap:balance}
+.pitch h1 span,.bhero h1 span{color:var(--light);display:block}
+.pitch .intro,main .bhero p.lead{max-width:52ch;margin:20px auto;color:#e3e7ed;font-size:clamp(17px,1.6vw,21px);line-height:1.52}
+.bhero .pcharte{margin:12px auto;color:#cdd4e0}
+.pitch ul{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 24px;list-style:none;margin:22px auto;font-weight:600}
+.pitch li:before{content:'✓';color:var(--light);margin-right:8px}
+.pitch small{display:block;color:#dce2ed;margin-top:12px;font-size:14px}
+.pitch .sales-btn:after{content:'→';font-size:20px}
+main :is(.ah-card,.call-card,.academy-tile,.tp,.parc,.sit,.card,.sim,.offer,.qz-card){border-radius:var(--radius);box-shadow:var(--lift)}
+.ah-grid,.academy-tiles,.call-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px;margin-top:26px}
+.ah-wrap,.call-main .wrap,.academy-path .wrap{max-width:1140px;margin:auto;padding:0 22px}
+.ah-wrap,.call-main,.academy-path{padding-block:clamp(40px,6vw,76px)}
+.ah-soft,.academy-path,.call-main{background:var(--paper-2)}
+.ah-card,.academy-tile,.call-card{display:flex;flex-direction:column;gap:12px;padding:24px;background:white;border:1px solid var(--line)}
+.ah-label,.ah-step,.ah-k,.call-number,.academy-tile small{font:700 14px/1.4 var(--sans);color:var(--accent);letter-spacing:.035em}
+.ah-card .ah-link{margin-top:auto}
+.ah-card a:last-child{text-align:center;padding:9px}
+.ah-card h3,.academy-tile strong,.call-card h3{font:700 24px/1.15 var(--sans);letter-spacing:-.035em}
+.ah-section-intro,.ah-foot,.call-intro{text-align:center;max-width:760px;margin:auto}
+:is(.ah-section-intro,.ah-foot,.call-intro) h2{margin:12px auto 18px}
+.ah-foot a{margin:14px 8px}
+.ah-card p,.call-card p,.academy-tile p,.call-faq details p{color:var(--ink-2)}
+.academy-demo,.call-band{background:var(--night);color:white;padding:clamp(22px,4vw,42px);border-radius:22px;margin-top:28px}
+.academy-demo .academy-tile{color:var(--ink)}
+.call-band{text-align:center}.call-band p{margin:16px auto;max-width:55ch}
+.call-trust{max-width:66ch;margin:26px auto 0}.call-trust strong{display:block}
+.call-faq{max-width:780px}.call-faq details,.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.call-faq summary{font-weight:700;padding:18px 0;cursor:pointer}
+.call-faq details p{padding-bottom:18px}
+main .sim-range{min-height:42px;accent-color:var(--tone)}
+main .sim-n{font-family:var(--sans);font-weight:700;letter-spacing:-.04em}
+main .sit.on,main .chip[aria-pressed=true]{border-color:var(--tone)}
+main .chip[aria-pressed=true]{color:white;background:var(--tone)}
+main .sec{padding-block:clamp(44px,6vw,86px)}
+@media(max-width:680px){
+ .pitch ul{display:grid;text-align:left;width:fit-content;font-size:15px}
+ main :is(.sales-btn,.btn,.call-btn,.ah-link){width:100%;margin-inline:0;white-space:normal}
+ .rlist a{flex-wrap:wrap;gap:4px}.rlist small{white-space:normal}
+ .call-card,.academy-tile,.ah-card{padding:20px}
+ .pitch .intro{margin:16px auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body *{transition:none!important;animation:none!important}}
+
+body[data-page=piano] .qz-sec,body[data-theme=foi] .qz-sec{--qc:var(--tone)!important}
+main :is(.qz-h,.qz-q,.qz-tile h3,.pst b){font-family:var(--sans);font-weight:700;letter-spacing:-.025em}
+main .qz-opt{min-height:54px;border-radius:14px}
+main .qz-opt:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+main .pst{border:1px solid var(--line);border-left:4px solid var(--pc);box-shadow:var(--lift)}
+main .pst i{color:var(--ink-2)}
+main .bhero .wrap{padding-inline:0}
+main .rv{opacity:1;transform:none}
+@media(max-width:540px){main .pstart{grid-template-columns:1fr}}
+@media screen{
+ body:has(#bilan){--sans:system-ui,sans-serif;background:var(--paper-2);color:var(--ink)}
+ body:has(#bilan) header{background:white}
+ #bilan fieldset{background:white;border-radius:18px;border:1px solid var(--line)}
+ #bilan label:has(input:checked){background:#ffe5d4;border-color:var(--tone);color:var(--ink)}
+ #bilan input{accent-color:var(--tone)}
+ #bilan button{min-height:52px;border-radius:14px;background:var(--light);color:var(--on);border:0;font:700 16px var(--sans)}
+ #bilan .secondary{background:var(--night);color:white}
+}
+
+.xp .pitch .eyebrow{margin:auto}
+body .xp a.xcta{border-radius:14px;background:var(--light);color:var(--on)!important;font:700 16px/1.3 var(--sans);text-align:center;padding:16px 22px;max-width:100%}
+@media(max-width:680px){body .xp a.xcta{width:100%}}
