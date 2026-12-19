@@ -1,4 +1,4 @@
-# Reprise — lots 1 à 3
+# Reprise — lots 1 à 5
 
 Branche refonte/lot1-coaching, base main 69cf162. Aucune publication.
 Pour identifier le dernier point de reprise, utiliser git log -1 sur cette branche.
@@ -27,6 +27,9 @@ Branche refonte/lot3-ecclesia issue de refonte/lot2-piano (GitHub b9026e3). Aucu
 - Tests locaux Chromium aux largeurs 320, 375, 390, 768, 1440 sur les trois pages. Notes entre étapes, effacement confirmé, accordéons, accès et retour du guide, liens locaux de l’accueil. Mobile émulé, aucun appareil physique.
 - Avant publication, valider la formulation personnelle de Thomas et faire relire les contenus par un responsable pastoral.
 
-## Suite
+## Lots 4 et 5 — branche refonte/lot4-5-final
 
-Lot 4 après accord, pages d’appel propres aux trois univers depuis refonte/lot3-ecclesia. Comparer à main avant travail. Vérifier les liens Calendly sans réserver. Conserver hors ligne. Restent les contrôles transversaux, Safari iPhone, tarifs et mentions légales.
+Base GitHub a5c172e. Pas de publication. Les pages appel et les accueils indiquent 30 minutes selon Calendly (le slug contient encore 15-min). Événement actif, 18 créneaux trouvés du 20 au 26 décembre 2026 lors du contrôle. Aucun rendez-vous pris. Formulaire Calendly partagé, première question de sélection. Aucun changement dans Calendly.
+- Trois pages sans photo avec couleur, contenu et préparation propres à chaque sujet. Bilan TEMPLE vers appel, protection contre les réponses manquantes. Confidentialité en fiches sur mobile.
+- Chromium local 320, 375, 390, 768, 1440 sur 20 pages (accueils, appels, pages légales, bilan, test piano, ressources). Aucun débordement horizontal ou échec HTTP local observé après corrections. Contrôle des liens internes et ancres, FAQ appel, destinations Calendly, scores du bilan. Ni réservation ni paiement ni envoi réel. Pas de test physique.
+- Publication conditionnelle en attente. Obtenir l’adresse professionnelle publiable et les coordonnées du médiateur effectivement choisi pour les trois mentions légales et CGV. Vérifier les CGV par rapport aux offres. Valider texte personnel et contenus bibliques, contrôler Safari iPhone. Avant toute fusion, vérifier les nouvelles modifications sur main, relancer les contrôles, puis contrôler le déploiement. Aucun changement aux paiements ou aux droits.
