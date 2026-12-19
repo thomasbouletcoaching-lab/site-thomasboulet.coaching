@@ -82,8 +82,10 @@ open(P, 'w').write(s)
 clean = re.sub(r'<!--(evo|solo-mus|tabs)-->.*?<!--/\1-->', '', s, flags=re.S)
 
 def chap(cid):
-    i = clean.index(f'<h3 id="{cid}">')
-    i = clean.index('\n', i) + 1
+    # Sous-sections : <h3 id> ou <h4 class="sub" id> selon la page ; la fin reste le prochain <h3> (chapitre).
+    m = re.search(r'<h[34][^>]*\sid="' + re.escape(cid) + r'"[^>]*>', clean)
+    if not m: raise ValueError(f'ancrage introuvable : {cid}')
+    i = clean.index('\n', m.start()) + 1
     j = clean.find('<h3 id=', i)
     k = clean.find('</div></div></section>', i)
     j = k if j == -1 or (k != -1 and k < j) else j

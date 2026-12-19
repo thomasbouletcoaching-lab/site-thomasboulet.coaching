@@ -49,7 +49,8 @@
     if (Q.mode === "bilan") {
       const sum = {}, max = {};
       Q.questions.forEach((q, n) => { sum[q.d] = (sum[q.d] || 0) + (answers[n] || 0); max[q.d] = (max[q.d] || 0) + 3; });
-      const scores = Object.keys(sum).map((d) => ({ d, pct: Math.round((sum[d] / max[d]) * 100) }));
+      // Pas de pourcentage ni de classement pour la foi : l'orientation spirituelle ne se mesure pas (voir diagnostic Ecclésia).
+      const scores = Object.keys(sum).filter((d) => d !== "foi").map((d) => ({ d, pct: Math.round((sum[d] / max[d]) * 100) }));
       const low = scores.slice().sort((a, b) => a.pct - b.pct)[0];
       return { key: low.d, scores, extra: [] };
     }
@@ -96,7 +97,7 @@
           <form class="form mt-s" novalidate>
             <div class="field"><label for="q-prenom">Prénom</label><input class="inp" id="q-prenom" name="prenom" autocomplete="given-name" required maxlength="60"></div>
             <div class="field"><label for="q-email">E-mail</label><input class="inp" id="q-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
-            <div class="field"><label for="q-tel">Téléphone</label><input class="inp" id="q-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="06 12 34 56 78"></div>
+            <div class="field"><label for="q-tel">Téléphone (facultatif)</label><input class="inp" id="q-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="06 12 34 56 78"></div>
             <div class="hp" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></div>
             <label class="cb"><input type="checkbox" name="consent_email"><span>J'accepte de recevoir les e-mails de Thomas : conseils et offres. Désinscription en un clic.</span></label>
             <label class="cb"><input type="checkbox" name="consent_tel"><span>J'accepte d'être contacté par téléphone ou WhatsApp.</span></label>
@@ -136,7 +137,7 @@
       };
       if (!body.prenom) { err.textContent = "Ton prénom est manquant."; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) { err.textContent = "Vérifie ton adresse e-mail."; return; }
-      if (body.telephone.replace(/[^\d]/g, "").length < 9) { err.textContent = "Ajoute ton numéro de téléphone."; return; }
+      if (body.telephone && body.telephone.replace(/[^\d]/g, "").length < 9) { err.textContent = "Vérifie ton numéro de téléphone ou laisse le champ vide."; return; }
       btn.disabled = true; btn.firstChild.textContent = "Envoi… ";
       try {
         const r = await fetch(T.supabaseUrl + "/functions/v1/site-lead", { method: "POST", headers: { "content-type": "application/json", apikey: T.supabaseKey }, body: JSON.stringify(body) });

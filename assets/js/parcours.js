@@ -14,7 +14,7 @@
   var CONF = {
     coaching: {
       porte: "Coaching (corps, force, alimentation)",
-      offre: "Le Coaching TEMPLE", prix: null, prixTxt: "Tarif communiqué à l'ouverture",
+      offre: "Le Coaching TEMPLE", prix: 1200, prixTxt: "1 200 € TTC pour 12 semaines, sur candidature",
       situations: [
         ["Le lundi, tu te promets que cette fois, c'est la bonne. Trois semaines plus tard, tu as lâché.", "la parole que tu ne tiens plus envers toi-même", "Tenir ce que je me promets"],
         ["Tu évites les miroirs, les photos, la plage. Tu rentres le ventre sans même y penser.", "ton regard sur toi", "Me regarder sans honte, même torse nu"],
@@ -45,7 +45,7 @@
     },
     ecclesia: {
       porte: "Ecclesia (foi, liberté, mariage)",
-      offre: "La formation Ecclesia", prix: 790, prixTxt: "790 € au tarif fondateur, accès à vie",
+      offre: "La formation Ecclesia", prix: 297, prixTxt: "297 € TTC (tarif de référence)",
       situations: [
         ["Tu tombes, tu demandes pardon, tu promets. Et tu retombes. Encore.", "ta paix devant Dieu", "Être libre de ce cycle"],
         ["Tu caches quelque chose que personne ne sait. Pas même ceux qui te connaissent le mieux.", "le poids d'une double vie", "Vivre dans la lumière, avec un frère à qui rendre des comptes"],
