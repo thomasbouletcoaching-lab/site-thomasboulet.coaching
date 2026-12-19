@@ -97,3 +97,11 @@ p.lead, .lead { color: var(--pm-ink-2); font-size: clamp(1.02rem, 1.6vw, 1.18rem
 .xcta.xcta:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 20px 36px -12px var(--u-glow, rgba(230,106,40,.42)); }
 .xcta.xcta:active { transform: translateY(0) scale(.985); }
 .btn.nav-cta { min-height: 42px; padding: 0 18px; font-size: .9rem; white-space: nowrap; width: auto; }
+
+/* ===== Bandeaux photo (image de fond, sans texte imposé) ===== */
+.pm-band { position: relative; height: min(78vh, 640px); background-color: #1B1915; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.pm-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(15,15,16,0) 55%, rgba(15,15,16,.55) 100%); }
+.pm-band--temple { background-image: url("../img/temple-atmosphere-1100.webp"); }
+.pm-band--piano  { background-image: url("../img/univers-piano-couverture-1100.webp"); }
+.pm-band--foi    { background-image: url("../img/univers-foi-couverture-1100.webp"); }
+@media (min-width: 900px) { .pm-band { height: 520px; } }
