@@ -35,7 +35,7 @@ button:disabled{opacity:.5}
     <label for="lessons">Leçon</label>
     <select id="lessons"></select>
     <label for="title">Titre</label><input id="title">
-    <label for="content">Contenu élève</label><textarea id="content"></textarea>
+    <div id="fields"></div>
     <button id="save" type="button">Enregistrer le brouillon</button>
     <p class="muted" id="result"></p>
   </div>
@@ -55,23 +55,68 @@ async function enter(){
   $('login-box').hidden=true;$('studio').hidden=false;say('status','Connecté en administrateur.');
   const {data:rows,error:le}=await db.from('academy_lessons').select('id,title,student_content').order('title');
   if(le){say('result','Lecture impossible : '+le.message);return}
-  lessons=rows;$('lessons').replaceChildren(...rows.map(l=>new Option(l.title,l.id)));show();
+  lessons=rows;$('lessons').replaceChildren(...rows.map(l=>new Option(l.id+" · "+l.title,l.id)));show();
 }
-function show(){const l=lessons.find(x=>x.id===$('lessons').value);if(!l)return;$('title').value=l.title??'';$('content').value=JSON.stringify(l.student_content??{},null,2)}
-$('lessons').onchange=show;
-
+const fields={student_text:'Cours',exercises:'Exercices',corrections:'Corrigés',memo:'Fiche mémo',criteria:'Évaluation',remediation:'Pour retravailler la leçon'};
+let dirty=false;
+function current(){return lessons.find(x=>x.id===$('lessons').value)}
+function show(){
+  const l=current();if(!l)return;
+  $('title').value=l.title;
+  $('fields').replaceChildren();
+  for(const [key,label] of Object.entries(fields)){
+    const value=l.student_content[key];
+    const blocks=Array.isArray(value)?value:[value];
+    blocks.forEach((v,i)=>{
+      const area=document.createElement('textarea'), caption=document.createElement('label');
+      area.id=caption.htmlFor=key+'-'+i;
+      area.value=v;area.dataset.key=key;
+      caption.textContent=label+(blocks.length>1?' '+(i+1):'');
+      $('fields').append(caption,area);
+    });
+  }
+  $('lessons').dataset.previous=l.id;
+  dirty=false;say('result','');
+}
+$('studio').oninput=e=>{if(e.target!==$('lessons'))dirty=true};
+$('lessons').onchange=()=>{
+  if(dirty&&!confirm('Abandonner les modifications en cours ?')){
+    $('lessons').value=$('lessons').dataset.previous;return;
+  }
+  show();
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}});
 $('login').onsubmit=async e=>{e.preventDefault();say('status','Connexion…');
   const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pwd').value});
   if(error){say('status','Connexion refusée.');return}
   await enter();};
 
-$('save').onclick=async()=>{$('save').disabled=true;say('result','Enregistrement…');
-  // Écriture soumise aux politiques RLS ; le brouillon ne publie rien.
-  let parsed;try{parsed=JSON.parse($('content').value);if(!parsed||Array.isArray(parsed)||typeof parsed!=='object')throw Error('Objet requis')}catch{ $('save').disabled=false;say('result','JSON invalide.');return }
-  const {data:updated,error}=await db.from('academy_lessons').update({title:$('title').value,student_content:parsed}).eq('id',$('lessons').value).select('id').maybeSingle();
-  $('save').disabled=false;
-  say('result',error?'Échec : '+error.message:updated?'Brouillon enregistré.':'Aucune ligne modifiée.');
-  if(!error&&updated){const l=lessons.find(x=>x.id===$('lessons').value);if(l){l.title=$('title').value;l.student_content=parsed}}};
+function readDraft(original){
+  const next={...original};
+  for(const [key,label] of Object.entries(fields)){
+    const blocks=Array.from($('fields').querySelectorAll('[data-key="'+key+'"]'),area=>area.value);
+    if(!blocks.length||blocks.some(t=>!t.trim()))throw Error(label+' à compléter.');
+    next[key]=Array.isArray(original[key])?blocks:blocks[0];
+  }
+  return next;
+}
+$('save').onclick=async()=>{
+  const l=current(),title=$('title').value.trim();
+  if(!l||!title){say('result','Sélectionne une leçon et renseigne son titre.');return}
+  const controls=$('studio').querySelectorAll('input,textarea,select,button');
+  try{
+    const student_content=readDraft(l.student_content);
+    controls.forEach(c=>c.disabled=true);
+    say('result','Enregistrement…');
+    const {data,error}=await db.from('academy_lessons').update({title,student_content})
+      .eq('id',l.id).eq('published',false).select('id,title,student_content').maybeSingle();
+    if(error||!data||data.id!==l.id)throw Error('Écriture refusée ou leçon déjà publiée.');
+    Object.assign(l,data);
+    $('lessons').selectedOptions[0].textContent=l.id+' · '+data.title;
+    show();say('result','Brouillon enregistré.');
+  }catch(e){say('result',e.message||'Enregistrement impossible.')}
+  finally{controls.forEach(c=>c.disabled=false)}
+};
 
 db.auth.getSession().then(({data})=>{if(data.session)enter()});
 </script>
