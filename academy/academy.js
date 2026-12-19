@@ -1,6 +1,6 @@
 import {mountLessonTool} from './lesson-tools.js';
 import {renderLesson} from './lesson.js';
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import {createClient} from './vendor/supabase-js-2.49.4.esm.js';
 const db=createClient('https://hmlqgnrlqlxxinktkylx.supabase.co','sb_publishable_oge2FEX1WSJe-vaR7WCjCQ_TSb6nVAf');
 const $=id=>document.getElementById(id),u=new URLSearchParams(location.search).get('univers'), universe=['corps','piano','ecclesia'].includes(u)?u:'corps';
 const names={corps:'CORPS SOLIDE',piano:'JOUER LIBREMENT',ecclesia:'UNE FOI QUI SE VIT'};

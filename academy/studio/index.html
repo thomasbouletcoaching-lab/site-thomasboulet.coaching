@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Studio Admin · Academy</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#faf7f2;color:#222;max-width:900px;margin:auto}
+h1{font-size:1.3rem}
+label{display:block;margin:8px 0 4px}
+input,textarea,select{width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid #bbb;border-radius:6px}
+textarea{min-height:200px}
+button{padding:10px 16px;border:0;border-radius:6px;background:#2a5594;color:#fff;font:inherit;cursor:pointer;margin-top:10px}
+button:disabled{opacity:.5}
+.muted{color:#666;font-size:.9rem}
+.card{background:#fff;border:1px solid #e4dccd;border-radius:10px;padding:14px;margin-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Studio Admin</h1>
+<p class="muted" id="status">Connexion requise.</p>
+
+<section id="login-box">
+  <form id="login">
+    <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+    <label for="pwd">Mot de passe</label><input id="pwd" type="password" autocomplete="current-password" required>
+    <button type="submit">Se connecter</button>
+  </form>
+</section>
+
+<section id="studio" hidden>
+  <div class="card">
+    <label for="lessons">Leçon</label>
+    <select id="lessons"></select>
+    <label for="title">Titre</label><input id="title">
+    <label for="content">Contenu élève</label><textarea id="content"></textarea>
+    <button id="save" type="button">Enregistrer le brouillon</button>
+    <p class="muted" id="result"></p>
+  </div>
+</section>
+
+<script type="module">
+import {createClient} from '../vendor/supabase-js-2.49.4.esm.js';
+const db=createClient('https://hmlqgnrlqlxxinktkylx.supabase.co','sb_publishable_oge2FEX1WSJe-vaR7WCjCQ_TSb6nVAf');
+const $=id=>document.getElementById(id);
+const say=(id,t)=>$(id).textContent=t;
+let lessons=[];
+
+async function enter(){
+  // Le rôle est vérifié côté serveur (RPC), jamais à partir du navigateur.
+  const {data,error}=await db.rpc('is_academy_admin');
+  if(error||data!==true){say('status','Accès refusé : ce compte n’est pas administrateur.');await db.auth.signOut();return}
+  $('login-box').hidden=true;$('studio').hidden=false;say('status','Connecté en administrateur.');
+  const {data:rows,error:le}=await db.from('academy_lessons').select('id,title,student_content').order('title');
+  if(le){say('result','Lecture impossible : '+le.message);return}
+  lessons=rows;$('lessons').replaceChildren(...rows.map(l=>new Option(l.title,l.id)));show();
+}
+function show(){const l=lessons.find(x=>x.id===$('lessons').value);if(!l)return;$('title').value=l.title??'';$('content').value=l.student_content??''}
+$('lessons').onchange=show;
+
+$('login').onsubmit=async e=>{e.preventDefault();say('status','Connexion…');
+  const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pwd').value});
+  if(error){say('status','Connexion refusée.');return}
+  await enter();};
+
+$('save').onclick=async()=>{$('save').disabled=true;say('result','Enregistrement…');
+  // Écriture soumise aux politiques RLS ; le brouillon ne publie rien.
+  const {error}=await db.from('academy_lessons').update({title:$('title').value,student_content:$('content').value}).eq('id',$('lessons').value);
+  $('save').disabled=false;
+  say('result',error?'Échec : '+error.message:'Brouillon enregistré.');
+  if(!error){const l=lessons.find(x=>x.id===$('lessons').value);if(l){l.title=$('title').value;l.student_content=$('content').value}}};
+
+db.auth.getSession().then(({data})=>{if(data.session)enter()});
+</script>
+</body>
+</html>
