@@ -8,6 +8,22 @@
   --pm-ease: cubic-bezier(.2,.7,.2,1);
 }
 
+
+/* Système typographique unique : Fraunces pour les titres (éditorial), Instrument Sans pour l'interface.
+   Anton n'est plus utilisée : elle ne s'accorde pas avec le reste de l'identité. */
+:root {
+  --disp: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pm-ink: #1B1915;
+  --pm-ink-2: #5B544A;
+}
+body { font-family: var(--sans); color: var(--pm-ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3, .display { font-family: var(--disp); font-weight: 600; letter-spacing: -.018em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 7.2vw, 4.6rem); }
+h2 { font-size: clamp(1.8rem, 4.6vw, 3rem); }
+p.lead, .lead { color: var(--pm-ink-2); font-size: clamp(1.02rem, 1.6vw, 1.18rem); line-height: 1.6; text-wrap: pretty; }
+.k { font-family: var(--sans); font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
 /* Focus clavier visible partout */
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 8px; }
 
