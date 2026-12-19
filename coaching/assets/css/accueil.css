@@ -1,0 +1,48 @@
+.temple{--accent:#ff782e;--light:#ffad79;--glow:#ff782e24}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:74px;font-size:16px}
+header a{text-decoration:none;font-weight:bold}
+.brand{font:23px Anton,sans-serif;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.brand:before{content:'';width:25px;height:24px;transform:skew(-18deg);background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 9px)}
+header a:last-child{padding:10px 16px;border:1px solid #ff782e88;border-radius:12px}
+.hero{background:linear-gradient(90deg,#0b1019 48%,#0b1019bf 55%,transparent 75%),linear-gradient(0deg,#0b1019,transparent 30%),url(../../../assets/img/coach-curl-1100.webp) right 19%/52% auto no-repeat}
+.hero article{width:57%}
+.hero p{max-width:46ch}
+em,.price{color:var(--accent);font-style:normal}
+small{display:block;color:var(--muted);margin-top:12px;font-size:15px}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend{font-weight:bold;margin-bottom:12px}
+.choice{cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+input{accent-color:var(--accent);cursor:pointer;margin:0}
+input[type=radio]{width:19px;height:19px;flex-shrink:0}
+.choice:has(:checked){background:#ff782e14;border-color:var(--accent)}
+#tip{color:var(--light);margin-bottom:0}
+input[type=range]{width:100%;height:42px}
+button{color:var(--light);background:none;border:none;font:inherit;cursor:pointer;min-height:44px}
+.stats,.steps,.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stats div{border-top:2px solid var(--line);padding:12px 0;color:var(--muted);font-size:16px}
+.stats b,.price{display:block;font:36px Anton,sans-serif;color:var(--light)}
+.steps{grid-template-columns:repeat(3,1fr);margin:28px 0}
+.steps b{font-size:22px}
+.steps em{font:32px Anton,sans-serif;margin-right:10px}
+.steps p{margin-bottom:0}
+.photos{grid-template-columns:1fr 1.65fr}
+figure{margin:0}
+img{width:100%;height:clamp(210px,25vw,340px);object-fit:cover;border-radius:14px;object-position:center 25%}
+figcaption{font-size:15px;color:var(--muted)}
+#offre,.final{background:radial-gradient(ellipse at 75% 110%,#532817,transparent 65%)}
+ol{list-style:none;padding:0}
+li{padding:14px 0;border-bottom:1px solid var(--line)}
+li b{display:block;color:var(--light)}
+#faq{max-width:780px}
+.final{text-align:center}
+.final p{margin:0 auto 24px}
+footer{padding:34px 0;flex-wrap:wrap;font-size:15px}
+@media(max-width:760px){
+ header{height:64px;font-size:14px}.brand{font-size:19px}
+ .ds .hero{padding-block:32px;background:linear-gradient(0deg,#0b1019 32%,#0b1019b8 60%,#0b10194a),linear-gradient(90deg,#0b1019 calc(100% - 179px),transparent),url(../../../assets/img/coach-curl-640.webp) right -60px top -24px/auto 420px no-repeat}
+ .hero article{width:100%}.ds h1{font-size:clamp(38px,9vw,54px);max-width:76%;text-wrap:initial}
+ .hero p:not(.tag){color:white;text-shadow:0 1px 5px black}
+ .steps{grid-template-columns:1fr}.steps em{font-size:24px}
+ .row{font-size:16px}.stats b{font-size:30px}
+}
