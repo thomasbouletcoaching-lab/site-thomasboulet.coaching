@@ -16,6 +16,9 @@ const stripe=new Stripe(key,{httpClient:Stripe.createFetchHttpClient()});
 if(o.status!=="pending")return Response.json({status:o.status});
 const session=o.stripe_session_id?await stripe.checkout.sessions.retrieve(o.stripe_session_id):await stripe.checkout.sessions.create({mode:"payment",line_items:[{price:p.stripe_price_id,quantity:1}],success_url:returnUrl,cancel_url:returnUrl,metadata:{academy_order_id:o.id},client_reference_id:o.id},{idempotencyKey:"academy-test-"+o.id});
 if(session.livemode)return new Response("Forbidden",{status:403});
+if(session.status==="expired")return Response.json({status:"expired",retry_with_new_order:true},{status:409});
+if(session.status==="complete")return Response.json({status:"complete",await_server_confirmation:true});
+if(session.status!=="open"||!session.url)return Response.json({status:"unavailable"},{status:409});
 const {error:ue}=await admin.from("academy_test_orders").update({stripe_session_id:session.id}).eq("id",o.id).eq("user_id",user.id);if(ue)throw ue;
 return Response.json({url:session.url,status:session.status});
 }catch{return new Response("Retry",{status:500})}
