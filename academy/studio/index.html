@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Studio Admin · Academy</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#faf7f2;color:#222;max-width:900px;margin:auto}
+h1{font-size:1.3rem}
+label{display:block;margin:8px 0 4px}
+input,textarea,select{width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid #bbb;border-radius:6px}
+textarea{min-height:200px}
+button{padding:10px 16px;border:0;border-radius:6px;background:#a94318;color:#fff;font:inherit;cursor:pointer;margin-top:10px}
+button:disabled{opacity:.5}
+.muted{color:#666;font-size:.9rem}
+.card{background:#fff;border:1px solid #e4dccd;border-radius:10px;padding:14px;margin-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h1>Studio administrateur · Academy</h1><button id="logout" type="button" hidden>Déconnexion</button></header><a href="../">Retour à l’espace élève</a>
+<p class="muted" id="status">Connexion requise.</p>
+
+<section id="login-box">
+  <form id="login">
+    <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+    <label for="pwd">Mot de passe</label><input id="pwd" type="password" autocomplete="current-password" required>
+    <button type="submit">Se connecter</button><p class="muted">Réservé au compte administrateur autorisé. En cas d’identifiants oubliés, utilise la procédure de récupération de ton compte Supabase ; ne partage jamais ton mot de passe.</p>
+  </form>
+</section>
+
+<section id="studio" hidden>
+  <div class="card"><a href="../">Retour à Academy</a><h2>Leçons</h2>
+    <label for="lessons">Leçon</label>
+    <select id="lessons"></select>
+    <label for="title">Titre</label><input id="title">
+    <div id="fields"></div>
+    <button id="save" type="button">Enregistrer le brouillon</button>
+    <p class="muted" id="result"></p>
+  </div>
+  <div class="card">
+    <h2>Ressources privées</h2>
+    <p>Dépose un PDF associé à un produit en brouillon. Le fichier reste en préparation jusqu’à validation. Seuls les emplacements du catalogue sont acceptés.</p>
+    <label for="resource">Produit et ressource</label><select id="resource"></select>
+    <label for="pdf">Fichier PDF</label><input id="pdf" type="file" accept=".pdf,application/pdf">
+    <button id="deposit" type="button" disabled>Déposer et vérifier le fichier</button>
+    <p id="resource-result" role="status"></p>
+  </div>
+</section>
+
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+const db=createClient('https://hmlqgnrlqlxxinktkylx.supabase.co','sb_publishable_oge2FEX1WSJe-vaR7WCjCQ_TSb6nVAf');
+const $=id=>document.getElementById(id);
+const say=(id,t)=>$(id).textContent=t;
+let lessons=[];
+
+async function enter(){
+  // Le rôle est vérifié côté serveur (RPC), jamais à partir du navigateur.
+  const {data,error}=await db.rpc('is_academy_admin');
+  if(error||data!==true){say('status','Accès refusé : ce compte n’est pas administrateur.');await db.auth.signOut();return}
+  $('login-box').hidden=true;$('studio').hidden=false;$('logout').hidden=false;say('status','Connecté en administrateur.');
+  const {data:rows,error:le}=await db.from('academy_lessons').select('id,title,student_content').eq('published',false).order('title');
+  if(le){say('result','Lecture impossible : '+le.message);return}
+  await loadResources();
+  lessons=rows;$('lessons').replaceChildren(...rows.map(l=>new Option(l.id+" · "+l.title,l.id)));show();
+}
+const fields={student_text:'Cours',exercises:'Exercices',corrections:'Corrigés',memo:'Fiche mémo',criteria:'Évaluation',remediation:'Pour retravailler la leçon'};
+let dirty=false;
+function current(){return lessons.find(x=>x.id===$('lessons').value)}
+function show(){
+  const l=current();if(!l)return;
+  $('title').value=l.title;
+  $('fields').replaceChildren();
+  for(const [key,label] of Object.entries(fields)){
+    const value=l.student_content[key];
+    const blocks=Array.isArray(value)?value:[value];
+    blocks.forEach((v,i)=>{
+      const area=document.createElement('textarea'), caption=document.createElement('label');
+      area.id=caption.htmlFor=key+'-'+i;
+      area.value=v;area.dataset.key=key;
+      caption.textContent=label+(blocks.length>1?' '+(i+1):'');
+      $('fields').append(caption,area);
+    });
+  }
+  $('lessons').dataset.previous=l.id;
+  dirty=false;say('result','');
+}
+$('studio').oninput=e=>{if(e.target===$('title')||e.target.closest('#fields'))dirty=true};
+$('lessons').onchange=()=>{
+  if(dirty&&!confirm('Abandonner les modifications en cours ?')){
+    $('lessons').value=$('lessons').dataset.previous;return;
+  }
+  show();
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}});
+$('login').onsubmit=async e=>{e.preventDefault();say('status','Connexion…');
+  const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pwd').value});
+  if(error){$('pwd').value='';say('status','Connexion refusée. Vérifie tes identifiants.');return}
+  $('pwd').value='';await enter();};
+
+function readDraft(original){
+  const next={...original};
+  for(const [key,label] of Object.entries(fields)){
+    const blocks=Array.from($('fields').querySelectorAll('[data-key="'+key+'"]'),area=>area.value);
+    if(!blocks.length||blocks.some(t=>!t.trim()))throw Error(label+' à compléter.');
+    next[key]=Array.isArray(original[key])?blocks:blocks[0];
+  }
+  return next;
+}
+$('save').onclick=async()=>{
+  const l=current(),title=$('title').value.trim();
+  if(!l||!title){say('result','Sélectionne une leçon et renseigne son titre.');return}
+  const controls=$('studio').querySelectorAll('input,textarea,select,button');
+  try{
+    const student_content=readDraft(l.student_content);
+    controls.forEach(c=>c.disabled=true);
+    say('result','Enregistrement…');
+    const {data,error}=await db.from('academy_lessons').update({title,student_content})
+      .eq('id',l.id).eq('published',false).select('id,title,student_content').maybeSingle();
+    if(error||!data||data.id!==l.id)throw Error('Écriture refusée ou leçon déjà publiée.');
+    Object.assign(l,data);
+    $('lessons').selectedOptions[0].textContent=l.id+' · '+data.title;
+    show();say('result','Brouillon enregistré.');
+  }catch(e){say('result',e.message||'Enregistrement impossible.')}
+  finally{controls.forEach(c=>c.disabled=false)}
+};
+
+
+let resources=[];
+async function loadResources(){
+ const [catalog,products]=await Promise.all([db.from('academy_resources').select('id,product_id,title,object_path,kind,ready').order('title'),db.from('academy_products').select('id,title,published')]);
+ if(catalog.error||products.error){say('resource-result','Catalogue indisponible.');return}
+ const allowed=new Map(products.data.filter(p=>!p.published).map(p=>[p.id,p.title]));
+ resources=catalog.data.filter(r=>!r.ready&&r.kind==='pdf'&&allowed.has(r.product_id));
+ $('resource').replaceChildren(...resources.map(r=>new Option(allowed.get(r.product_id)+' · '+r.title,r.id)));
+ $('deposit').disabled=!resources.length;
+}
+$('deposit').onclick=async()=>{
+ const r=resources.find(r=>r.id===$('resource').value),file=$('pdf').files[0];
+ if(!r||!file){say('resource-result','Choisis une ressource et un PDF.');return}
+ if(file.size>20*1024*1024||file.size<5||await file.slice(0,5).text()!=='%PDF-'){say('resource-result','Choisis un PDF valide de 20 Mo au maximum.');return}
+ const controls=[$('resource'),$('pdf'),$('deposit')];controls.forEach(c=>c.disabled=true);
+ try{
+  say('resource-result','Dépôt privé en cours…');
+  const store=db.storage.from('academy-resources');
+  const {error}=await store.upload(r.object_path,file,{contentType:'application/pdf',upsert:false});
+  if(error)throw Error('Dépôt refusé. Ce fichier existe peut-être déjà ou le produit a changé de statut.');
+  const result=await store.download(r.object_path);
+  if(result.error||!result.data)throw Error('Dépôt effectué, vérification impossible. Contacte le support avant tout nouvel essai.');
+  const digest=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))).map(n=>n.toString(16).padStart(2,'0')).join('');
+  if(await digest(file)!==await digest(result.data))throw Error('Dépôt effectué, contenu à contrôler avant validation.');
+  $('pdf').value='';say('resource-result','PDF déposé et vérifié octet par octet. Statut en préparation conservé.');
+ }catch(e){say('resource-result',e.message||'Opération interrompue.')}
+ finally{controls.forEach(c=>c.disabled=false)}
+};
+
+$('logout').onclick=async()=>{if(dirty&&!confirm('Abandonner les modifications en cours ?'))return;const {error}=await db.auth.signOut({scope:'local'});if(error){say('status','Déconnexion impossible. Réessaie.');return}dirty=false;location.reload()};
+db.auth.getSession().then(({data,error})=>{if(error){say('status','Session indisponible. Connecte-toi de nouveau.');return}if(data.session)return enter()}).catch(()=>say('status','Connexion indisponible. Réessaie.'));
+db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&!session){$('studio').hidden=true;$('logout').hidden=true;$('login-box').hidden=false;lessons=[];resources=[];$('fields').replaceChildren();$('lessons').replaceChildren();$('resource').replaceChildren();$('title').value='';$('pdf').value='';dirty=false;say('status','Connexion requise.')}});
+</script>
+</body>
+</html>
