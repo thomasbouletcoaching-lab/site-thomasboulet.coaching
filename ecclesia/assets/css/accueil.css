@@ -29,6 +29,8 @@ ol{list-style:none;padding:0;counter-reset:number}
 li{counter-increment:number;display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-weight:bold}
 li:before{content:counter(number,decimal-leading-zero);font:26px Anton,sans-serif;color:var(--accent)}
 #mon-parcours,.final{background:radial-gradient(ellipse at bottom,#44301c,transparent 80%)}
+#mon-parcours .split>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:start}
+#mon-parcours img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;min-width:0}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
 .levels span{color:var(--accent);font:32px Anton,sans-serif}
 .levels h3{margin:10px 0;font-size:24px}

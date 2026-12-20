@@ -1,35 +1,40 @@
-# Reprise — lots 1 à 5
+# Registre de reprise
 
-Branche refonte/lot1-coaching, base main 69cf162. Aucune publication.
-Pour identifier le dernier point de reprise, utiliser git log -1 sur cette branche.
+Dernière mise à jour : 20 décembre 2026. Les lots 1 à 5 (refonte/lot1 à lot4-5) sont fusionnés dans main.
+Le détail des gates de lancement (G01–G08) est dans Notion : « CORPS SOLIDE — Audit final et conditions de lancement BOUSSOLE ».
 
-## Lot 1 terminé
+## État vérifié
 
-- Socle opt-in assets/css/fondations.css (.ds), polices locales, boutons, grille, focus, FAQ.
-- Accueil coaching uniquement, thème dans coaching/assets/css/accueil.css, interactions dans coaching/assets/js/accueil.js.
-- Bilan gratuit et appel distincts, quatre freins et conseils, simulateur local sur quatre semaines, méthode TEMPLE, photos, offre sur candidature et neuf FAQ.
-- Tarif conservé de 1 200 € pour 12 semaines. Déroulé indicatif. Confirmer avant diffusion si les anciennes variantes tarifaires restent en discussion.
-- Chromium local à 320, 375, 390, 768 et 1440 px, tactile émulé sous 800. Contrôles de largeur, captures, radios, curseurs aux bornes, remise à zéro, ouverture des FAQ, liens locaux, navigation vers bilan et appel. Aucun appareil physique, aucune réservation ou transaction réelle.
+| Élément | État | Preuve |
+| --- | --- | --- |
+| main | ca26196 (Studio, lien e-mail) | git |
+| Coaching, bilan BOUSSOLE, appel | Publiés sans paiement | PR11 fusionnée (91ee345) |
+| Accueil racine | Redirigeait vers /coaching/ → **remplacé par l’accueil trois portes** (branche claude/awesome-clarke-scltfc, non fusionné) | Chromium 375/390/430/768/1440 |
+| PR9 Studio + paiement sandbox | Ouverte, 19 commits d’avance, 6 de retard | Ne pas fusionner en bloc |
+| PR10 visuels et coût | Ouverte, touche coaching/index en commun avec main | Intégration sélective seulement |
+| PR1, PR2 | Ouvertes, anciennes (offre fondateur, TEMPLE) | Obsolètes au regard du prix 1 200 € |
+| Supabase « tb-coaching app » | site_leads, site_catalogue, site_brevo_lists | Connecteur |
+| Supabase Academy | **Non accessible par le connecteur** | À vérifier depuis le Studio ou le tableau de bord |
+| Paiement réel | Aucun | NO GO encaissement |
 
-## Lot 2 terminé
+## Session du 20 décembre 2026 (branche claude/awesome-clarke-scltfc)
 
-Branche refonte/lot2-piano issue du lot 1 GitHub 567fb5c. Aucun déploiement.
-- Accueil Piano avec le socle commun, thème bleu, photos, atelier Web Audio, 12 tonalités, tempo et clavier de deux octaves.
-- Repérage express local en cinq questions, quatre niveaux, FAQ et accès au test complet. Académie en préparation, tarifs prévisionnels retirés de la page, aucun achat activé.
-- Test autonome sur /piano/test/ et redirection depuis /piano/piano/test/. Liens corrigés sur la fiche et la page d’appel Piano.
-- Chromium local à 320, 375, 390, 768 et 1440 px, clavier, transposition, quiz, FAQ et accès au test. À 390 px, signal audio mesuré et parcours des 47 étapes jusqu’au résultat avec réponses fictives. Aucun formulaire transmis. Reste à écouter sur appareil physique et à vérifier la liste d’attente en environnement de test.
+- Accueil : les sept affirmations à cocher avec orientation locale vers la bonne porte, calcul transparent du temps (années × 52), « Moi aussi, j’y étais », rôles d’aujourd’hui, preuves déclarées (dips +100 kg, tractions +60 kg, STAPS), trois portes avec premier pas gratuit, méthode en quatre étapes. Aucun envoi ni stockage. Fichiers : index.html, assets/css/accueil.css, assets/js/orientation.js.
+- Ecclésia : photos de l’histoire qui débordaient à 390 px (largeur 660 px) contraintes.
+- Boutique : erreur JavaScript (compteur absent) corrigée.
+- Tests : aucun débordement à 375, 390, 430, 768, 1440 ; 15 liens internes de l’accueil en 200 ; ancres valides ; case cochable au clavier ; orientation et calcul testés. Pas de test sur iPhone physique.
 
-## Lot 3 terminé
+## À valider par Thomas avant fusion
 
-Branche refonte/lot3-ecclesia issue de refonte/lot2-piano (GitHub b9026e3). Aucun déploiement.
-- Accueil Ecclésia sur le socle .ds, ton or et brun, exercice en trois étapes sur Jacques 1.19–27, indices et réponses commentées sans envoi ni sauvegarde, cinq domaines, trois parcours et neuf FAQ.
-- Guide en cinq étapes avec lien de retour corrigé. Ressource Rencontrer Jésus adaptée de /jesus/ sous ecclesia/ressources avec styles communs aux deux lectures. Conserver les deux versions synchronisées si le texte change.
-- Tests locaux Chromium aux largeurs 320, 375, 390, 768, 1440 sur les trois pages. Notes entre étapes, effacement confirmé, accordéons, accès et retour du guide, liens locaux de l’accueil. Mobile émulé, aucun appareil physique.
-- Avant publication, valider la formulation personnelle de Thomas et faire relire les contenus par un responsable pastoral.
+- Textes de l’accueil (premier jet dans sa voix) : formulation de l’histoire, notamment « Je mets ce combat en lumière devant un frère » et « Depuis, je marche libre ».
+- Usage de la photo adolescent et des photos de performance sur l’accueil.
 
-## Lots 4 et 5 — branche refonte/lot4-5-final
+## Blocages connus (inchangés)
 
-Base GitHub a5c172e. Pas de publication. Les pages appel et les accueils indiquent 30 minutes selon Calendly (le slug contient encore 15-min). Événement actif, 18 créneaux trouvés du 20 au 26 décembre 2026 lors du contrôle. Aucun rendez-vous pris. Formulaire Calendly partagé, première question de sélection. Aucun changement dans Calendly.
-- Trois pages sans photo avec couleur, contenu et préparation propres à chaque sujet. Bilan TEMPLE vers appel, protection contre les réponses manquantes. Confidentialité en fiches sur mobile.
-- Chromium local 320, 375, 390, 768, 1440 sur 20 pages (accueils, appels, pages légales, bilan, test piano, ressources). Aucun débordement horizontal ou échec HTTP local observé après corrections. Contrôle des liens internes et ancres, FAQ appel, destinations Calendly, scores du bilan. Ni réservation ni paiement ni envoi réel. Pas de test physique.
-- Publication conditionnelle en attente. Obtenir l’adresse professionnelle publiable et les coordonnées du médiateur effectivement choisi pour les trois mentions légales et CGV. Vérifier les CGV par rapport aux offres. Valider texte personnel et contenus bibliques, contrôler Safari iPhone. Avant toute fusion, vérifier les nouvelles modifications sur main, relancer les contrôles, puis contrôler le déploiement. Aucun changement aux paiements ou aux droits.
+Adresse de domiciliation, médiateur, extension RC pro, éligibilité TVA, CGV et fractionnement, autorisation d’encaissement réel. Connexion administrateur Studio non vérifiée de bout en bout.
+
+## Prochaine action exacte
+
+1. Relecture de l’accueil par Thomas, puis PR vers main.
+2. Recette visuelle du bilan BOUSSOLE et de son rapport final à 390 px.
+3. Intégration sélective de PR9 (fonctions sandbox) après recette authentifiée.
