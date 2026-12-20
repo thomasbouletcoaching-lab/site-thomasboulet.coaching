@@ -12,7 +12,7 @@
 <p id="studio-status" class="status logged" role="status" hidden></p>
 <section id="studio" hidden><div class="studio-heading"><div><p class="eyebrow" style="color:var(--accent)">Thomas Boulet Academy</p><h1>Studio administrateur</h1><p>Gérer les contenus pédagogiques en préparation.</p></div><a class="button secondary" href="../">Voir l’espace élève ↗</a></div><div class="studio-grid"><div class="card editor"><p class="menu">CONTENUS</p><h2>Éditeur de leçons</h2><label for="lessons">Leçon</label><select id="lessons"></select><label for="title">Titre</label><input id="title"><div id="fields"></div><button id="save" type="button">Enregistrer le brouillon</button><p class="muted" id="result" role="status"></p></div><aside class="card"><p class="menu">BIBLIOTHÈQUE PRIVÉE</p><h2>Ressources</h2><p>Dépose un PDF associé à un produit en brouillon. Il reste en préparation jusqu’à validation.</p><label for="resource">Produit et ressource</label><select id="resource"></select><label for="pdf">Fichier PDF</label><input id="pdf" type="file" accept=".pdf,application/pdf"><button id="deposit" type="button" disabled>Déposer et vérifier le PDF</button><p id="resource-result" role="status"></p></aside></div></section><footer class="footer">Thomas Boulet Academy · Accès réservé aux comptes autorisés</footer></main>
 <script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import {createClient} from '../vendor/supabase-js-2.49.4.esm.js';
 const db=createClient('https://hmlqgnrlqlxxinktkylx.supabase.co','sb_publishable_oge2FEX1WSJe-vaR7WCjCQ_TSb6nVAf');
 const $=id=>document.getElementById(id);
 const say=(id,t)=>$(id).textContent=t; const state=(t,kind='')=>{say('status',t);$('status').dataset.kind=kind};
