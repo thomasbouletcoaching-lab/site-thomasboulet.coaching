@@ -5,62 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Studio Admin · Academy</title>
-<style>
-body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#faf7f2;color:#222;max-width:900px;margin:auto}
-h1{font-size:1.3rem}
-label{display:block;margin:8px 0 4px}
-input,textarea,select{width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid #bbb;border-radius:6px}
-textarea{min-height:200px}
-button{padding:10px 16px;border:0;border-radius:6px;background:#a94318;color:#fff;font:inherit;cursor:pointer;margin-top:10px}
-button:disabled{opacity:.5}
-.muted{color:#666;font-size:.9rem}
-.card{background:#fff;border:1px solid #e4dccd;border-radius:10px;padding:14px;margin-top:12px}
-[hidden]{display:none!important}
-</style>
+<meta name="theme-color" content="#161c23"><style>:root{color-scheme:light;--ink:#182029;--muted:#606a73;--accent:#a94318;--orange:#f6a66f;--line:#e4e0d9;--cream:#f6f3ed;--white:#fffefa}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-underline-offset:3px}button,input,textarea,select{font:inherit}button{cursor:pointer}header{background:#161c23;color:white;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px max(20px,calc((100vw - 1200px)/2));min-height:64px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.045em;font-size:14px;text-decoration:none}.mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid #f6a66f;border-radius:9px;color:#f6a66f;font-weight:850;font-size:13px}.topnav{display:flex;align-items:center;gap:15px;flex-wrap:wrap;justify-content:flex-end;font-size:.84rem}.topnav a{color:#e2e4e7;text-decoration:none}.topnav button{background:#2b333d;color:white;border:1px solid #4b535d;margin:0;padding:9px 13px;min-height:38px}main{max-width:1200px;margin:auto;padding:clamp(16px,4vw,36px)}.login-shell{display:grid;grid-template-columns:0.92fr 1.08fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:white;min-height:460px;max-width:960px;margin:12px auto;box-shadow:0 20px 70px #20232a0d}.identity{background:radial-gradient(ellipse at 100% 0%,#8d482e55,transparent 58%),#161c23;color:white;padding:clamp(26px,4vw,50px);display:flex;flex-direction:column;justify-content:space-between;gap:34px}.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--orange);margin:0 0 15px}.identity h1{font-size:clamp(2rem,4vw,3rem);line-height:1.04;letter-spacing:-.05em;margin:0 0 18px;font-weight:850}.identity p{color:#d8dde3;max-width:35ch;margin:0}.identity-footer{font-size:.88rem;color:#d8dde3;border-top:1px solid #ffffff26;padding-top:18px}.form-area{padding:clamp(24px,4vw,45px);min-width:0}.form-area h2{font-size:1.65rem;letter-spacing:-.035em;margin:0 0 5px}.form-area p{margin:0 0 18px}.muted{color:var(--muted);font-size:.88rem}.status{border-radius:10px;background:#f2eee7;color:#504a43;padding:12px 14px;margin:14px 0;font-size:.9rem;min-height:44px}.status[data-kind=error]{background:#fff0eb;color:#8f2f17;border:1px solid #f0cabb}.status[data-kind=success]{background:#ecf6ed;color:#275c35;border:1px solid #c9dfce}label{display:block;color:#2d343b;font-weight:650;font-size:.93rem;margin:16px 0 7px}input,textarea,select{width:100%;min-width:0;box-sizing:border-box;padding:13px 15px;font:inherit;border:1px solid #ccc9c2;background:#fffefa;color:var(--ink);border-radius:11px;min-height:48px}textarea{min-height:180px;resize:vertical;line-height:1.65}button,.button{padding:13px 17px;border:0;border-radius:11px;background:var(--accent);color:white;font-weight:750;margin-top:12px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}button:disabled{opacity:.55;cursor:not-allowed}button:hover,.button:hover{filter:brightness(.93)}.form-area button{width:100%}.form-area .secondary{background:#fffefa;color:var(--ink);border:1px solid #d5d2cb}.separator{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;margin-top:18px}.separator:before,.separator:after{content:"";height:1px;background:var(--line);flex:1}.form-area .hint{font-size:.83rem;color:var(--muted);margin:12px 0 0}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);min-width:0;box-shadow:0 8px 26px #252a3008}.card h2{font-size:1.45rem;letter-spacing:-.025em;margin:0 0 10px}.studio-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}.studio-heading h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:0;letter-spacing:-.04em}.studio-heading p{margin:6px 0 0;color:var(--muted)}.studio-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}.editor label{margin-top:19px}.editor #fields{margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}.editor #save{position:sticky;bottom:12px;box-shadow:0 4px 16px #2222}.menu{font-weight:750;color:var(--accent);font-size:.83rem;letter-spacing:.04em;margin:0 0 8px}.status.logged{max-width:960px;margin:0 auto 15px}.footer{max-width:960px;margin:20px auto;color:var(--muted);font-size:.8rem;text-align:center}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #276da4;outline-offset:3px}[hidden]{display:none!important}@media(max-width:720px){.login-shell{grid-template-columns:1fr;margin:0;border-radius:19px;min-height:0}.identity{padding:24px;gap:0}.identity h1{font-size:2rem;margin-bottom:10px}.identity-footer{display:none}.identity p{font-size:.95rem}.form-area{padding:24px 20px}.studio-grid{grid-template-columns:1fr}header{padding:14px 16px}.topnav{font-size:.78rem}.brand{font-size:.8rem}.topnav .brand-name{display:none}main{padding:16px}.form-area h2{font-size:1.45rem}}</style>
 </head>
-<body>
-<header style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h1>Studio administrateur · Academy</h1><button id="logout" type="button" hidden>Déconnexion</button></header><a href="../">Retour à l’espace élève</a>
-<p class="muted" id="status">Connexion requise.</p>
-
-<section id="login-box">
-  <form id="login">
-    <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
-    <label for="pwd">Mot de passe</label><input id="pwd" type="password" autocomplete="current-password" required>
-    <button type="submit">Se connecter</button><p class="muted">Réservé au compte administrateur autorisé. En cas d’identifiants oubliés, utilise la procédure de récupération de ton compte Supabase ; ne partage jamais ton mot de passe.</p>
-  </form>
-</section>
-
-<section id="studio" hidden>
-  <div class="card"><a href="../">Retour à Academy</a><h2>Leçons</h2>
-    <label for="lessons">Leçon</label>
-    <select id="lessons"></select>
-    <label for="title">Titre</label><input id="title">
-    <div id="fields"></div>
-    <button id="save" type="button">Enregistrer le brouillon</button>
-    <p class="muted" id="result"></p>
-  </div>
-  <div class="card">
-    <h2>Ressources privées</h2>
-    <p>Dépose un PDF associé à un produit en brouillon. Le fichier reste en préparation jusqu’à validation. Seuls les emplacements du catalogue sont acceptés.</p>
-    <label for="resource">Produit et ressource</label><select id="resource"></select>
-    <label for="pdf">Fichier PDF</label><input id="pdf" type="file" accept=".pdf,application/pdf">
-    <button id="deposit" type="button" disabled>Déposer et vérifier le fichier</button>
-    <p id="resource-result" role="status"></p>
-  </div>
-</section>
-
+<body><header><a class="brand" href="../"><span class="mark" aria-hidden="true">TB</span> THOMAS BOULET ACADEMY</a><nav class="topnav" aria-label="Navigation"><a href="../">Espace élève ↗</a><button id="logout" type="button" hidden>Déconnexion</button></nav></header><main>
+<section id="login-box" class="login-shell"><div class="identity"><div><p class="eyebrow">Espace privé · Studio</p><h1>Ton espace de création.</h1><p>Retrouve les parcours, prépare tes leçons et organise les ressources de tes trois académies.</p></div><div class="identity-footer">CORPS SOLIDE · Piano · Ecclésia</div></div><div class="form-area"><h2>Connexion administrateur</h2><p class="muted">Identifie-toi pour accéder à ton Studio.</p><p class="status" id="status" role="status" aria-live="polite">Connexion requise.</p><form id="login"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required placeholder="nom@exemple.fr"><label for="pwd">Mot de passe Academy</label><input id="pwd" type="password" autocomplete="current-password" required placeholder="Ton mot de passe"><button type="submit" id="login-submit">Se connecter</button></form><div class="separator">ou</div><button id="email-link" type="button" class="secondary">Me connecter par lien e-mail</button><p class="hint">Tu as oublié ton mot de passe ? Saisis ton adresse puis demande le lien de connexion. Il permet d’accéder à ton compte sans mot de passe.</p></div></section>
+<p id="studio-status" class="status logged" role="status" hidden></p>
+<section id="studio" hidden><div class="studio-heading"><div><p class="eyebrow" style="color:var(--accent)">Thomas Boulet Academy</p><h1>Studio administrateur</h1><p>Gérer les contenus pédagogiques en préparation.</p></div><a class="button secondary" href="../">Voir l’espace élève ↗</a></div><div class="studio-grid"><div class="card editor"><p class="menu">CONTENUS</p><h2>Éditeur de leçons</h2><label for="lessons">Leçon</label><select id="lessons"></select><label for="title">Titre</label><input id="title"><div id="fields"></div><button id="save" type="button">Enregistrer le brouillon</button><p class="muted" id="result" role="status"></p></div><aside class="card"><p class="menu">BIBLIOTHÈQUE PRIVÉE</p><h2>Ressources</h2><p>Dépose un PDF associé à un produit en brouillon. Il reste en préparation jusqu’à validation.</p><label for="resource">Produit et ressource</label><select id="resource"></select><label for="pdf">Fichier PDF</label><input id="pdf" type="file" accept=".pdf,application/pdf"><button id="deposit" type="button" disabled>Déposer et vérifier le PDF</button><p id="resource-result" role="status"></p></aside></div></section><footer class="footer">Thomas Boulet Academy · Accès réservé aux comptes autorisés</footer></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 const db=createClient('https://hmlqgnrlqlxxinktkylx.supabase.co','sb_publishable_oge2FEX1WSJe-vaR7WCjCQ_TSb6nVAf');
 const $=id=>document.getElementById(id);
-const say=(id,t)=>$(id).textContent=t;
+const say=(id,t)=>$(id).textContent=t; const state=(t,kind='')=>{say('status',t);$('status').dataset.kind=kind};
 let lessons=[];
 
 async function enter(){
   // Le rôle est vérifié côté serveur (RPC), jamais à partir du navigateur.
   const {data,error}=await db.rpc('is_academy_admin');
-  if(error||data!==true){say('status','Accès refusé : ce compte n’est pas administrateur.');await db.auth.signOut();return}
-  $('login-box').hidden=true;$('studio').hidden=false;$('logout').hidden=false;say('status','Connecté en administrateur.');
+  if(error||data!==true){state('Accès refusé : ce compte n’est pas administrateur.','error');await db.auth.signOut({scope:'local'});return}
+  $('login-box').hidden=true;$('studio').hidden=false;$('logout').hidden=false;$('studio-status').hidden=false;say('studio-status','Connecté en administrateur. Les modifications restent en brouillon.');
   const {data:rows,error:le}=await db.from('academy_lessons').select('id,title,student_content').eq('published',false).order('title');
   if(le){say('result','Lecture impossible : '+le.message);return}
   await loadResources();
@@ -95,11 +57,17 @@ $('lessons').onchange=()=>{
   show();
 };
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}});
-$('login').onsubmit=async e=>{e.preventDefault();say('status','Connexion…');
-  const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pwd').value});
-  if(error){$('pwd').value='';say('status','Connexion refusée. Vérifie tes identifiants.');return}
-  $('pwd').value='';await enter();};
-
+function busy(on){$('login-submit').disabled=on;$('email-link').disabled=on}
+$('login').onsubmit=async e=>{e.preventDefault();busy(true);state('Connexion…');try{
+ const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pwd').value});
+ if(error){state(error.code==='invalid_credentials'?'Le mot de passe Academy est incorrect. Tu peux te connecter par lien e-mail.':'Connexion impossible. Réessaie ou utilise le lien e-mail.','error');return}
+ await enter();
+}catch{state('Connexion indisponible. Réessaie.','error')}finally{$('pwd').value='';busy(false)}};
+$('email-link').onclick=async()=>{const email=$('email');if(!email.reportValidity())return;busy(true);state('Envoi du lien de connexion…');try{
+ const {error}=await db.auth.signInWithOtp({email:email.value.trim(),options:{shouldCreateUser:false,emailRedirectTo:'https://thomasbouletcoaching-lab.github.io/site-thomasboulet.coaching/academy/'}});
+ if(error){state(error.code==='over_email_send_rate_limit'?'Patiente quelques instants avant de redemander un lien.':'Le lien n’a pas pu être envoyé. Vérifie ton adresse ou réessaie plus tard.','error');return}
+ state('Si ton compte est autorisé, un lien de connexion est envoyé. Ouvre-le depuis ta boîte e-mail, puis choisis « Studio administrateur » dans Academy.','success');
+}catch{state('Envoi indisponible. Réessaie.','error')}finally{busy(false)}};
 function readDraft(original){
   const next={...original};
   for(const [key,label] of Object.entries(fields)){
@@ -158,7 +126,7 @@ $('deposit').onclick=async()=>{
 
 $('logout').onclick=async()=>{if(dirty&&!confirm('Abandonner les modifications en cours ?'))return;const {error}=await db.auth.signOut({scope:'local'});if(error){say('status','Déconnexion impossible. Réessaie.');return}dirty=false;location.reload()};
 db.auth.getSession().then(({data,error})=>{if(error){say('status','Session indisponible. Connecte-toi de nouveau.');return}if(data.session)return enter()}).catch(()=>say('status','Connexion indisponible. Réessaie.'));
-db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&!session){$('studio').hidden=true;$('logout').hidden=true;$('login-box').hidden=false;lessons=[];resources=[];$('fields').replaceChildren();$('lessons').replaceChildren();$('resource').replaceChildren();$('title').value='';$('pdf').value='';dirty=false;say('status','Connexion requise.')}});
+db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&!session){$('studio').hidden=true;$('studio-status').hidden=true;$('logout').hidden=true;$('login-box').hidden=false;lessons=[];resources=[];$('fields').replaceChildren();$('lessons').replaceChildren();$('resource').replaceChildren();$('title').value='';$('pdf').value='';dirty=false;state('Connexion requise.')}});
 </script>
 </body>
 </html>
