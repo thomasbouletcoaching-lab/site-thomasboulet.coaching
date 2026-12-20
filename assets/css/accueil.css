@@ -24,8 +24,7 @@
 .doors-mini{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .doors-mini a{position:relative;display:block;height:100%;border-radius:18px;overflow:hidden;text-decoration:none;background:var(--panel);border:1px solid var(--line);transition:transform .2s,border-color .2s}
 .doors-mini a:hover{transform:translateY(-3px)}
-.doors-mini img{display:block;width:100%;height:clamp(240px,30vw,400px);object-fit:cover;object-position:center 30%}
-.doors-mini .d-corps img{object-fit:contain;background:#1b1f26}
+.doors-mini img{display:block;width:100%;height:clamp(260px,30vw,420px);object-fit:contain;background:#1b1f26}
 .doors-mini span{display:block;padding:16px 18px 18px;color:var(--muted);font-size:15px;line-height:1.4}
 .doors-mini b{display:block;font:24px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:6px}
 .d-corps b{color:var(--corps)}.d-piano b{color:var(--piano)}.d-foi b{color:var(--foi)}
@@ -53,6 +52,16 @@
 .result .r-corps h3{color:var(--corps)}.result .r-piano h3{color:var(--piano)}.result .r-foi h3{color:var(--foi)}
 .result .r-door a{font-weight:bold}
 
+/* Priorité */
+.priorite{margin-top:18px;padding:18px;border-radius:16px;background:#151a21;border:1px solid var(--line)}
+.p-q{margin:0 0 12px;color:var(--fg);font-weight:bold}
+.p-opts{display:grid;gap:8px}
+.p-opts label{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;min-height:48px}
+.p-opts input{appearance:none;-webkit-appearance:none;flex:0 0 20px;width:20px;height:20px;border:2px solid #6b7584;border-radius:50%;margin:0;cursor:pointer}
+.p-opts input:checked{border:6px solid var(--accent)}
+.p-opts input:focus-visible{outline:3px solid white;outline-offset:3px}
+.p-opts label:has(:checked){border-color:var(--accent);background:#1d222b}
+
 /* Calcul du temps */
 .calc label{display:block;font-weight:bold;margin-bottom:6px}
 .calc output{display:block;font:40px/1.1 Anton,Impact,sans-serif;color:var(--light)}
@@ -65,7 +74,7 @@
 /* Histoire */
 .story{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:var(--gap);align-items:start;margin-top:12px}
 .story figure{margin:0}
-.story img{display:block;width:100%;height:auto;border-radius:18px;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
+.story img{display:block;width:100%;height:auto;border-radius:18px}
 .story figcaption{font-size:14px;color:var(--muted);padding-top:8px}
 .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
 .timeline li{position:relative;padding:0 0 22px 24px;color:var(--muted)}
