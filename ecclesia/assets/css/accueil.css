@@ -49,3 +49,8 @@ footer{padding:32px 0;flex-wrap:wrap;font-size:15px}
  #atelier{padding:14px}.tabs button{font-size:clamp(13px,3.7vw,15px)}
  #next{padding-inline:6px;gap:8px}
 }
+.identite blockquote{margin:28px 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent);font:italic clamp(20px,2.4vw,26px)/1.45 Georgia,serif;color:var(--fg,#f6f1e7);max-width:44ch}
+.identite cite{display:block;margin-top:10px;font:14px Instrument,sans-serif;color:var(--muted)}
+.piliers{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.piliers li{padding:9px 16px;border:1px solid var(--accent);border-radius:999px;font-weight:bold;color:var(--accent)}
+.piliers li:before{content:none}
